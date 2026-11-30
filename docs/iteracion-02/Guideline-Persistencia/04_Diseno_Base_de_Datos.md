@@ -1,9 +1,9 @@
 # DAGAZ — Diseño de la Base de Datos (PostgreSQL 18 + pgvector en Neon.tech)
 
 > **Documento de Especificación del Modelo Relacional y Diccionario de Datos**  
-> **Motor de Base de Datos:** PostgreSQL 18 con extensión `pgvector`  
+> ***Motor de Base de Datos:*** PostgreSQL 18 con extensión `pgvector`  
 > **Entorno de Despliegue:** Neon.tech Free Tier (Serverless Postgres con autoscaling: 0.5 GB almacenamiento, 2 CU / 2 GB RAM)  
-> **Estrategia Vectorial:** Embeddings de 384 dimensiones (`vector(384)`, modelo `all-MiniLM-L6-v2`)  
+> ***Estrategia Vectorial:*** Embeddings de 384 dimensiones (`vector(384)`, modelo `all-MiniLM-L6-v2`)  
 > **Estrategia de Indexación Vectorial:** **SIN índices HNSW/IVFFlat**. Búsqueda semántica KNN exacta desde disco SSD para evitar agotamiento de memoria RAM en el tier gratuito.  
 > **Codificación:** UTF-8 nativo  
 > **Tipos de Identificador:** `UUID` nativo (16 bytes) vía `gen_random_uuid()`  
@@ -12,117 +12,7 @@
 
 ## 1. Diagrama Entidad-Relación (DER)
 
-```mermaid
-erDiagram
-    usuarios ||--o{ contenidos : "sube/consulta"
-    usuarios ||--o{ notas : "redacta"
-    usuarios ||--o{ historial : "registra_eventos"
-
-    contenidos ||--o{ procesos_verificacion : "analizado_en"
-    contenidos ||--o{ notas : "contiene"
-    contenidos ||--o{ historial : "asociado_a"
-    contenidos ||--o| veredictos : "evaluado_con"
-
-    procesos_verificacion ||--o{ veredictos : "origina"
-    procesos_verificacion ||--o{ logs_comunicador_api : "genera_logs"
-
-    fuentes ||--o{ documentos : "publica_articulos"
-    fuentes ||--o{ veredicto_fuentes : "citada_en"
-    veredictos ||--o{ veredicto_fuentes : "sustentado_por"
-
-    usuarios {
-        uuid id_usuario PK
-        varchar email UK
-        varchar password_hash
-        text rol
-        timestamptz fecha_creacion
-    }
-
-    fuentes {
-        uuid id_fuente PK
-        varchar nombre UK
-        varchar url_sitio
-        text tipo_fuente
-        decimal indice_credibilidad
-        timestamptz fecha_registro
-    }
-
-    documentos {
-        uuid id_documento PK
-        uuid fuente_id FK
-        varchar titulo
-        varchar fragmento
-        varchar url_articulo
-        vector embedding
-        timestamptz fecha_publicacion
-        timestamptz fecha_indexacion
-    }
-
-    contenidos {
-        uuid id_contenido PK
-        uuid id_usuario FK
-        text tipo_entrada
-        text contenido_original
-        varchar url_origen
-        text estado
-        timestamptz fecha_subida
-    }
-
-    procesos_verificacion {
-        uuid id_proceso PK
-        uuid id_contenido FK
-        decimal score_confiabilidad
-        jsonb analisis_lenguaje
-        jsonb contraste_temas
-        timestamptz fecha_analisis
-    }
-
-    veredictos {
-        uuid id_veredicto PK
-        uuid id_contenido FK,UK
-        uuid id_proceso FK
-        text tipo_veredicto
-        decimal nivel_confiabilidad
-        text explicacion
-        timestamptz fecha_emision
-    }
-
-    veredicto_fuentes {
-        uuid id_veredicto FK
-        uuid id_fuente FK
-        decimal peso_en_veredicto
-        text cita_contraste
-    }
-
-    notas {
-        uuid id_nota PK
-        uuid id_usuario FK
-        uuid id_contenido FK
-        text contenido_nota
-        decimal calificacion
-        timestamptz fecha_creacion
-    }
-
-    historial {
-        uuid id_historial PK
-        uuid id_usuario FK
-        uuid id_contenido FK
-        varchar accion
-        timestamptz fecha_evento
-    }
-
-    logs_comunicador_api {
-        uuid id_log PK
-        uuid id_proceso FK
-        varchar servicio
-        varchar tipo_operacion
-        int codigo_respuesta
-        text detalle_error
-        timestamptz fecha_registro
-    }
-```
-
----
+Se encuentra en [`Diagrama-ER.md`](../../../database/Diagrama-ER.md).
 
 ## 2. Diccionario de Datos Exhaustivo (10 Tablas)
 
@@ -133,7 +23,7 @@ Almacena credenciales y perfiles de usuarios (adultos mayores, verificadores y a
 | `id_usuario` | `UUID` | NO | `gen_random_uuid()` | Identificador único (Clave Primaria, 16 bytes). |
 | `email` | `VARCHAR(255)` | NO | - | Correo electrónico único (`uk_usuarios_email`). |
 | `password_hash` | `VARCHAR(255)` | NO | - | Contraseña cifrada (Argon2id / Bcrypt). |
-| `rol` | `TEXT` | NO | `'adulto'` | Rol del usuario: `'adulto'`, `'admin'`, `'editor'`. Validado por CHECK constraint. |
+| `rol` | `TEXT` | NO | `'adulto'` | Rol del usuario: `'lector'`, `'adulto'`, `'admin'`, `'editor'`. Validado por CHECK constraint. |
 | `fecha_creacion`| `TIMESTAMPTZ` | NO | `NOW()` | Marca temporal con zona horaria UTC. |
 
 ### 2.2 Tabla `fuentes`
@@ -143,7 +33,7 @@ Grafo de credibilidad y catálogo de medios, agencias y verificadores oficiales 
 | `id_fuente` | `UUID` | NO | `gen_random_uuid()` | Identificador único de la fuente (Clave Primaria). |
 | `nombre` | `VARCHAR(200)` | NO | - | Nombre único de la entidad/medio (`uk_fuentes_nombre`). |
 | `url_sitio` | `VARCHAR(2048)` | NO | - | Dominio web raíz o endpoint de la fuente. |
-| `tipo_fuente` | `TEXT` | NO | `'nacional_n3'` | `'internacional_n1'`, `'regional_n2'`, `'nacional_n3'`, `'factchecker_n4'`, `'otro'`. |
+| `tipo_fuente` | `TEXT` | NO | `'nacional_n3'` | Categorización IFCN / tipo de fuente en migración y catálogo (`OFICIAL`, `PERIODISTICO`, `ACADEMICO`, `RED_SOCIAL`, `OTRO` en tabla operativa; jerarquía de 4 niveles en grafo). |
 | `indice_credibilidad` | `DECIMAL(5,2)` | NO | 50.00 | Puntuación algorítmica y editorial (0.00 a 100.00). |
 | `fecha_registro` | `TIMESTAMPTZ` | NO | `NOW()` | Fecha de alta en el sistema. |
 
@@ -167,10 +57,10 @@ Registra los titulares, textos, capturas de pantalla, audios o URLs que los usua
 | :--- | :--- | :---: | :---: | :--- |
 | `id_contenido` | `UUID` | NO | `gen_random_uuid()` | Identificador único del contenido (Clave Primaria). |
 | `id_usuario` | `UUID` | SÍ | NULL | FK hacia `usuarios.id_usuario` (`ON DELETE SET NULL`). |
-| `tipo_entrada` | `TEXT` | NO | `'texto'` | `'texto'`, `'url'`, `'imagen'`, `'audio'`, `'video'`. |
+| `tipo_entrada` | `TEXT` | NO | `'TEXTO'` | `'TEXTO'`, `'URL'`, `'IMAGEN_OCR'`, `'RED_SOCIAL'`. |
 | `contenido_original` | `TEXT` | NO | - | Texto sin procesar provisto por el usuario o transcrito por OCR/STT. |
 | `url_origen` | `VARCHAR(2048)` | SÍ | NULL | Enlace HTTP(S) original si la entrada fue extraída de la web o red social. |
-| `estado` | `TEXT` | NO | `'pendiente'` | `'pendiente'`, `'procesando'`, `'completado'`, `'error'`. |
+| `estado` | `TEXT` | NO | `'PENDIENTE'` | `'PENDIENTE'`, `'PROCESANDO'`, `'VERIFICADO'`, `'ERROR'`. |
 | `fecha_subida` | `TIMESTAMPTZ` | NO | `NOW()` | Momento en que el contenido ingresó al sistema. |
 
 ### 2.5 Tabla `procesos_verificacion`
@@ -181,7 +71,7 @@ Contiene la telemetría, descomposición atómica y evaluación semántica del m
 | `id_contenido` | `UUID` | NO | - | FK hacia `contenidos.id_contenido` (`ON DELETE CASCADE`). |
 | `score_confiabilidad` | `DECIMAL(5,2)` | NO | 0.00 | Puntuación algorítmica calculada (rango 0.00 a 100.00). |
 | `analisis_lenguaje` | `JSONB` | SÍ | NULL | JSON estructurado con sesgo sintáctico, emotividad y tono sensacionalista. |
-| `contraste_temas` | `JSONB` | SÍ | NULL | Desglose atómico de afirmaciones contrastadas contra evidencia documental. |
+| `contraste_temas` | `JSONB` | SÍ | NULL | Desglose atómico de afirmaciones contrastadas contra evidencia documental y votos del Consejo Multi-Modelo. |
 | `fecha_analisis` | `TIMESTAMPTZ` | NO | `NOW()` | Marca temporal de culminación del proceso analítico. |
 
 ### 2.6 Tabla `veredictos`
@@ -191,7 +81,7 @@ Resultado formal de la verificación entregado al usuario final y redacciones al
 | `id_veredicto` | `UUID` | NO | `gen_random_uuid()` | Identificador único del veredicto (Clave Primaria). |
 | `id_contenido` | `UUID` | NO | - | FK hacia `contenidos.id_contenido` (`ON DELETE CASCADE`). **UNIQUE** (un solo veredicto vigente por contenido). |
 | `id_proceso` | `UUID` | NO | - | FK hacia `procesos_verificacion.id_proceso` (`ON DELETE CASCADE`). |
-| `tipo_veredicto` | `TEXT` | NO | - | `'verdadero'`, `'falso'`, `'engañoso'`, `'parcial'`, `'no_verificable'`. |
+| `tipo_veredicto` | `TEXT` | NO | - | `'VERDADERO'`, `'FALSO'`, `'ENGAÑOSO'`, `'PARCIAL'`, `'NO_VERIFICABLE'`. |
 | `nivel_confiabilidad` | `DECIMAL(5,2)` | NO | 0.00 | Certeza cuantitativa (0.00 a 100.00). |
 | `explicacion` | `TEXT` | NO | - | Justificación narrativa legible para usuarios adultos. |
 | `fecha_emision` | `TIMESTAMPTZ` | NO | `NOW()` | Fecha y hora de emisión del veredicto. |
@@ -228,12 +118,12 @@ Registro cronológico de actividad de los usuarios.
 | `fecha_evento` | `TIMESTAMPTZ` | NO | `NOW()` | Marca temporal del evento. |
 
 ### 2.10 Tabla `logs_comunicador_api`
-Auditoría y control de consumo de APIs externas (LLMs, OCR, scrapers).
+Auditoría y control de consumo de APIs externas (LLMs, OpenRouter, OCR, scrapers).
 | Campo | Tipo | Nulo | Por Defecto | Descripción y Reglas de Negocio |
 | :--- | :--- | :---: | :---: | :--- |
 | `id_log` | `UUID` | NO | `gen_random_uuid()` | Identificador único del log (Clave Primaria). |
 | `id_proceso` | `UUID` | SÍ | NULL | FK hacia `procesos_verificacion.id_proceso` (`ON DELETE SET NULL`). |
-| `servicio` | `VARCHAR(100)` | NO | - | Proveedor consultado: (E.G)`'OpenAI'`, `'Gemini'`, `'Anthropic'`, `'Scraper'`, `'Archive.org'`. |
+| `servicio` | `VARCHAR(100)` | NO | - | Proveedor consultado (ej. `'OpenAI'`, `'OpenRouter'`, `'Gemini'`, `'Anthropic'`, `'Scraper'`, `'Archive.org'`). |
 | `tipo_operacion` | `VARCHAR(50)` | NO | - | `'descomposicion'`, `'ocr'`, `'busqueda_fuentes'`, `'evaluacion'`. |
 | `codigo_respuesta`| `INT` | SÍ | NULL | Código HTTP (200, 429, 500). |
 | `detalle_error` | `TEXT` | SÍ | NULL | Traza de error para diagnóstico. |
@@ -306,8 +196,9 @@ LIMIT 10;
 
 > **Directriz de Capacidad:** Mantener el corpus indexado por debajo de **120,000 fragmentos** para garantizar un margen de seguridad del 25% en el disco de Neon.tech.
 
-### 4.1 Métricas Reales Auditadas en Producción (Septiembre 2026)
+### 4.1 Métricas Reales Auditadas en Producción (Septiembre – Noviembre 2026)
 * **Catálogo de Fuentes:** 80 fuentes de información activas en la tabla `fuentes` (Niveles 1 al 4 completados).
-* **Corpus Indexado:** Más de 9.000 artículos reales de medios colombianos e internacionales con URLs navegables activas, categorizados en las 6 metadatas del proyecto.
-* **Consumo Real en Disco:** ~22.4 MB (~4.37% del límite de 512 MB).
-* **Latencia de Búsqueda KNN Exacta:** 10 ms a 25 ms promedio por consulta sin índices vectoriales.
+* **Corpus Indexado:** Más de 9.000 artículos reales de medios colombianos e internacionales con URLs navegables activas, categorizados en las 6 metadatas del proyecto y ampliables mediante [`../ingesta_noticias_colombia.py`](../../../ingesta_noticias_colombia.py), `NoticiasColombiaSeeder` y `php artisan dagaz:actualizar-noticias`.
+* **Consumo Real en Disco:** ~22.4 MB (~4.37% del límite de 512 MB en Neon Free Tier).
+* **Latencia de Búsqueda KNN Exacta:** 10 ms a 25 ms promedio por consulta sin índices vectoriales, complementada con normalización sin tildes (`normalizarSinTildes`) en `BusquedaSemanticaService` para PostgreSQL.
+* **Soporte de Autenticación UUID:** Migración `personal_access_tokens` adaptada a `tokenable_id` tipo `UUID` para tokens Sanctum nativos en PostgreSQL Neon.

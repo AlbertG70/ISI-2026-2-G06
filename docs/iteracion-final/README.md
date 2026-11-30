@@ -1,49 +1,70 @@
-# Iteración Final — Despliegue CI/CD, Manuales, Liberación MVP `v1.0.0` y Consolidado `v1.5.1`
+# Iteración Final — Entrega Consolidada DAGAZ (`v1.5.1`)
 
-Esta carpeta contiene los documentos formales y evidencias de cierre correspondientes a la entrega final y evolución post-MVP de la plataforma **DAGAZ** (`v1.5.1`, corte al `17 de Noviembre de 2026`).
-
----
-
-## Alcance de la Iteración Final (Sprint 7) y Evolución Post-MVP
-
-De acuerdo con el [Plan de Gestión](../iteracion-02/Guidelines/Plan_Gestion_Desarrollo_Implementacion.md), el [Diagrama de Gantt](../iteracion-02/Guidelines/Diagrama_de_Gantt.md) y el [Sprint Backlog Realizado](../iteracion-02/Guidelines/Sprint_Backlog_Realizados.md), la Iteración Final y su cierre consolidado comprenden:
-
-1. **Pipelines de Integración y Despliegue Continuo CI/CD (REQ-27 / REQ-35):**
-   - Automatización en GitHub Actions ([`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)): **163 pruebas PHPUnit** (`2.464` aserciones), **23 pruebas Vitest** (8 suites), compilación `frontend/dist` y verificación `npx cap sync android` en `mobile/`.
-   - Compilación automatizada iOS sin firma para Sideloadly ([`.github/workflows/build-ios-ipa.yml`](../../.github/workflows/build-ios-ipa.yml)): generación de `DAGAZ.ipa` desde `mobile-expo/` en `macos-latest`.
-2. **Incorporación de Redacciones Socias y Auditoría Forense (REQ-22, REQ-25, REQ-26):**
-   - API pública M2M bajo `/api/v1/public/*` con `X-API-KEY` para *El Espectador*, *ColombiaCheck* y *La Silla Vacía*, exportación forense SHA-256 y `ClaimReview` JSON-LD.
-3. **Manuales de Procedimiento, Despliegue y Operación (REQ-27):**
-   - [Manual de Despliegue e Infraestructura](Manual_Despliegue_Infraestructura.md) (Neon PostgreSQL 18 `pgvector`, Laravel 13, Docker multi-stage / PaaS, FastAPI Python, Capacitor 6 y Expo SDK 58).
-   - [Manual de Usuario para Adultos (+40)](Manual_Usuario_Adultos.md) y [Manual de Administrador y Revisor Humano](Manual_Administrador_Revisor.md).
-4. **Evaluación Formal, Retrospectiva y Evolución `v1.5.1` (REQ-11, REQ-17, REQ-24, REQ-28, REQ-29..35):**
-   - Certificación del Benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Recall $81{,}2\%$, $\chi^2 p = 0{,}711$), Consejo Multi-Modelo (`MultiModeloHarnessService`), streaming reactivo SSE (`/api/v1/verificacion/stream`), búsqueda web en vivo (`BusquedaWebService`), fallback `GeminiDriver`, ingesta colombiana y traspaso formal.
+Esta carpeta contiene la estructura formal de entrega final de la plataforma **DAGAZ** (*Sistema Multicanal de Detección de Desinformación y Verificación de Contenidos*), organizada para evaluación técnica, despliegue en PC/servidor y empaquetado móvil.
 
 ---
 
-## Entregables Completados
+## 📁 Estructura de la Carpeta `docs/iteracion-final/`
 
-- [x] [**Documentación Consolidada de la Iteración Final**](Documentacion_Consolidada_Iteracion_Final.md) — Memoria técnica completa, cobertura de requisitos (`REQ-01`..`REQ-35`) y matriz QA de `190` pruebas.
-- [x] [**Manual de Despliegue e Infraestructura**](Manual_Despliegue_Infraestructura.md) — Topología Neon `pgvector`, Laravel 13, Docker multi-stage, PaaS, microservicios FastAPI, Nginx, CI/CD y clientes móviles.
-- [x] [**Manual de Usuario para Adultos (+40)**](Manual_Usuario_Adultos.md) — Guía accesible WCAG 2.1 AA, selector `A / A+`, verificación ciudadana y Ley 1581 de 2012.
-- [x] [**Manual de Administrador y Revisor Humano**](Manual_Administrador_Revisor.md) — Protocolo de intervención editorial (REQ-13), moderación, Circuit Breaker y auditoría forense (REQ-25).
-- [x] [**Onboarding de Redacciones Socias**](Onboarding_Redacciones_Socias_REQ26.md) — Especificación real `/api/v1/public/*` con `X-API-KEY`, cuotas y `ClaimReview` (REQ-26).
-- [x] [**Evaluación Benchmark 500 Afirmaciones y Auditoría de Sesgo**](Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md) — Resultados empíricos (REQ-11, REQ-17, REQ-24) y calibración post-MVP.
-- [x] [**Retrospectiva Final y Acta de Traspaso**](Retrospectiva_Final_y_Acta_Traspaso_REQ28.md) — Balance Scrum, lecciones aprendidas, firma de traspaso y addendum evolutivo `v1.5.1` (REQ-28).
-- [x] **Pipelines CI/CD operativos** ([`ci.yml`](../../.github/workflows/ci.yml) y [`build-ios-ipa.yml`](../../.github/workflows/build-ios-ipa.yml)) — Con `190` pruebas automatizadas (`163` PHPUnit + `23` Vitest + `4` Python `unittest`) al `100%`.
+```text
+docs/iteracion-final/
+├── README.md                  # Este archivo índice de evaluación y entrega final
+├── BD/                        # Esquema oficial de la base de datos (.sql)
+│   ├── README.md              # Guía de inicialización PostgreSQL 18 + pgvector / Docker
+│   ├── Raiden.sql             # Script DDL completo (10 tablas + semillas de 80 fuentes IFCN)
+│   └── init-pgvector.sql      # Activación de extensión pgvector para contenedores Docker
+├── fuentes/                   # Código fuente completo organizado por plataforma (sin vendor/node_modules)
+│   ├── README.md              # Guía general de las soluciones Web y Móvil
+│   ├── web/                   # Solución Web / PC (Laravel 13 PHP + FastAPI Python + Blade/Vite + Docker)
+│   └── movil/                 # Solución Móvil (Capacitor 6 híbrido + React Native Expo SDK 58)
+├── docs/                      # Documentación consolidada, sin duplicados, en carpetas temáticas abstractas
+│   ├── README.md              # Índice maestro y manual rápido de instrucciones
+│   ├── Manuales/              # Manuales de usuario (+40), administrador, despliegue y socios M2M
+│   ├── Documentacion_Cambios/ # Changelog, historial, backlog, plan, sprints, Gantt, presupuesto y cierre
+│   ├── Arquitectura_y_Diseno/ # Contexto, casos de uso, arquitectura, backend y diccionario BD
+│   ├── Diagramas_y_Mockups/   # Diagrama de clases, secuencias (DSS) y 10 mockups vectoriales (.svg)
+│   └── Calidad_y_Evaluacion/  # Benchmark 500 afirmaciones, auditoría de sesgo y matriz QA
+└── dist/                      # Distribuibles organizados para PC/Web y Móvil (sin archivos .apk/.ipa)
+    ├── README.md              # Guía de distribución PC/Web y preparación móvil
+    ├── web/                   # Paquete Web / PC listo para ejecución (PHP/Laravel + build Vite + Python + Docker)
+    └── movil/                 # Paquete Móvil preparado + espacio dedicado en binarios/ para .apk y .ipa
+```
 
 ---
 
-## Integrantes del Proyecto
+## 🧭 Acceso Rápido para Evaluación Final
+
+| Carpeta | Contenido Principal | Guía / Punto de Entrada |
+| :--- | :--- | :--- |
+| **`BD/`** | Esquema SQL (`Raiden.sql` + `init-pgvector.sql`) con 10 tablas, soporte vectorial `vector(384)` y 80 fuentes semilla | [`BD/README.md`](BD/README.md) |
+| **`fuentes/`** | Código fuente completo separado en **`web/`** (PHP/Laravel, Python OCR/STT, Vite/Tailwind, Docker) y **`movil/`** (Capacitor 6 + Expo SDK 58) | [`fuentes/README.md`](fuentes/README.md) |
+| **`docs/`** | Manual rápido de instrucciones, manuales de usuario (+40), administrador y despliegue, documentación de cambios, arquitectura, diagramas `.svg`/`.md` y QA | [`docs/README.md`](docs/README.md) |
+| **`dist/`** | Distribuible Web/PC organizado con assets compilados (`frontend/dist`, `backend/public/build`) y paquete Móvil preparado (omitiendo `.apk`/`.ipa` para incrustar luego) | [`dist/README.md`](dist/README.md) |
+
+---
+
+## 📌 Documentos Principales de Entrega
+
+- 📖 [**Manual de Usuario para Adultos (+40 años)**](docs/Manuales/Manual_Usuario_Adultos.md) — Uso ciudadano accesible WCAG 2.1 AA, selector `A / A+` y Ley 1581 de 2012.
+- 🧑‍⚖️ [**Manual de Administrador y Revisor Humano**](docs/Manuales/Manual_Administrador_Revisor.md) — Intervención editorial (`REQ-13`), moderación, Circuit Breaker y auditoría forense (`REQ-25`).
+- 🛠️ [**Manual de Despliegue e Infraestructura**](docs/Manuales/Manual_Despliegue_Infraestructura.md) — Topología Neon `pgvector`, Laravel 13, Docker multi-stage, FastAPI Python, CI/CD y clientes móviles.
+- 🤝 [**Onboarding de Redacciones Socias (`REQ-26`)**](docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md) — Especificación M2M `/api/v1/public/*` con `X-API-KEY` y `ClaimReview`.
+- 📑 [**Documentación Consolidada de la Iteración Final**](docs/Documentacion_Cambios/Documentacion_Consolidada_Iteracion_Final.md) — Memoria técnica completa (`REQ-01`..`REQ-35`) y matriz QA.
+- 📊 [**Evaluación Benchmark 500 Afirmaciones y Auditoría de Sesgo**](docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md) — Resultados empíricos ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Recall $81{,}2\%$, $\chi^2\ p = 0{,}711$).
+- 🏁 [**Retrospectiva Final y Acta de Traspaso (`REQ-28`)**](docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md) — Balance Scrum, lecciones aprendidas y entrega formal.
+
+---
+
+## ⚙️ Estado de Calidad y Automatización
+
+- **Pipelines CI/CD:** [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml), [`.github/workflows/build-android-apk.yml`](../../.github/workflows/build-android-apk.yml) y [`.github/workflows/build-ios-ipa.yml`](../../.github/workflows/build-ios-ipa.yml).
+- **Suites de Pruebas:** `163` pruebas backend PHPUnit (`2.464` aserciones documentadas en `19` archivos), `23` pruebas frontend Vitest (`8` suites) y `4` pruebas Python `unittest` (`190` pruebas totales).
+
+---
+
+## 👥 Integrantes del Proyecto
 
 | Integrante | Código | Rol |
 | :--- | :---: | :--- |
 | **Alberto Mario Galvis Echeverria** | `0222410070` | Analista de Requerimientos / Desarrollador FullStack |
 | **Camilo Isaac Acevedo Rueda** | `0222410049` | Analista de Calidad (QA) / Desarrollador FullStack |
-
----
-
-## Estado de la Entrega
-
-- [x] Documento de la iteración final y memoria técnica consolidada
-- [x] Evidencias complementarias, suites de pruebas (`190` tests al 100%) y releases móvil / web / Docker

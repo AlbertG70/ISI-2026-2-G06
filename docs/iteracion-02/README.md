@@ -25,9 +25,9 @@ Esta carpeta contiene los documentos técnicos, bitácoras de gestión y evidenc
 
 ## Guidelines y Persistencia del Proyecto
 
-- [x] **[Product Backlog Actualizado](Guidelines/Backlog%20del%20Proyecto.md)**: **35 requisitos** (28 de línea base en 4 fases = **157 SP** + 7 post-MVP = **39 SP**, más **11 acciones fundacionales** = **249 SP totales**).
+- [x] **[Product Backlog Actualizado](Guidelines/Backlog%20del%20Proyecto.md)**: **37 requisitos** (28 de línea base en 4 fases = **157 SP** + 9 post-MVP = **50 SP**, más **11 acciones fundacionales** = **260 SP** / **326 pts WBS**).
 - [x] **[Sprint Backlogs Realizados](Guidelines/Sprint_Backlog_Realizados.md)**: Detalle granular de los Sprint Backlogs (Sprints 1 a 8 y bloque evolutivo `v1.1.0`–`v1.5.1`), metas, tareas WBS, puntos y evidencias de código.
-- [x] **[Plan de Gestión, Desarrollo e Implementación](Guidelines/Plan_Gestion_Desarrollo_Implementacion.md)**: Estrategia Backend-First en 8 Sprints + evolución, matriz de riesgos, Hábeas Data (Ley 1581) y pipelines CI/CD (`ci.yml`, `build-ios-ipa.yml`).
+- [x] **[Plan de Gestión, Desarrollo e Implementación](Guidelines/Plan_Gestion_Desarrollo_Implementacion.md)**: Estrategia Backend-First en 8 Sprints + evolución, matriz de riesgos, Hábeas Data (Ley 1581) y pipelines CI/CD (`ci.yml`, `build-android-apk.yml`, `build-ios-ipa.yml`).
 - [x] **[Cronograma Maestro y Diagrama de Gantt](Guidelines/Diagrama_de_Gantt.md)**: Cronograma WBS de 16 semanas (S1 a S8 + post-MVP), hitos de control (Gates 0 a 5, incluyendo Gate Supervisor 5/5), exportación visual HTML (`Diagrama_de_Gantt_Visual.html`) y flujo de ruta crítica en Mermaid.
 - [x] **[Historial de Control y Bitácora de Decisiones](Guidelines/Historial_de_Control.md)**: Trazabilidad cronológica desde `v0.0.1` hasta `v1.5.1`.
 - [x] **[Changelog Oficial del Repositorio](../../CHANGELOG.md)**: Registro en formato Keep a Changelog en la raíz del proyecto.

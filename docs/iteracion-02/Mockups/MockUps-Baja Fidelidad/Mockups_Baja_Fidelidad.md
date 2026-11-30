@@ -57,7 +57,7 @@ Los mockups de baja fidelidad se han concebido siguiendo los principios de la ar
 
 La capa de presentación de DAGAZ implementa una arquitectura híbrida optimizada para máximo rendimiento, bajo consumo de batería y nula latencia perceptible:
 
-1. **Motor de Renderizado Servidor (SSR):** Vistas construidas sobre **Laravel 12 Blade Engine**, ubicadas en `frontend/views/` (replicadas en sincronía con `backend/resources/views/`). Esto garantiza que el HTML inicial posea semántica pura, sea indexable y accesible de inmediato para tecnologías de asistencia (lectores de pantalla NVDA, TalkBack y VoiceOver).
+1. **Motor de Renderizado Servidor (SSR):** Vistas construidas sobre **Laravel 13 Blade Engine**, ubicadas en `frontend/views/` (replicadas en sincronía con `backend/resources/views/`). Esto garantiza que el HTML inicial posea semántica pura, sea indexable y accesible de inmediato para tecnologías de asistencia (lectores de pantalla NVDA, TalkBack y VoiceOver).
 2. **Hidratación Reactiva del Cliente:** Módulos desacoplados en **JavaScript Vanilla (ES2022)** ubicados en `frontend/src/js/dagaz/`, los cuales consumen asíncronamente la API REST (`/api/v1/`) mediante autenticación basada en tokens Sanctum (`Bearer Token`). No se introducen frameworks monolíticos pesados (como React o Angular) para evitar el sobrecoste de renderizado en dispositivos móviles de gama de entrada.
 3. **Estilos y Maquetación:** **Tailwind CSS v4** con configuración adaptativa (`@theme`), escala fluida (`clamp()`), variables CSS dinámicas y soporte de modos de contraste.
 4. **PWA y Empaquetado Móvil:** Compatible como Progressive Web App (`manifest.webmanifest`) y empaquetable en aplicaciones Android nativas mediante el contenedor **Capacitor** presente en el directorio `mobile/`.
@@ -123,7 +123,7 @@ frontend/
 
 ### 2.3 Sistema de Diseño: Tokens, Tipografía y Accesibilidad (+40)
 
-El archivo [`frontend/src/css/app.css`](file:///c:/Users/Vss/ISI-2026-2-G06/frontend/src/css/app.css) establece las directrices que gobiernan todos los componentes:
+El archivo [`frontend/src/css/app.css`](../../../../frontend/src/css/app.css) establece las directrices que gobiernan todos los componentes:
 
 1. **Tipografía Base Adaptada (18px):**
    - Tamaño base de `html`: `font-size: 112.5%` ($18\text{px}$ estándar).

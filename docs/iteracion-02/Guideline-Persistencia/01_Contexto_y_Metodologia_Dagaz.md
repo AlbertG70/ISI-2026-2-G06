@@ -4,7 +4,7 @@
 > **Proyecto:** DAGAZ (Sistema de Detección y Verificación de Desinformación)  
 > **Organización:** ISI-CORP (2026-II)  
 > **Autores Originales:** Alberto Mario Galvis Echeverria, Camilo Isaac Acevedo Rueda  
-> **Actualización de Contexto:** Noviembre 2026 (`v1.4.1`)
+> **Actualización de Contexto:** 23 de Noviembre de 2026 (`v1.5.1`)
 
 ---
 
@@ -37,14 +37,14 @@ Construir un sistema integral para la detección y mitigación de desinformació
 ### 2.2 Objetivos Específicos
 1. **Identificación de Requisitos:** Formalizar requisitos funcionales, no funcionales y el modelo relacional-vectorial para verificación multicanal.
 2. **Diseño de Arquitectura:** Diseñar la arquitectura por capas desacoplada (ingesta multicanal, atomización, verificación cruzada multi-modelo, ponderación de credibilidad y veredictos explicables).
-3. **Desarrollo del Sistema:** Implementar el backend en **Laravel 13 (PHP 8.3–8.4)** sobre **PostgreSQL 18 con `pgvector` en Neon.tech** (con compatibilidad MariaDB/SQLite), microservicios **Python FastAPI** (OCR/STT), interfaz Web **Vite 8 + Tailwind CSS v4 + Blade** y clientes móviles **Capacitor 6** y **React Native / Expo SDK 58**.
-4. **Validación y Pruebas:** Ejecutar suites automatizadas de extremo a extremo (**169 pruebas pasando al 100%** entre PHPUnit, Vitest y Python `unittest`), benchmark de 500 afirmaciones ($\kappa = 0{,}794$, $F_1 = 0{,}828$), auditoría estadística de sesgo ($\chi^2 = 0{,}682$) y cumplimiento Ley 1581 de 2012.
+3. **Desarrollo del Sistema:** Implementar el backend en **Laravel 13 (PHP 8.3–8.4)** sobre **PostgreSQL 18 con `pgvector` en Neon.tech** (con compatibilidad MariaDB/SQLite), microservicios **Python FastAPI** (OCR/STT), streaming reactivo SSE + Consola CoT, búsqueda web en vivo (`BusquedaWebService`), empaquetado Docker multi-stage, interfaz Web **Vite 8 + Tailwind CSS v4 + Blade** y clientes móviles **Capacitor 6** y **React Native / Expo SDK 58**.
+4. **Validación y Pruebas:** Ejecutar suites automatizadas de extremo a extremo (**190 pruebas pasando al 100%**: 163 PHPUnit en 19 archivos, 23 Vitest en 8 archivos y 4 Python `unittest`), benchmark de 500 afirmaciones ($\kappa = 0{,}794$, $F_1 = 0{,}828$), auditoría estadística de sesgo ($\chi^2 = 0{,}682$) y cumplimiento Ley 1581 de 2012.
 
 ---
 
 ## 3. Metodología de Desarrollo: Scrum
 
-El proyecto se rigió por **Scrum** en 7 Sprints quincenales para el MVP, extendidos posteriormente mediante ciclos evolutivos incrementales (`v1.1.0` a `v1.4.1`).
+El proyecto se rigió por **Scrum** en 7 Sprints quincenales para el MVP, extendidos mediante el Sprint 8 y ciclos evolutivos incrementales (`v1.1.0` a `v1.5.1`).
 
 ### 3.1 Dinámicas y Reglas
 * **Principio de Entrega Continua:** Al culminar cada Sprint se entregó un incremento demostrable y probado automáticamente.
@@ -61,9 +61,9 @@ El proyecto se rigió por **Scrum** en 7 Sprints quincenales para el MVP, extend
 
 ---
 
-## 4. Product Backlog Priorizado (Línea Base + Evolución `v1.4.1`)
+## 4. Product Backlog Priorizado (Línea Base + Evolución `v1.5.1`)
 
-El backlog original comprendió **4 prioridades estratégicas (28 requisitos / 157 puntos de historia canónicos)** más **11 acciones fundacionales (`53` pts)**, ampliado post-MVP con **7 requisitos evolutivos (`REQ-29` a `REQ-35`, `39` pts)** para un total de **35 requisitos (`196` SP en requisitos; `249` SP totales)**. El detalle granular se encuentra en [`Backlog del Proyecto.md`](../Guidelines/Backlog%20del%20Proyecto.md).
+El backlog original comprendió **4 prioridades estratégicas (28 requisitos / 157 puntos de historia canónicos)** más **11 acciones fundacionales (`53` pts)**, ampliado post-MVP con **9 requisitos evolutivos (`REQ-29` a `REQ-37`, `50` pts)** para un total de **37 requisitos (`207` SP en requisitos; `260` SP en Product Backlog / `326` pts WBS en Sprints 1–8)**. El detalle granular se encuentra en [`Backlog_del_Proyecto.md`](../Guidelines/Backlog%20del%20Proyecto.md).
 
 ### 4.1 Prioridad 1: Esqueleto Funcional (45 Puntos Canónicos) — ✅ Completado
 * **REQ-01:** Extractor de afirmaciones verificables de un titular ($F_1 \ge 0{,}75$). *(8 pts)*
@@ -101,38 +101,41 @@ El backlog original comprendió **4 prioridades estratégicas (28 requisitos / 1
 * **REQ-27:** Manuales de procedimientos, despliegue y usuario (+40 / revisor). *(8 pts)*
 * **REQ-28:** Retrospectiva final y acta formal de traspaso. *(3 pts)*
 
-### 4.5 Fase Evolutiva Post-MVP (`REQ-29` a `REQ-35`, 39 Puntos) — ✅ Completado
+### 4.5 Fase Evolutiva Post-MVP (`REQ-29` a `REQ-37`, 50 Puntos) — ✅ Completado
 * **REQ-29:** Neon PostgreSQL SSL Serverless + tokens Sanctum UUID (`v1.1.0`). *(5 pts)*
 * **REQ-30:** Fallback semántico pedagógico sin errores ante ausencia de evidencia (`v1.1.0`). *(5 pts)*
 * **REQ-31:** Suite de 10 Mockups de Alta Fidelidad interactivos WCAG 2.1 AA (`v1.2.0`). *(6 pts)*
 * **REQ-32:** Proveedor unificado OpenRouter en `OpenAiDriver` (`v1.1.0`). *(5 pts)*
-* **REQ-33:** Consejo Multi-Modelo paralelo (`MultiModeloHarnessService` con GPT-4o, Claude 3.5, Gemini 2.0, DeepSeek-R1 y Qwen) + ingesta masiva Colombia (`v1.3.0`). *(6 pts)*
+* **REQ-33:** Consejo Multi-Modelo paralelo (`MultiModeloHarnessService` con GPT-4o, Claude 3.5, Gemini, DeepSeek-R1 y Qwen) + ingesta masiva Colombia (`v1.3.0`). *(6 pts)*
 * **REQ-34:** Clientes móviles duales (**Capacitor 6** en `mobile/` + **Expo SDK 58** en `mobile-expo/` con CI macOS `.ipa`, timeout 120s) (`v1.4.0`). *(7 pts)*
-* **REQ-35:** Normalización sin tildes PostgreSQL (`normalizarSinTildes`), contraste electoral 2026, parser OpenRouter (`<think>` / `reasoning` / `justificación`), salvaguarda anti-degradación `FALSO` -> `NO_VERIFICABLE` y 169 pruebas verdes (`v1.4.1`). *(5 pts)*
+* **REQ-35:** Normalización sin tildes PostgreSQL (`normalizarSinTildes`), contraste electoral 2026, parser OpenRouter (`<think>` / `reasoning` / `justificación`) y salvaguarda anti-degradación `FALSO` -> `NO_VERIFICABLE` (`v1.4.1`). *(5 pts)*
+* **REQ-36:** Streaming reactivo SSE (`/api/v1/verificacion/stream`), Consola CoT (`TSK-6.7`), Búsqueda Web en Vivo (`BusquedaWebService` + Google Search Grounding) y blindaje `SIN_EVIDENCIA` (`v1.5.0`). *(5 pts)*
+* **REQ-37:** Cadena de respaldo multi-modelo en `GeminiDriver`, empaquetado Docker multi-stage PaaS (`8000`/`8080`), workflow CI `build-android-apk.yml`, fix CoT/UTF-8 iOS y **190 pruebas verdes** (`v1.5.1`). *(6 pts)*
 
 ---
 
 ## 5. Modelo de Negocio Canvas (Resumen Estratégico)
 
-* **Propuesta de Valor:** Detección de desinformación en tiempo real mediante consejo multi-modelo; contraste con 80 fuentes jerarquizadas y auditables; explicación clara adaptada a adultos (+40).
+* **Propuesta de Valor:** Detección de desinformación en tiempo real mediante consejo multi-modelo, búsqueda web en vivo y streaming CoT; contraste con 80 fuentes jerarquizadas y auditables; explicación clara adaptada a adultos (+40).
 * **Segmento de Clientes:** Ciudadanos adultos (+40), redacciones periodísticas, fact-checkers y organizaciones de la sociedad civil.
-* **Canales:** Web móvil responsiva/PWA (`frontend/`), app híbrida Android/iOS (`mobile/` Capacitor 6), app nativa multiplataforma (`mobile-expo/` Expo SDK 58 + `.ipa` Sideloadly) y API REST M2M para salas de prensa.
+* **Canales:** Web móvil responsiva/PWA (`frontend/`), app híbrida Android/iOS (`mobile/` Capacitor 6), app nativa multiplataforma (`mobile-expo/` Expo SDK 58 + CI `.apk`/`.ipa`) y API REST M2M para salas de prensa.
 * **Relaciones con Clientes:** Interfaz de alto contraste (`A / A+`), notas comunitarias y calificación entre pares, historial personal y transparencia forense.
 * **Fuentes de Ingreso:** Licenciamiento de API REST B2B para medios (`/api/v1/public/*`), auditorías de trazabilidad y análisis institucional.
-* **Recursos Clave:** Pipeline Laravel 13, corpus vectorizado en Neon `pgvector`, grafo de 80 fuentes IFCN, microservicios Python FastAPI y Consejo Multi-Modelo.
+* **Recursos Clave:** Pipeline Laravel 13, corpus vectorizado en Neon `pgvector`, grafo de 80 fuentes IFCN, microservicios Python FastAPI, Consejo Multi-Modelo y Docker multi-stage.
 * **Aliados Clave:** Medios y verificadores certificados IFCN (*ColombiaCheck*, *La Silla Vacía*, *El Espectador*), universidades y proveedores LLM/OpenRouter.
-* **Estructura de Costos:** Talento humano, infraestructura cloud (Neon Serverless, hosting API), consumo controlado de tokens IA mediante Circuit Breaker y licenciamiento.
+* **Estructura de Costos:** Talento humano, infraestructura cloud (Neon Serverless, hosting Docker/PaaS), consumo controlado de tokens IA mediante Circuit Breaker y licenciamiento.
 
 ---
 
-## 6. Presupuesto Base del Proyecto
+## 6. Presupuesto Vigente del Proyecto (Referencia 2026)
 
-| Ítem | Categoría | Descripción | Cant. | Unidad | Valor Unitario (COP) | Total (COP) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Desarrollador Full Stack Junior** | Talento Humano | Desarrollo Full Stack - 16 semanas (Remoto) | 1 | Contrato Mes | $4.100.000 | $16.400.000 |
-| **Analista de Requerimientos Junior** | Talento Humano | Identificación y documentación - 16 semanas (Remoto) | 1 | Contrato Mes | $3.200.000 | $12.800.000 |
-| **Enterprise Architect (Corporate)** | Software / Licencias | Licencia para modelado UML de software | 1 | Licencia | $916.000 | $916.000 |
-| **TablePlus (Single License)** | Software / Licencias | Licencia para administración de bases de datos | 1 | Licencia | $236.000 | $236.000 |
-| **GitHub Team (2 usuarios)** | Software / Licencias | Suscripción por 4 meses (21 USD/mes/usuario) | 8 | Mes-Usuario | $66.000 | $520.000 |
-| **Fondo de Imprevistos (5%)** | Contingencias | Reserva para cambios de alcance o emergencias | 1 | Global | $1.543.600 | $1.543.600 |
-| **TOTAL ESTIMADO** | | | | | | **$32.415.600 COP** |
+El presupuesto técnico integral proyectado a 16 semanas (4 meses) asciende a **$61.309.500 COP** ($\approx \$15.327\text{ USD}$ a TRM de referencia $\$4.000\text{ COP/USD}$). El desglose detallado por rubros se encuentra en [`Presupuesto_de_Desarrollo.md`](../../Presupuesto%20de%20Desarrollo.md):
+
+| Categoría Presupuestal | Inversión (COP) | Participación |
+| :--- | :---: | :---: |
+| **1. Talento Humano Especializado** (Full Stack Web/Móvil, QA, MLOps/IA — 4 meses) | $47.200.000 | 76.99% |
+| **2. Servicios de Infraestructura Cloud, IA & RAG** (Neon `pgvector`, GPU/Open-Weight, Hosting Docker, APIs LLM) | $5.880.000 | 9.59% |
+| **3. Licencias de Programas y Software** (Enterprise Architect, TablePlus, GitHub Team, Postman Pro) | $2.110.000 | 3.44% |
+| **4. Recursos Tecnológicos y Entornos** (Amortización equipos y conectividad simétrica) | $3.200.000 | 5.22% |
+| **5. Fondo de Imprevistos y Contingencias (5%)** | $2.919.500 | 4.76% |
+| **TOTAL GENERAL ESTIMADO (16 SEMANAS)** | **$61.309.500 COP** | **100.00%** |

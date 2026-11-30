@@ -5,7 +5,28 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 > **Criterio de Versionamiento:**  
 > Versiones preliminares, de diseño, arquitectura y prototipado inician en `v0.0.x`.  
-> La versión `v0.1.0` marcó el cierre funcional Pre-Alpha; `v1.0.0` representa la liberación oficial del **Producto Mínimo Viable (MVP)**, y las versiones `v1.1.x`–`v1.4.x` documentan la evolución multi-agente, despliegue móvil dual e ingesta masiva continua.
+> La versión `v0.1.0` marcó el cierre funcional Pre-Alpha; `v1.0.0` representa la liberación oficial del **Producto Mínimo Viable (MVP)**, y las versiones `v1.1.x`–`v1.5.x` documentan la evolución multi-agente, streaming SSE, búsqueda web en vivo, despliegue móvil dual y Docker PaaS.
+
+---
+
+## [1.5.1] - 2026-11-17 a 2026-11-23
+### Añadido / Corregido
+- **Despliegue Docker Multi-Stage / PaaS y Cadena de Respaldo `GeminiDriver` (`REQ-37`, PR #26, #28, #29)**:
+  - Empaquetado productivo en [`Dockerfile`](Dockerfile) (Nginx + PHP-FPM 8.4 + Supervisor) con escucha simultánea en puertos `8000` y `8080` para Railway/PaaS, [`docker-compose.yml`](docker-compose.yml) y configuración de proxies/HTTPS (`trustedproxy.php`, `force_https`).
+  - Cadena automática de respaldo multi-modelo (`fallback_modelos`) ante errores HTTP 404/429/503 en [`GeminiDriver.php`](backend/app/Adapters/Ia/GeminiDriver.php) validada en [`GeminiDriverTest.php`](backend/tests/Unit/GeminiDriverTest.php), además de [`MultiModeloHarnessTest.php`](backend/tests/Unit/MultiModeloHarnessTest.php) y [`ProductionReadinessTest.php`](backend/tests/Feature/ProductionReadinessTest.php).
+  - Incorporación del workflow [`.github/workflows/build-android-apk.yml`](.github/workflows/build-android-apk.yml) para compilar `DAGAZ.apk` standalone desde `mobile-expo/`, y corrección de `ReferenceError` en consola CoT, tildes UTF-8 y fuente monoespaciada iOS en `mobile-expo/src/screens/VerificarScreen.js`.
+  - Consolidación de la batería verificada a **190 pruebas automatizadas**: **163 PHPUnit** (19 archivos: 39 Unit + 124 Feature, **2.464 aserciones**), **23 Vitest** (8 archivos) y **4 Python `unittest`** (1 archivo).
+  - Organización formal de la entrega final en [`docs/iteracion-final/`](docs/iteracion-final/README.md) (`BD/`, `fuentes/`, `docs/`, `dist/`).
+
+---
+
+## [1.5.0] - 2026-11-14
+### Añadido
+- **Streaming Reactivo SSE, Consola CoT, Búsqueda Web en Vivo y Blindaje `SIN_EVIDENCIA` (`REQ-36`, PR #27)**:
+  - Canal Server-Sent Events en `POST /api/v1/verificacion/stream` ([`VerificacionController.php`](backend/app/Http/Controllers/VerificacionController.php), [`VerificacionService.php`](backend/app/Services/VerificacionService.php)) con emisión híbrida de hitos de progreso y streaming palabra por palabra.
+  - **Consola de Pensamiento (Chain-of-Thought)** en Web (`frontend/views/verificacion/index.blade.php`, `verificar.js`) y móvil (`VerificarScreen.js`).
+  - Integración de búsqueda web en tiempo real ([`BusquedaWebService.php`](backend/app/Services/BusquedaWebService.php) + Google Search Grounding en `GeminiDriver`) validada en [`BusquedaWebServiceTest.php`](backend/tests/Unit/BusquedaWebServiceTest.php).
+  - Blindaje heurístico `SIN_EVIDENCIA` (0.0% / `FALSO` ante menciones aisladas sin refrendación) en [`BusquedaSemanticaService.php`](backend/app/Services/BusquedaSemanticaService.php) y modo autónomo local en APK Android Capacitor.
 
 ---
 
@@ -72,7 +93,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 - **Liberación Oficial del Producto Mínimo Viable (MVP) DAGAZ**:
   - Cierre formal de los **7 Sprints** del ciclo Scrum, completando el 100% de los **28 requisitos funcionales y no funcionales originales** (`REQ-01` a `REQ-28`, 157 SP) y los 7 Casos de Uso (`CU01`–`CU07`).
-  - Entrega de los tres manuales operativos ([`Manual_Usuario_Adultos.md`](docs/iteracion-final/Manual_Usuario_Adultos.md), [`Manual_Administrador_Revisor.md`](docs/iteracion-final/Manual_Administrador_Revisor.md), [`Manual_Despliegue_Infraestructura.md`](docs/iteracion-final/Manual_Despliegue_Infraestructura.md)) y acta de traspaso en [`docs/iteracion-final/`](docs/iteracion-final/).
+  - Entrega de los tres manuales operativos ([`Manual_Usuario_Adultos.md`](docs/iteracion-final/docs/Manuales/Manual_Usuario_Adultos.md), [`Manual_Administrador_Revisor.md`](docs/iteracion-final/docs/Manuales/Manual_Administrador_Revisor.md), [`Manual_Despliegue_Infraestructura.md`](docs/iteracion-final/docs/Manuales/Manual_Despliegue_Infraestructura.md)) y acta de traspaso en [`docs/iteracion-final/`](docs/iteracion-final/).
 
 ---
 
@@ -86,8 +107,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ## [0.0.34] - 2026-10-06
 ### Añadido
 - **Consolidación Académica y Forense de Iteración Final**:
-  - Ejecución formal del benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Exhaustividad $81{,}2\%$) y auditoría de sesgo político ($\chi^2 = 0{,}682$, $p > 0{,}05$) en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](docs/iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md).
-  - Protocolo de onboarding para redacciones socias (`El Espectador`, `ColombiaCheck`, `La Silla Vacía`) en [`Onboarding_Redacciones_Socias_REQ26.md`](docs/iteracion-final/Onboarding_Redacciones_Socias_REQ26.md) y retrospectiva ágil en [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](docs/iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md).
+  - Ejecución formal del benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Exhaustividad $81{,}2\%$) y auditoría de sesgo político ($\chi^2 = 0{,}682$, $p > 0{,}05$) en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](docs/iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md).
+  - Protocolo de onboarding para redacciones socias (`El Espectador`, `ColombiaCheck`, `La Silla Vacía`) en [`Onboarding_Redacciones_Socias_REQ26.md`](docs/iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md) y retrospectiva ágil en [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](docs/iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md).
 
 ---
 

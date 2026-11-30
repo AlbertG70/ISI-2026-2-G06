@@ -31,22 +31,19 @@ docs/
 ├── iteracion-03/          # Fase 3: Evaluación Formal, Benchmark 500, UI Accesible y Pruebas Piloto
 │   └── README.md          # Entregables consolidados de QA, UI y pilotaje
 │
-├── iteracion-final/       # Fase 4: CI/CD, Manuales, Traspaso, Liberación MVP y Evolución
-│   ├── Documentacion_Consolidada_Iteracion_Final.md # Memoria técnica consolidada del proyecto
-│   ├── Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md # Certificación empírica y sesgo
-│   ├── Manual_Usuario_Adultos.md                 # Guía para adultos (+40 años) WCAG 2.1 AA
-│   ├── Manual_Administrador_Revisor.md           # Protocolo de rectificación editorial (REQ-13)
-│   ├── Manual_Despliegue_Infraestructura.md      # Infraestructura, Nginx, Docker, PaaS y PostgreSQL
-│   ├── Onboarding_Redacciones_Socias_REQ26.md    # Integración M2M para salas de redacción aliadas
-│   ├── Retrospectiva_Final_y_Acta_Traspaso_REQ28.md # Acta formal de cierre y lecciones aprendidas
-│   └── README.md          # Resumen de la iteración final
+├── iteracion-final/       # Entrega Final: BD, fuentes, docs y dist (Manuales, Traspaso, Liberación MVP y Evolución)
+│   ├── BD/                # Esquema oficial PostgreSQL 18 + pgvector (Raiden.sql)
+│   ├── fuentes/           # Código fuente organizado por plataforma (web/ y movil/)
+│   ├── docs/              # Documentación consolidada sin duplicados (Manuales, Documentacion_Cambios, Arquitectura_y_Diseno, Diagramas_y_Mockups, Calidad_y_Evaluacion)
+│   ├── dist/              # Distribuibles organizados para Web/PC y Móvil (sin .apk/.ipa)
+│   └── README.md          # Índice general de la entrega final
 │
 ├── app-icons/             # Recursos gráficos oficiales para Android (Play Store) e iOS (AppIcon.appiconset)
 │
 ├── mockups-alta-fidelidad/# Galería interactiva de 10 prototipos HTML5 accesibles (WCAG 2.1 AA)
 │   └── index.html         # Selector de vistas responsivas para adultos mayores (+40)
 │
-└── Presupuesto de Desarrollo.md # Estimación presupuestal técnica a año fiscal 2026 ($57.6M COP)
+└── Presupuesto de Desarrollo.md # Estimación presupuestal técnica a año fiscal 2026 ($61.309.500 COP)
 ```
 
 ---
@@ -54,14 +51,14 @@ docs/
 ## 🧭 Documentos Clave de Consulta Rápida
 
 - 📱 **[Clientes Móviles: Capacitor 6](../mobile/README.md) y [React Native / Expo SDK 58](../mobile-expo/README.md)**: Cliente nativo iOS/Android para adultos (+40 años), selector `A / A+`, streaming de pensamiento fáctico, compilación `DAGAZ.ipa` para Sideloadly y contenedor Android APK.
-- 📋 **[Product Backlog Actualizado (v1.4.1)](iteracion-01/Guidelines/Backlog%20del%20Proyecto.md)**: 35 requisitos (28 base + 7 evolución post-MVP), 196 puntos de historia + 53 fundacionales y matriz de trazabilidad completa.
+- 📋 **[Product Backlog Actualizado (`v1.5.1`)](iteracion-final/docs/Documentacion_Cambios/Backlog_del_Proyecto.md)**: 37 requisitos (28 base + 9 evolución post-MVP), 207 SP de requisitos + 53 fundacionales (`260 SP` / `326 pts WBS`) y matriz de trazabilidad completa.
 - 🎨 **[Portal de Mockups de Alta Fidelidad](mockups-alta-fidelidad/index.html)**: 10 vistas interactivas HTML5/Tailwind para Adultos (+40) bajo norma WCAG 2.1 AA.
-- 💰 **[Presupuesto de Desarrollo 2026](Presupuesto%20de%20Desarrollo.md)**: Estimación financiera detallada a 16 semanas (\$57.600.000 COP) para talento humano, clúster GPU de inferencia, Neon.tech y licencias.
-- 📑 **[Memoria Técnica Consolidada](iteracion-final/Documentacion_Consolidada_Iteracion_Final.md)**: Arquitectura Laravel 13, Consejo Multi-Modelo, streaming SSE, búsqueda web en vivo, **190 pruebas automatizadas (163 PHPUnit, 23 Vitest, 4 Python)** y evaluación empírica.
-- 📜 **[Historial de Control y Bitácora de Decisiones](iteracion-02/Guidelines/Historial_de_Control.md)**: Registro cronológico oficial de todas las decisiones técnicas y evolutivas.
-- 🏷️ **[Changelog Estándar del Proyecto](../CHANGELOG.md)**: Historial de versiones del repositorio en formato Keep a Changelog.
-- 📅 **[Cronograma Maestro y Diagrama de Gantt](iteracion-02/Guidelines/Diagrama_de_Gantt.md)**: Planificación temporal detallada de los 8 Sprints, hitos de control (Gates 0 a 4), fase evolutiva y dependencias en Mermaid.
-- 🛠️ **[Plan de Gestión y Desarrollo](iteracion-02/Guidelines/Plan_Gestion_Desarrollo_Implementacion.md)**: Reglas Backend-First, calidad QA, CI/CD (`ci.yml` + `build-ios-ipa.yml`) y Ley 1581 de 2012.
+- 💰 **[Presupuesto de Desarrollo 2026](Presupuesto%20de%20Desarrollo.md)**: Estimación financiera detallada a 16 semanas (\$61.309.500 COP) para talento humano, inferencia multi-modelo, Neon.tech, Docker PaaS y licencias.
+- 📑 **[Memoria Técnica Consolidada](iteracion-final/docs/Documentacion_Cambios/Documentacion_Consolidada_Iteracion_Final.md)**: Arquitectura Laravel 13, Consejo Multi-Modelo, streaming SSE, búsqueda web en vivo, **190 pruebas automatizadas (163 PHPUnit en 19 archivos, 23 Vitest, 4 Python)** y evaluación empírica.
+- 📜 **[Historial de Control y Bitácora de Decisiones](iteracion-final/docs/Documentacion_Cambios/Historial_de_Control.md)**: Registro cronológico oficial de todas las decisiones técnicas y evolutivas (`v0.0.1` → `v1.5.1`).
+- 🏷️ **[Changelog Estándar del Proyecto](../CHANGELOG.md)**: Historial de versiones del repositorio en formato Keep a Changelog (`v0.0.1` → `v1.5.1`).
+- 📅 **[Cronograma Maestro y Diagrama de Gantt](iteracion-final/docs/Documentacion_Cambios/Diagrama_de_Gantt.md)**: Planificación temporal detallada de los 8 Sprints, hitos de control (Gates 0 a 5), fase evolutiva y dependencias en Mermaid.
+- 🛠️ **[Plan de Gestión y Desarrollo](iteracion-final/docs/Documentacion_Cambios/Plan_Gestion_Desarrollo_Implementacion.md)**: Reglas Backend-First, calidad QA, CI/CD (`ci.yml` + `build-android-apk.yml` + `build-ios-ipa.yml`) y Ley 1581 de 2012.
 - ⚙️ **[Documentación Técnica del Backend](iteracion-02/Documentacion_Funcional_Tecnica_Backend_6_Tareas.md)**: Pipeline de 14 etapas, Consejo Multi-Modelo (`MultiModeloHarnessService`), microservicios FastAPI, contratos OpenAPI y catálogo REST v1.
 - 🗄️ **[Diseño de Base de Datos y Diccionario](../database/Documentacion-Raiden.md)**: Esquema de 10 tablas, PostgreSQL 18 con `pgvector` en Neon.tech y script DDL [`Raiden.sql`](../database/Raiden.sql).
 

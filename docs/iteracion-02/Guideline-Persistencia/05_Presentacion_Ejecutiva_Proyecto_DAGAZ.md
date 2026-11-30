@@ -3,8 +3,8 @@
 > **Sistema:** DAGAZ — Plataforma Multicanal de Detección de Desinformación y Verificación de Contenidos  
 > **Organización:** ISI-CORP (Periodo Académico 2026-II)  
 > **Autores:** Alberto Mario Galvis Echeverria, Camilo Isaac Acevedo Rueda  
-> **Estado Global del Proyecto:** ✅ **100% Completado — Versión Vigente `v1.4.1`** (MVP Liberado + Consejo Multi-Modelo + Ecosistema Móvil Dual Capacitor 6 / Expo SDK 58)  
-> **Fecha de Actualización:** 09 de Noviembre de 2026
+> **Estado Global del Proyecto:** ✅ **100% Completado — Versión Vigente `v1.5.1`** (MVP Liberado + Consejo Multi-Modelo + Streaming SSE/CoT + Búsqueda Web + Docker PaaS + Ecosistema Móvil Dual Capacitor 6 / Expo SDK 58)  
+> **Fecha de Actualización:** 23 de Noviembre de 2026
 
 ---
 
@@ -42,8 +42,8 @@ Construir un sistema integral para la detección y mitigación de desinformació
 ### 3.2 Objetivos Específicos
 1. **Ingeniería de Requisitos y Modelado:** Formalizar requisitos, casos de uso (`CU01`–`CU07`), diagramas UML/DSS y esquema relacional-vectorial.
 2. **Arquitectura por Capas:** Desacoplar presentación Web/Móvil, controladores REST v1, adaptadores IA/multicanal, consejo multi-modelo y persistencia.
-3. **Implementación Multiplataforma:** Backend en **Laravel 13 (`PHP 8.3–8.4`)** sobre **PostgreSQL 18 + `pgvector`** (con soporte MariaDB/SQLite), microservicios **Python FastAPI**, frontend **Vite 8 + Tailwind CSS v4 + Blade** y clientes móviles **Capacitor 6** (`mobile/`) y **Expo SDK 58** (`mobile-expo/`).
-4. **Validación Estadística, QA y Cumplimiento:** **169 pruebas automatizadas aprobadas al 100%**, benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión **84.6%**, Exhaustividad **81.2%**, $F_1 = 0{,}828$), auditoría de sesgo ($\chi^2 = 0{,}682$, $p > 0{,}05$) y cumplimiento **Ley 1581 de 2012**.
+3. **Implementación Multiplataforma:** Backend en **Laravel 13 (`PHP 8.3–8.4`)** sobre **PostgreSQL 18 + `pgvector`** (con soporte MariaDB/SQLite), microservicios **Python FastAPI**, streaming SSE + Consola CoT, `BusquedaWebService`, despliegue **Docker multi-stage (`8000`/`8080`)**, frontend **Vite 8 + Tailwind CSS v4 + Blade** y clientes móviles **Capacitor 6** (`mobile/`) y **Expo SDK 58** (`mobile-expo/`).
+4. **Validación Estadística, QA y Cumplimiento:** **190 pruebas automatizadas aprobadas al 100%** (163 PHPUnit en 19 archivos, 23 Vitest en 8 suites y 4 Python `unittest`), benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión **84.6%**, Exhaustividad **81.2%**, $F_1 = 0{,}828$), auditoría de sesgo ($\chi^2 = 0{,}682$, $p > 0{,}05$) y cumplimiento **Ley 1581 de 2012**.
 
 ---
 
@@ -62,25 +62,26 @@ Construir un sistema integral para la detección y mitigación de desinformació
 
 ---
 
-## 5. Arquitectura del Sistema y Stack Tecnológico Vigente (`v1.4.1`)
+## 5. Arquitectura del Sistema y Stack Tecnológico Vigente (`v1.5.1`)
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                        ARQUITECTURA POR CAPAS (DAGAZ v1.4.1)                 │
+│                        ARQUITECTURA POR CAPAS (DAGAZ v1.5.1)                 │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ 1. CLIENTES Y PRESENTACIÓN (+40 WCAG 2.1 AA)                                 │
-│    • Web SSR/PWA: Vite 8 + Tailwind CSS v4 + Blade (frontend/views/)         │
+│    • Web SSR/PWA: Vite 8 + Tailwind CSS v4 + Blade + Consola CoT (SSE)       │
 │    • Móvil Híbrido: mobile/ (Capacitor 6, Android & iOS webDir)              │
-│    • Móvil Nativo: mobile-expo/ (React Native + Expo SDK 58 + CI DAGAZ.ipa)  │
+│    • Móvil Nativo: mobile-expo/ (Expo SDK 58 + CI .apk y .ipa Sideloadly)    │
 │    • Redacciones Aliadas M2M: Endpoints /api/v1/public/* con X-API-KEY       │
 ├───────────────────────────────────────┬──────────────────────────────────────┤
 │ 2. NÚCLEO BACKEND (Laravel 13)        │ 3. ADAPTADORES IA & MULTICANAL       │
-│    • VerificacionController           │    • AdaptadorApiIaInterface:        │
+│    • VerificacionController (+ SSE)   │    • AdaptadorApiIaInterface:        │
 │    • PublicPartnerApiController       │      OpenAI, OpenRouter (<think>/    │
-│    • AuditoriaController (ClaimReview)│      reasoning), Gemini, Ollama      │
-│    • AuthController (Sanctum / Ley1581)│   • MultiModeloHarnessService (Pool) │
-│    • BusquedaSemantica (normalizarSin │    • Microservicios Python FastAPI:  │
-│      Tildes + contraste 2026)         │      OCR (:5001) & STT (:5002)       │
+│    • AuditoriaController (ClaimReview)│      reasoning), Gemini (c/fallback),│
+│    • AuthController (Sanctum / Ley1581)│     Ollama Local                    │
+│    • BusquedaSemantica (normalizarSin │    • MultiModeloHarnessService (Pool)│
+│      Tildes + SIN_EVIDENCIA + 2026)   │    • BusquedaWebService (Live Web)   │
+│    • Docker Multi-Stage (8000 / 8080) │    • Python FastAPI: OCR/STT         │
 ├───────────────────────────────────────┴──────────────────────────────────────┤
 │ 4. PERSISTENCIA DUAL (PostgreSQL 18 pgvector Neon SSL / MariaDB / SQLite)    │
 │    • 10 Tablas de dominio UUID + personal_access_tokens UUID (Sanctum)       │
@@ -96,7 +97,7 @@ Construir un sistema integral para la detección y mitigación de desinformació
 
 ---
 
-## 6. Fases Ejecutadas y Evolución del Proyecto (`v0.0.1` → `v1.4.1`)
+## 6. Fases Ejecutadas y Evolución del Proyecto (`v0.0.1` → `v1.5.1`)
 
 ```mermaid
 timeline
@@ -106,41 +107,41 @@ timeline
     Fase 2 (Completada) : Sprint 3 - Grafo 80 Fuentes, Archive y Notas : Sprint 4 - API Publica, Interlingue, ClaimReview : Gate 1 Backend Freeze
     Fase 3 (Completada) : Sprint 5 - Vite 8, Tailwind v4, Blade y 23 Vitest : Gate 2 Frontend Freeze : Sprint 6 - Benchmark 500, Sesgo Chi2 y Piloto
     Fase 4 (Completada) : Sprint 7 - CI/CD ci.yml, Manuales, Socios 2-3 : Gate 3 Pre-Alpha : Liberacion MVP v1.0.0
-    Post-MVP (Completada) : Neon SSL UUID, OpenRouter y 10 Mockups AF : MultiModeloHarnessService e Ingesta Colombia : Capacitor 6 + Expo SDK 58 + IPA CI : Normalizacion PG 2026 y 169 Tests Verdes
+    Post-MVP v1.1-v1.4 (Completada) : Neon SSL UUID, OpenRouter y 10 Mockups AF : MultiModeloHarnessService e Ingesta Colombia : Capacitor 6 + Expo SDK 58 + IPA CI : Normalizacion PG 2026
+    Post-MVP v1.5-v1.5.1 (Completada) : Streaming SSE, Consola CoT y BusquedaWebService : Gemini Fallback y Docker PaaS 8000/8080 : CI Android APK y 190 Tests Verdes
 ```
 
 ---
 
-## 7. Presupuesto Base y Recursos Asignados
+## 7. Presupuesto Técnico y Recursos Asignados (Referencia 2026)
 
-El presupuesto base del proyecto se estimó en **$32.415.600 COP** para el ciclo completo de ingeniería y desarrollo:
+El presupuesto técnico integral proyectado a 16 semanas (4 meses) se estima en **$61.309.500 COP** ($\approx \$15.327\text{ USD}$ a TRM base $\$4.000\text{ COP/USD}$), detallado en [`Presupuesto_de_Desarrollo.md`](../../Presupuesto%20de%20Desarrollo.md):
 
-| Rubro / Concepto | Duración | Inversión (COP) |
+| Rubro / Categoría | Alcance / Duración | Inversión (COP) |
 | :--- | :--- | :---: |
-| Desarrollador Full Stack Junior (Remoto) | 16 semanas | $16.400.000 |
-| Analista de Requerimientos Junior | 16 semanas | $12.800.000 |
-| Licencia Enterprise Architect Corporate | 1 usuario | $916.000 |
-| Licencia TablePlus | 1 usuario | $236.000 |
-| GitHub Team (Suscripción x 4 meses) | 2 usuarios | $520.000 |
-| Fondo de Imprevistos y Contingencias (5%) | Global | $1.543.600 |
-| **TOTAL PRESUPUESTADO ESTIMADO** | | **$32.415.600 COP** |
+| Talento Humano Especializado (Full Stack Web/Móvil, QA, MLOps/IA) | 16 semanas (4 meses × 3 roles) | $47.200.000 |
+| Infraestructura Cloud, IA & RAG (Neon `pgvector`, GPU/Open-Weight, Docker PaaS, APIs LLM) | 16 semanas + bolsa global APIs | $5.880.000 |
+| Licencias de Programas y Software (Enterprise Architect, TablePlus, GitHub Team, Postman Pro) | Licencias anuales y 4 meses | $2.110.000 |
+| Recursos Tecnológicos y Entornos (Amortización equipos y fibra simétrica) | 4 meses | $3.200.000 |
+| Fondo de Imprevistos y Contingencias (5%) | Global | $2.919.500 |
+| **TOTAL PRESUPUESTADO ESTIMADO** | | **$61.309.500 COP** |
 
 ---
 
 ## 8. Marco de Calidad, Seguridad y Gobernanza
 
-1. **Pirámide de Pruebas Automatizadas (`169` Pruebas al 100%):**
-   * **Backend (PHPUnit 12.5 sobre Laravel 13):** **142 pruebas** (`27 Unit` con 94 aserciones + `115 Feature` con 2.228 aserciones = **2.322 aserciones**, 0 fallos).
-   * **Frontend (Vitest 5.0 + Happy-DOM):** **23 pruebas** en **8 suites**, 0 fallos.
-   * **Microservicios Python (`unittest`):** **4 pruebas** en `test_services.py`, 0 fallos.
-   * **Pipeline CI/CD Dual:** Validación automática en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (backend PHP 8.4 + frontend Vite/Vitest + Capacitor `mobile-container`) y compilación nativa iOS `.ipa` en [`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml).
+1. **Pirámide de Pruebas Automatizadas (`190` Pruebas al 100%):**
+   * **Backend (PHPUnit 12.5 sobre Laravel 13):** **163 pruebas** en **19 archivos** (`39 Unit` + `124 Feature` = **2.464 aserciones**, 0 fallos).
+   * **Frontend (Vitest 5.0 + Happy-DOM):** **23 pruebas** en **8 suites** (`68` aserciones), 0 fallos.
+   * **Microservicios Python (`unittest`):** **4 pruebas** en `test_services.py` (`12` aserciones), 0 fallos.
+   * **Pipeline CI/CD Triple:** Validación automática en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (backend PHP 8.4 + frontend Vite/Vitest + Capacitor `mobile-container`), compilación Android APK en [`.github/workflows/build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml) y compilación nativa iOS `.ipa` en [`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml).
 2. **Seguridad, Resiliencia y Ley 1581 de 2012:**
    * Hashing **Bcrypt**, autenticación **Sanctum UUID** (`personal_access_tokens`), descarga ARCO y derecho al olvido en cascada (`DELETE /api/v1/auth/cuenta`).
    * SSL obligatorio en Neon (`DB_SSLMODE=require`), control de costes vía **Circuit Breaker** y auditoría `logs_comunicador_api`.
 
 ---
 
-## 9. Resumen del Estado Final Vigente (`v1.4.1`)
+## 9. Resumen del Estado Final Vigente (`v1.5.1`)
 
 | Bloque / Componente | Estado Actual |
 | :--- | :--- |
@@ -149,4 +150,5 @@ El presupuesto base del proyecto se estimó en **$32.415.600 COP** para el ciclo
 | Sprints 5–7: Frontend Vite 8 / Tailwind v4 / Blade (+40), Benchmark 500 ($F_1=0{,}828$), Sesgo ($\chi^2=0{,}682$), Manuales y CI/CD | ✅ **100% Completado** |
 | Post-MVP `v1.1.0`–`v1.2.0`: Neon UUID, OpenRouter, Fallback Semántico y 10 Mockups Alta Fidelidad | ✅ **100% Completado** |
 | Post-MVP `v1.3.0`: Consejo Multi-Modelo Paralelo (`MultiModeloHarnessService`) + Ingesta Colombia (`ingesta_noticias_colombia.py`) | ✅ **100% Completado** |
-| Post-MVP `v1.4.0`–`v1.4.1`: Dual Móvil (`Capacitor 6` + `Expo SDK 58` + `.ipa` CI), `normalizarSinTildes()`, Contraste 2026, `<think>`/`reasoning` y **169 Tests Verdes** | ✅ **100% Completado** |
+| Post-MVP `v1.4.0`–`v1.4.1`: Dual Móvil (`Capacitor 6` + `Expo SDK 58` + `.ipa` CI), `normalizarSinTildes()`, Contraste 2026 y `<think>`/`reasoning` | ✅ **100% Completado** |
+| Post-MVP `v1.5.0`–`v1.5.1`: Streaming SSE + Consola CoT, `BusquedaWebService`, `GeminiDriver` fallback, Docker PaaS (`8000`/`8080`), CI `.apk` y **190 Tests Verdes** | ✅ **100% Completado** |

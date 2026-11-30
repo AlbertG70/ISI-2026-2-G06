@@ -2,9 +2,9 @@
 
 > **Documento de Especificación Arquitectónica, Patrones y Diagramas de Interacción**  
 > **Proyecto:** DAGAZ  
-> **Stack Técnico Vigente (`v1.4.1`):** **Laravel 13 (`^13.17`)** / PHP `^8.3`–`8.4`, PostgreSQL 18 + `pgvector` en Neon.tech (compatibilidad MariaDB/SQLite), Python FastAPI (OCR/STT), Vite 8 + Tailwind CSS v4 + Blade, **Capacitor 6** (`mobile/`) y **React Native / Expo SDK 58** (`mobile-expo/`).  
+> **Stack Técnico Vigente (`v1.5.1`):** **Laravel 13 (`^13.17`)** / PHP `^8.3`–`8.4`, PostgreSQL 18 + `pgvector` en Neon.tech (compatibilidad MariaDB/SQLite), Python FastAPI (OCR/STT), Vite 8 + Tailwind CSS v4 + Blade, **Capacitor 6** (`mobile/`), **React Native / Expo SDK 58** (`mobile-expo/`) y Docker multi-stage (`8000`/`8080`).  
 > **Ubicación de DCD:** [`Diagrama_Clases_Diseno.md`](../../iteracion-01/Diagramas/Clases%20de%20Diseno/Diagrama_Clases_Diseno.md)  
-> **Ubicación de DSS (Caja Gris):** [`DSS (Caja Gris)/`](../../iteracion-01/Diagramas/DSS%20%28Caja%20Gris%29/)
+> **Ubicación de DSS (Caja Gris):** [`DSS_Caja_Gris/`](../../iteracion-01/Diagramas/DSS%20%28Caja%20Gris%29/)
 
 ---
 
@@ -42,10 +42,12 @@ El sistema DAGAZ sigue un diseño modular **Backend-First** con separación estr
 │        SERVICIOS DE DOMINIO Y CORE           │  │       SERVICIOS DE IA Y SOPORTE      │
 │ - VerificacionService (Pipeline 14 etapas)   │  │ - MultiModeloHarnessService (Pool)   │
 │ - BusquedaSemanticaService (KNN + Léxico +   │  │   (GPT-4o, Claude, Gemini, DeepSeek, │
-│   normalizarSinTildes + Contraste 2026)      │  │    Qwen; salvaguarda anti-downgrade) │
-│ - ArchiveOrgService (Wayback / CDX 365d)     │  │ - AuditoriaExportService (ClaimReview│
-│ - ServicioInterlingue (Contraste ES <-> EN)  │  │   JSON Forense SHA-256, CSV BOM)     │
-│ - CircuitBreakerService (Costes/Tokens LLM)  │  │ - PartnerApiService (M2M Socios)     │
+│   normalizarSinTildes + Contraste 2026 +     │  │    Qwen; salvaguarda anti-downgrade) │
+│   blindaje SIN_EVIDENCIA)                    │  │ - BusquedaWebService (Live Web +     │
+│ - ArchiveOrgService (Wayback / CDX 365d)     │  │   Google Search Grounding)           │
+│ - ServicioInterlingue (Contraste ES <-> EN)  │  │ - AuditoriaExportService (ClaimReview│
+│ - CircuitBreakerService (Costes/Tokens LLM)  │  │   JSON Forense SHA-256, CSV BOM)     │
+│ - Streaming SSE (/api/v1/verificacion/stream)│  │ - PartnerApiService (M2M Socios)     │
 └──────────────────────┬───────────────────────┘  └──────────────────────────────────────┘
                        │
         ┌──────────────┴─────────────────────────┐
@@ -54,16 +56,17 @@ El sistema DAGAZ sigue un diseño modular **Backend-First** con separación estr
 │  ADAPTADORES DE INFRAESTRUCTURA │   │             CAPA DE PERSISTENCIA Y DATOS         │
 │ - IaDriverFactory / Drivers IA  │   │  PostgreSQL 18 + pgvector en Neon.tech (SSL)     │
 │   (OpenAI, OpenRouter <think>/  │   │  - 10 Tablas de dominio UUID + tokens Sanctum    │
-│    reasoning, Gemini, Local LLM)│   │  - Tabla documentos: vector(384) KNN en SSD      │
-│ - AdaptadorMulticanal (HTTP)    │   │  - Grafo de 80 Fuentes categorizadas IFCN        │
-│   - Microservicio OCR (:5001)   │   │  - Entorno local compatible: MariaDB / SQLite    │
-│   - Microservicio STT (:5002)   │   │  - Ingesta: ActualizarNoticiasCommand / Python   │
+│    reasoning, Gemini c/fallback │   │  - Tabla documentos: vector(384) KNN en SSD      │
+│    modelos, Local LLM)          │   │  - Grafo de 80 Fuentes categorizadas IFCN        │
+│ - AdaptadorMulticanal (HTTP)    │   │  - Entorno local compatible: MariaDB / SQLite    │
+│   - Microservicio OCR (:5001)   │   │  - Ingesta: ActualizarNoticiasCommand / Python   │
+│   - Microservicio STT (:5002)   │   │  - Runtime PaaS: Docker Nginx+PHP-FPM (8000/8080)│
 └─────────────────────────────────┘   └──────────────────────────────────────────────────┘
 ```
 
 ### 1.1 Principios Arquitectónicos Clave
-1. **Agnosticismo Strategy + Consejo Multi-Modelo en Paralelo:**  
-   `AdaptadorApiIaInterface` desacopla el motor de inferencia (`OpenAiDriver` compatible con OpenAI y OpenRouter —limpiando `<think>` y leyendo `reasoning`—, `GeminiDriver`, `LocalLlmDriver`). Además, [`MultiModeloHarnessService`](../../../backend/app/Services/MultiModeloHarnessService.php) ejecuta validaciones paralelas vía `Http::pool` con calibración configurable y salvaguarda explícita que evita degradar `FALSO` a `NO_VERIFICABLE`.
+1. **Agnosticismo Strategy + Consejo Multi-Modelo en Paralelo + Resiliencia Gemini:**  
+   `AdaptadorApiIaInterface` desacopla el motor de inferencia (`OpenAiDriver` compatible con OpenAI y OpenRouter —limpiando `<think>` y leyendo `reasoning`—, `GeminiDriver` con cadena automática `fallback_modelos` y Google Search Grounding, `LocalLlmDriver`). Además, [`MultiModeloHarnessService`](../../../backend/app/Services/MultiModeloHarnessService.php) ejecuta validaciones paralelas vía `Http::pool` con calibración configurable y salvaguarda explícita que evita degradar `FALSO` a `NO_VERIFICABLE`.
 2. **Abstracción Multicanal de Entrada:**  
    Texto plano, URLs, imágenes (vía OCR `ocr_service/app.py` con Pillow y `pytesseract` en `:5001`) y audios (vía STT `stt_service/app.py` con `SpeechRecognition` en `:5002`) se normalizan hacia `Contenido`.
 3. **Ponderación Jerárquica en 4 Niveles IFCN (80 Fuentes):**  

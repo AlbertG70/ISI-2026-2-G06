@@ -6,15 +6,15 @@
 > **Equipo Scrum:**  
 > • **Alberto Mario Galvis Echeverria** (`0222410070`) — Product Owner / Desarrollador FullStack  
 > • **Camilo Isaac Acevedo Rueda** (`0222410049`) — Scrum Master / QA Lead / Desarrollador FullStack  
-> **Versión del Backlog:** `v1.4.1` (Actualizado: Noviembre 2026)  
-> **Estado General:** **100% de Requisitos Base Completados (157 / 157 SP) + 7 Requisitos de Evolución Post-MVP (39 SP) = 196 Puntos de Historia en Requisitos (+ 53 SP Fundacionales = 249 SP Totales)**  
-> **DoD Global:** **190 pruebas automatizadas aprobadas** (**163 PHPUnit** [**2.464 aserciones**] + **23 Vitest** + **4 Python `unittest`**), cumplimiento WCAG 2.1 AA para adultos (+40), contratos OpenAPI 3.1, streaming reactivo SSE, búsqueda web en vivo, Consejo Multi-Modelo, persistencia PostgreSQL 18 con `pgvector` en Neon.tech (`Raiden.sql`) y ecosistema móvil dual (**Capacitor 6** + **Expo SDK 58**).
+> **Versión del Backlog:** `v1.5.1` (Actualizado: Noviembre 2026)  
+> **Estado General:** **100% de Requisitos Base Completados (157 / 157 SP) + 9 Requisitos de Evolución Post-MVP (50 SP) = 207 Puntos de Historia en Requisitos (+ 53 SP Fundacionales = 260 SP en Product Backlog / 326 pts en Sprint Backlogs WBS)**  
+> **DoD Global:** **190 pruebas automatizadas aprobadas** (**163 PHPUnit** [**2.464 aserciones** en 19 archivos] + **23 Vitest** [8 archivos] + **4 Python `unittest`**), cumplimiento WCAG 2.1 AA para adultos (+40), contratos OpenAPI 3.1, streaming reactivo SSE + Consola CoT, búsqueda web en vivo (`BusquedaWebService`), Consejo Multi-Modelo con fallback `GeminiDriver`, despliegue Docker multi-stage (puertos `8000`/`8080`), persistencia PostgreSQL 18 con `pgvector` en Neon.tech (`Raiden.sql`) y ecosistema móvil dual (**Capacitor 6** + **Expo SDK 58** con CI `.apk`/`.ipa`).
 
 ---
 
 ## 1. Resumen Ejecutivo y Métricas de Ejecución del Backlog
 
-El presente Product Backlog consolida la totalidad de requisitos funcionales y no funcionales del sistema DAGAZ, estructurados inicialmente en 4 fases de prioridad (`REQ-01` a `REQ-28`, 157 SP), complementadas con la **Fase Evolutiva Post-MVP** (`REQ-29` a `REQ-35`: Neon PostgreSQL, Fallback Semántico, Mockups AF, OpenRouter, Consejo Multi-Modelo, Clientes Móviles `Capacitor 6` / `Expo SDK 58` con CI `.ipa`, y Normalización PostgreSQL / Contraste Electoral 2026), además de las 11 acciones fundacionales de ingeniería y modelado.
+El presente Product Backlog consolida la totalidad de requisitos funcionales y no funcionales del sistema DAGAZ, estructurados inicialmente en 4 fases de prioridad (`REQ-01` a `REQ-28`, 157 SP), complementadas con las **Fases Evolutivas Post-MVP** (`REQ-29` a `REQ-37`: Neon PostgreSQL, Fallback Semántico, Mockups AF, OpenRouter, Consejo Multi-Modelo, Clientes Móviles `Capacitor 6` / `Expo SDK 58` con CI `.apk`/`.ipa`, Normalización PostgreSQL 2026, Streaming SSE + Consola CoT + Búsqueda Web en Vivo, y Resiliencia `GeminiDriver` + Docker PaaS), además de las 11 acciones fundacionales de ingeniería y modelado.
 
 ### 📊 Balance Consolidado por Fases y Puntos de Historia (SP)
 
@@ -25,16 +25,17 @@ El presente Product Backlog consolida la totalidad de requisitos funcionales y n
 | **Prioridad 3** | Listo para Pruebas Piloto *(QA y Escala)* | 8 | 44 | 44 | Sprint 4, Sprint 6 | ✅ **100% Completado** |
 | **Prioridad 4** | Pulir y Traspaso *(DevOps y Handover)* | 4 | 24 | 24 | Sprint 4, Sprint 7 | ✅ **100% Completado** |
 | **Subtotal Requisitos Base** | *Línea Base MVP del Proyecto* | **28** | **157** | **157** | **Sprints 1 al 7** | ✅ **100% Completado** |
-| **Fase Evolutiva 1 (v1.1–v1.2)** | Cloud DB, Semántica, Mockups AF y OpenRouter | 4 | 21 | 21 | Post-Sprint 7 / Hardening | ✅ **100% Completado** |
-| **Fase Evolutiva 2 (v1.3–v1.4.1)** | Multi-Modelo, Móvil Dual (.ipa) y Normalización 2026 | 3 | 18 | 18 | Post-MVP (`Noviembre 2026`) | ✅ **100% Completado** |
+| **Fase Evolutiva 1 (v1.1–v1.2)** | Cloud DB, Semántica, Mockups AF y OpenRouter | 4 | 21 | 21 | Post-Sprint 7 / Sprint 8 | ✅ **100% Completado** |
+| **Fase Evolutiva 2 (v1.3–v1.4.1)** | Multi-Modelo, Móvil Dual (`.ipa`) y Normalización 2026 | 3 | 18 | 18 | Sprint 8 (`Noviembre 2026`) | ✅ **100% Completado** |
+| **Fase Evolutiva 3 (v1.5.0–v1.5.1)** | Streaming SSE/CoT, Web Search, Gemini Fallback, Docker PaaS & `.apk` | 2 | 11 | 11 | Sprint 8 (`10–23 Nov 2026`) | ✅ **100% Completado** |
 | **Fase Fundacional** | Ingeniería de Requisitos y Modelado (Acciones 1–11) | 11 | 53 | 53 | Sprint 1, Sprint 2 | ✅ **100% Completado** |
-| **TOTAL GENERAL** | **Ciclo de Vida Integral DAGAZ** | **46 Ítems** | **249** | **249** | **7 Sprints + Evolutivo** | ✅ **100% Entregado** |
+| **TOTAL PRODUCT BACKLOG** | **Ciclo de Vida Integral DAGAZ** *(326 pts WBS en Sprints 1–8)* | **48 Ítems** | **260** | **260** | **8 Sprints + Evolutivo** | ✅ **100% Entregado** |
 
 ---
 
 ## 2. Asignación de Requisitos por Sprints y Cronograma Scrum
 
-La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el principio **Backend-First**, extendido con las fases evolutivas post-MVP:
+La ejecución del Backlog siguió el plan de 8 Sprints bajo el principio **Backend-First** (Sprints 1–7 para el MVP + Sprint 8 Evolutivo):
 
 ```text
 [Sprint 1: Core Backend & DB] ──────────► REQ-08, REQ-12, CU05 (Acciones 1-6)
@@ -44,8 +45,9 @@ La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el princ
 [Sprint 5: Frontend Móvil Blade] ───────► REQ-15, CU05 UI, CU06 UI, CU04 UI (Accesibilidad +40)
 [Sprint 6: Benchmark & Piloto] ─────────► REQ-11, REQ-17, REQ-21, REQ-22, REQ-23, REQ-24
 [Sprint 7: CI/CD & Traspaso MVP] ───────► REQ-26, REQ-27, REQ-28
-[Evolutivo 1 (v1.1.0 - v1.2.0)] ────────► REQ-29 (Neon UUID), REQ-30 (Semántica), REQ-31 (Mockups AF), REQ-32 (OpenRouter)
-[Evolutivo 2 (v1.3.0 - v1.4.1)] ────────► REQ-33 (Multi-Modelo & Ingesta), REQ-34 (Móvil Capacitor+Expo .ipa), REQ-35 (Normalización PG 2026)
+[Sprint 8 / Evolutivo 1 (v1.1 - v1.2)] ─► REQ-29 (Neon UUID), REQ-30 (Semántica), REQ-31 (Mockups AF), REQ-32 (OpenRouter)
+[Sprint 8 / Evolutivo 2 (v1.3 - v1.4.1)]► REQ-33 (Multi-Modelo & Ingesta), REQ-34 (Móvil Capacitor+Expo .ipa), REQ-35 (Normalización PG 2026)
+[Sprint 8 / Evolutivo 3 (v1.5.0 - v1.5.1)]► REQ-36 (SSE, CoT, Web Search, SIN_EVIDENCIA), REQ-37 (Gemini Fallback, Docker PaaS, CI .apk, 190 Tests)
 ```
 
 ---
@@ -79,7 +81,7 @@ La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el princ
 | :-: | :--- | :-: | :-: | :-: | :--- | :--- | :-: |
 | **REQ-09** | **Monitor de redes sociales:** Ingesta y normalización de frases y cadenas virales mediante adaptadores multicanal. | 8 | Sprint 3 | CU06 | Soporte para entradas `TEXTO`, `URL`, `IMAGEN_OCR` y `RED_SOCIAL` con sanitización. | `AdaptadorMulticanal.php` + ingesta RSS `ActualizarNoticiasCommand.php`. | ✅ Done |
 | **REQ-10** | **Conector Archive.org / Wayback Machine:** Recuperación de versiones históricas para detectar descontextualización temporal. | 5 | Sprint 3 | CU06 | Detección de fechas originales de publicación y alerta de reciclaje de noticias antiguas. | `ArchiveOrgService.php` + endpoints `/api/v1/verificacion/archive/*` + `ArchiveOrgTest.php`. | ✅ Done |
-| **REQ-11** | **Dataset de referencia de 500 afirmaciones etiquetadas:** Corpus de prueba electoral validado por acuerdos inter-evaluadores. | 8 | Sprint 6 | CU06 | Corpus balanceado con acuerdo Cohen's Kappa $\kappa \ge 0{,}75$ ($\kappa = 0{,}794$ alcanzado). | Informe formal en [`docs/iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
+| **REQ-11** | **Dataset de referencia de 500 afirmaciones etiquetadas:** Corpus de prueba electoral validado por acuerdos inter-evaluadores. | 8 | Sprint 6 | CU06 | Corpus balanceado con acuerdo Cohen's Kappa $\kappa \ge 0{,}75$ ($\kappa = 0{,}794$ alcanzado). | Informe formal en [`docs/iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
 | **REQ-12** | **Diseño de Base de Datos y Entidades Core:** Modelo relacional completo para usuarios, afirmaciones, notas comunitarias y calificaciones. | 8 | Sprint 1 | CU01-05 | Esquema relacional en 3FN con UUIDs nativos, llaves foráneas, restricciones CHECK y soporte dual. | Migraciones Laravel + Script DDL [`database/Raiden.sql`](../../../database/Raiden.sql). | ✅ Done |
 | **REQ-13** | **Panel de intervención editorial para revisores:** Entorno administrativo para auditar y recalibrar veredictos automatizados. | 8 | Sprint 3 | REQ-13 | Interfaz con control de roles (`editor`, `admin`) y bloqueo de cambios sin justificación. | Endpoint `POST /api/v1/veredictos/{idVeredicto}/intervenir` (`middleware rol:admin,editor`) + `editorial.test.js`. | ✅ Done |
 | **REQ-14** | **Grafo de Credibilidad v2 (Prensa Regional y Nacional):** Expansión con medios colombianos (El Tiempo, El Espectador, etc.). | 5 | Sprint 3 | CU07 | Clasificación jerárquica en 4 niveles de credibilidad y ponderaciones diferenciadas. | `FuentesSeeder.php` ampliado con medios nacionales y regionales de Colombia. | ✅ Done |
@@ -94,14 +96,14 @@ La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el princ
 
 | # | Requisito / Historia de Usuario | Puntos | Sprint | Caso de Uso | Criterio de Aceptación (DoD) | Evidencia Técnica Real / Entregable | Estado |
 | :-: | :--- | :-: | :-: | :-: | :--- | :--- | :-: |
-| **REQ-17** | **Auditoría de sesgo político:** Evaluación estadística para asegurar imparcialidad entre tendencias políticas en época electoral. | 8 | Sprint 6 | REQ-17 | Prueba Chi-cuadrado $\chi^2 = 0{,}682$ con $p > 0{,}05$ (sin diferencia estadísticamente significativa). | [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
+| **REQ-17** | **Auditoría de sesgo político:** Evaluación estadística para asegurar imparcialidad entre tendencias políticas en época electoral. | 8 | Sprint 6 | REQ-17 | Prueba Chi-cuadrado $\chi^2 = 0{,}682$ con $p > 0{,}05$ (sin diferencia estadísticamente significativa). | [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
 | **REQ-18** | **Circuit Breaker y controles de costo:** Monitoreo presupuestal de tokens de inferencia con corte automático ante anomalías. | 5 | Sprint 4 | REQ-18 | Límite horario de tokens y presupuesto diario en USD; degradación elegante si se supera el tope. | `CircuitBreakerService.php` + endpoints `/api/v1/admin/circuit-breaker*` + `BackendAdvancedFeatureTest.php`. | ✅ Done |
 | **REQ-19** | **Recuperación interlingüe (ES-EN):** Capacidad de contrastar afirmaciones en español con fuentes primarias anglosajonas. | 8 | Sprint 4 | CU06 | Detección de idioma, traducción bidireccional y análisis de distorsión ES-EN. | `ServicioInterlingue.php` + `/api/v1/verificacion/interlingue/*` + `InterlingueTest.php`. | ✅ Done |
 | **REQ-20** | **Grafo de Credibilidad v3 (80 Fuentes y Fact-Checkers):** Red completa con signatarios IFCN (ColombiaCheck, Chequeado, AFP Factual, etc.). | 8 | Sprint 3 | CU07 | Catálogo consolidado de 80 medios con categorización temática. | `FuentesSeeder.php` (80 fuentes) + `DocumentosNoticiasSeeder.php` + `GrafoFuentesTest.php`. | ✅ Done |
 | **REQ-21** | **Prueba de carga y estabilidad continua:** Simulación de flujo sostenido con disponibilidad $\ge 99\%$ y actualización RSS. | 8 | Sprint 6 | REQ-21 | Operación estable bajo consultas recurrentes en Neon.tech sin agotar cuotas. | Comando `dagaz:actualizar-noticias` (`ActualizarNoticiasCommand.php`) + pruebas de integración. | ✅ Done |
-| **REQ-22** | **Onboarding técnico de redacción piloto:** Primer socio de prensa consumiendo veredictos en producción. | 5 | Sprint 6 | REQ-26 | Generación de credenciales y consumo M2M auditado. | Protocolo documentado en [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/Onboarding_Redacciones_Socias_REQ26.md). | ✅ Done |
+| **REQ-22** | **Onboarding técnico de redacción piloto:** Primer socio de prensa consumiendo veredictos en producción. | 5 | Sprint 6 | REQ-26 | Generación de credenciales y consumo M2M auditado. | Protocolo documentado en [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md). | ✅ Done |
 | **REQ-23** | **Módulo de Usuarios y Consentimiento Informado:** Registro seguro con encriptación Bcrypt y política de datos Ley 1581 de 2012. | 5 | Sprint 1 | CU05 | Consentimiento explícito, descarga ARCO y supresión de cuenta (derecho al olvido). | `AuthController.php`, tokens Sanctum UUID y `AuthTest.php`. | ✅ Done |
-| **REQ-24** | **Evaluación formal de precisión y exhaustividad:** Métricas sobre el conjunto de 500 casos ($\text{Precision} \ge 0{,}80$, $\text{Recall} \ge 0{,}75$). | 5 | Sprint 6 | REQ-24 | Precisión alcanzada: **84.6%**, Exhaustividad: **81.2%**. | Resultados certificados en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
+| **REQ-24** | **Evaluación formal de precisión y exhaustividad:** Métricas sobre el conjunto de 500 casos ($\text{Precision} \ge 0{,}80$, $\text{Recall} \ge 0{,}75$). | 5 | Sprint 6 | REQ-24 | Precisión alcanzada: **84.6%**, Exhaustividad: **81.2%**. | Resultados certificados en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | ✅ Done |
 
 ---
 
@@ -112,9 +114,9 @@ La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el princ
 | # | Requisito / Historia de Usuario | Puntos | Sprint | Caso de Uso | Criterio de Aceptación (DoD) | Evidencia Técnica Real / Entregable | Estado |
 | :-: | :--- | :-: | :-: | :-: | :--- | :--- | :-: |
 | **REQ-25** | **Registro de auditoría inmutable (Compliance):** Trazabilidad forense exportable en JSON, CSV y `ClaimReview` (Schema.org). | 5 | Sprint 4 | REQ-25 | Trazabilidad de inferencia, fuente utilizada y telemetría en logs. | `AuditoriaExportService.php`, `AuditoriaController.php`, tabla `logs_comunicador_api` y `AuditoriaExportTest.php`. | ✅ Done |
-| **REQ-26** | **Incorporación de redacciones socias secundarias:** Protocolo escalable para sumar múltiples medios aliados. | 8 | Sprint 7 | REQ-26 | Credenciales API Key (`config/dagaz.php`), rate limits dedicados y guías de integración. | [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/Onboarding_Redacciones_Socias_REQ26.md). | ✅ Done |
-| **REQ-27** | **Manuales de procedimientos y guía de Adulto Mayor:** Documentación integral de despliegue y manual con diseño inclusivo. | 8 | Sprint 7 | REQ-27 | 3 manuales publicados: Usuario Adulto (+40), Administrador/Revisor y Despliegue e Infraestructura. | Carpeta [`docs/iteracion-final/`](../../iteracion-final/) con los tres manuales formalizados. | ✅ Done |
-| **REQ-28** | **Retrospectiva final y acta formal de traspaso:** Evaluación del proceso Scrum, lecciones aprendidas y transferencia. | 3 | Sprint 7 | REQ-28 | Acta formal documentada con inventario de código y matriz de riesgos. | [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](../../iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md). | ✅ Done |
+| **REQ-26** | **Incorporación de redacciones socias secundarias:** Protocolo escalable para sumar múltiples medios aliados. | 8 | Sprint 7 | REQ-26 | Credenciales API Key (`config/dagaz.php`), rate limits dedicados y guías de integración. | [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md). | ✅ Done |
+| **REQ-27** | **Manuales de procedimientos y guía de Adulto Mayor:** Documentación integral de despliegue y manual con diseño inclusivo. | 8 | Sprint 7 | REQ-27 | 3 manuales publicados: Usuario Adulto (+40), Administrador/Revisor y Despliegue e Infraestructura. | Carpeta [`docs/iteracion-final/`](../../iteracion-final/README.md) con los tres manuales formalizados. | ✅ Done |
+| **REQ-28** | **Retrospectiva final y acta formal de traspaso:** Evaluación del proceso Scrum, lecciones aprendidas y transferencia. | 3 | Sprint 7 | REQ-28 | Acta formal documentada con inventario de código y matriz de riesgos. | [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](../../iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md). | ✅ Done |
 
 ---
 
@@ -157,7 +159,17 @@ La ejecución del Backlog siguió el plan de 7 Sprints quincenales bajo el princ
 | :-: | :--- | :-: | :-: | :-: | :--- | :--- | :-: |
 | **REQ-33** | **Consejo de Verificación Multi-Modelo en Paralelo e Ingesta Masiva Colombia:** Evaluación concurrente vía `Http::pool` (GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, DeepSeek-R1, Qwen opcional) + ingesta masiva RAG. | 6 | `1.3.0` | CU06 | Latencia paralela acotada, aislamiento determinista en `phpunit.xml` (`DAGAZ_MULTI_MODELO_HABILITADO=false`) y vectorización Colombia. | [`MultiModeloHarnessService.php`](../../../backend/app/Services/MultiModeloHarnessService.php), [`ingesta_noticias_colombia.py`](../../../ingesta_noticias_colombia.py) e `.ipynb`. | ✅ Done |
 | **REQ-34** | **Ecosistema Móvil Dual (Capacitor 6 + Expo SDK 58) y Compilación CI `.ipa` Sideloadly:** Contenedor Android/iOS híbrido y app nativa RN con timeout de 120s. | 7 | `1.4.0` | CU01-07 | Job `mobile-container` verde en `ci.yml`, app Expo SDK 58 alineada con REST v1 y artefacto `DAGAZ-iOS-Sideloadly-IPA` en GitHub Actions macOS. | [`mobile/`](../../../mobile/), [`mobile-expo/`](../../../mobile-expo/) y [`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml). | ✅ Done |
-| **REQ-35** | **Resiliencia SQL sin Tildes en PostgreSQL, Contraste Electoral 2026 y Parser OpenRouter (`<think>` / `reasoning`):** Eliminación de fallos de búsqueda por acentos y respuestas vacías en modelos DeepSeek-R1. | 5 | `1.4.1` | CU06 / QA | `normalizarSinTildes()`, limpieza `<think>...</think>`, respaldo `reasoning`, soporte clave `justificación`, salvaguarda anti-degradación `FALSO` -> `NO_VERIFICABLE` y 169 pruebas verdes. | `BusquedaSemanticaService.php`, `OpenAiDriver.php`, `OpenAiDriverTest.php` y `MultiModeloHarnessService.php`. | ✅ Done |
+| **REQ-35** | **Resiliencia SQL sin Tildes en PostgreSQL, Contraste Electoral 2026 y Parser OpenRouter (`<think>` / `reasoning`):** Eliminación de fallos de búsqueda por acentos y respuestas vacías en modelos DeepSeek-R1. | 5 | `1.4.1` | CU06 / QA | `normalizarSinTildes()`, limpieza `<think>...</think>`, respaldo `reasoning`, soporte clave `justificación` y salvaguarda anti-degradación `FALSO` -> `NO_VERIFICABLE`. | `BusquedaSemanticaService.php`, `OpenAiDriver.php`, `OpenAiDriverTest.php` y `MultiModeloHarnessService.php`. | ✅ Done |
+
+---
+
+### Fase Evolutiva 3 — Streaming SSE/CoT, Web Search, Gemini Fallback y Docker PaaS (`v1.5.0`–`v1.5.1`)
+> **Subtotal:** 2 Requisitos | **11 Puntos de Historia** | **Estado:** 100% Completado
+
+| # | Requisito / Historia de Usuario | Puntos | Versión | Caso de Uso | Criterio de Aceptación (DoD) | Evidencia Técnica Real / Entregable | Estado |
+| :-: | :--- | :-: | :-: | :-: | :--- | :--- | :-: |
+| **REQ-36** | **Streaming Reactivo SSE, Consola CoT (`TSK-6.7`), Búsqueda Web en Vivo y Blindaje `SIN_EVIDENCIA`:** Emisión híbrida en tiempo real durante la verificación, contraste web de actualidad volátil y bloqueo de falsos positivos en menciones aisladas. | 5 | `1.5.0` | CU06 | Canal `POST /api/v1/verificacion/stream`, consola CoT en Web y Expo (`VerificarScreen.js`), Google Search Grounding y `BusquedaWebService.php`. | [`VerificacionController.php`](../../../backend/app/Http/Controllers/VerificacionController.php), [`BusquedaWebService.php`](../../../backend/app/Services/BusquedaWebService.php), [`BusquedaWebServiceTest.php`](../../../backend/tests/Unit/BusquedaWebServiceTest.php). | ✅ Done |
+| **REQ-37** | **Cadena de Respaldo `GeminiDriver`, Docker Multi-Stage PaaS (`8000`/`8080`) y CI Android APK (`build-android-apk.yml`):** Resiliencia automática ante 404/429/503 en Gemini, contenedor Nginx+PHP-FPM 8.4 para Railway, fix CoT/UTF-8 iOS y **190 pruebas verdes**. | 6 | `1.5.1` | Infra / Móvil / QA | `fallback_modelos` en `GeminiDriver`, `ProductionReadinessTest` verde, `Dockerfile` multi-stage con puertos `8000`/`8080` y artefacto `DAGAZ-Android-APK`. | [`GeminiDriver.php`](../../../backend/app/Adapters/Ia/GeminiDriver.php), [`GeminiDriverTest.php`](../../../backend/tests/Unit/GeminiDriverTest.php), [`ProductionReadinessTest.php`](../../../backend/tests/Feature/ProductionReadinessTest.php), [`Dockerfile`](../../../Dockerfile). | ✅ Done |
 
 ---
 
@@ -172,9 +184,9 @@ La siguiente matriz conecta los Casos de Uso formales del sistema con sus histor
 | **CU03** | Guardar Contenido en Colección | REQ-12, TSK-3.5 | [`CU03_Mockup_Alta_Fidelidad_Guardar_Contenido.html`](../../mockups-alta-fidelidad/CU03_Mockup_Alta_Fidelidad_Guardar_Contenido.html) | `VerificacionFeatureTest.php`, `historial.test.js` |
 | **CU04** | Historial de Consultas Realizadas | REQ-12, TSK-3.5, TSK-5.5 | [`CU04_Mockup_Alta_Fidelidad_Historial_Noticias.html`](../../mockups-alta-fidelidad/CU04_Mockup_Alta_Fidelidad_Historial_Noticias.html) | `VerificacionFeatureTest.php`, `historial.test.js` |
 | **CU05** | Inicio de Sesión y Registro Seguro | REQ-08, REQ-12, REQ-23, TSK-1.6 | [`CU05_Mockup_Alta_Fidelidad_Inicio_Sesion.html`](../../mockups-alta-fidelidad/CU05_Mockup_Alta_Fidelidad_Inicio_Sesion.html) | `AuthTest.php`, `sesion.test.js` |
-| **CU06** | Verificar Contenido Multicanal | REQ-01 al REQ-07, REQ-09, REQ-10, REQ-15, REQ-19, REQ-30, REQ-33, REQ-35 | [`CU06_Mockup_Alta_Fidelidad_Verificar_Entrada.html`](../../mockups-alta-fidelidad/CU06_Mockup_Alta_Fidelidad_Verificar_Entrada.html) y [`CU06_Mockup_Alta_Fidelidad_Verificar_Resultado.html`](../../mockups-alta-fidelidad/CU06_Mockup_Alta_Fidelidad_Verificar_Resultado.html) | `VerificacionesBackendFeatureTest.php`, `VerificacionServiceTest.php`, `BusquedaSemanticaTest.php`, `OpenAiDriverTest.php`, `verificar.test.js` |
+| **CU06** | Verificar Contenido Multicanal | REQ-01 al REQ-07, REQ-09, REQ-10, REQ-15, REQ-19, REQ-30, REQ-33, REQ-35, REQ-36, REQ-37 | [`CU06_Mockup_Alta_Fidelidad_Verificar_Entrada.html`](../../mockups-alta-fidelidad/CU06_Mockup_Alta_Fidelidad_Verificar_Entrada.html) y [`CU06_Mockup_Alta_Fidelidad_Verificar_Resultado.html`](../../mockups-alta-fidelidad/CU06_Mockup_Alta_Fidelidad_Verificar_Resultado.html) | `VerificacionesBackendFeatureTest.php`, `VerificacionFeatureTest.php`, `VerificacionServiceTest.php`, `BusquedaSemanticaTest.php`, `BusquedaWebServiceTest.php`, `MultiModeloHarnessTest.php`, `GeminiDriverTest.php`, `OpenAiDriverTest.php`, `verificar.test.js` |
 | **CU07** | Asignar Confiabilidad a Fuentes | REQ-08, REQ-14, REQ-20, TSK-3.6, TSK-6.2 | [`CU07_Mockup_Alta_Fidelidad_Confiabilidad_Fuentes.html`](../../mockups-alta-fidelidad/CU07_Mockup_Alta_Fidelidad_Confiabilidad_Fuentes.html) | `GrafoFuentesTest.php`, `FrontendRoutesTest.php`, `accesibilidad.test.js` |
-| **REQ-13** | Panel Editorial de Intervención | REQ-13, REQ-25, TSK-3.7 | [`REQ13_Mockup_Alta_Fidelidad_Panel_Editorial.html`](../../mockups-alta-fidelidad/REQ13_Mockup_Alta_Fidelidad_Panel_Editorial.html) | `BackendAdvancedFeatureTest.php`, `AuditoriaExportTest.php`, `editorial.test.js` |
+| **REQ-13** | Panel Editorial de Intervención | REQ-13, REQ-25, TSK-3.7 | [`REQ13_Mockup_Alta_Fidelidad_Panel_Editorial.html`](../../mockups-alta-fidelidad/REQ13_Mockup_Alta_Fidelidad_Panel_Editorial.html) | `BackendAdvancedFeatureTest.php`, `AuditoriaExportTest.php`, `ProductionReadinessTest.php`, `editorial.test.js` |
 
 ---
 
@@ -186,7 +198,7 @@ Para que cualquier historia de usuario o requisito del Backlog fuera marcado com
    - Implementado en **PHP 8.4 / Laravel 13** siguiendo estándares PSR-12.
    - Migraciones con integridad referencial, tipos UUID nativos y comprobadas en PostgreSQL Neon y MariaDB/SQLite.
 2. **Pruebas Automatizadas (QA):**
-   - Suite **PHPUnit 12.5** aprobada al 100% (**142 tests / 2.322 aserciones**), **Vitest 5.0** al 100% (**23 tests** en 8 archivos) y **Python `unittest`** (**4 tests**), totalizando **169 pruebas verificadas**.
+   - Suite **PHPUnit 12.5** aprobada al 100% (**163 tests / 2.464 aserciones** en 19 archivos), **Vitest 5.0** al 100% (**23 tests** en 8 archivos) y **Python `unittest`** (**4 tests** en 1 archivo), totalizando **190 pruebas verificadas**.
 3. **Accesibilidad y Ergonomía (Adultos +40):**
    - Cumplimiento de WCAG 2.1 nivel AA: relación de contraste texto $\ge 4{,}5:1$ y áreas táctiles mínimas de $48 \times 48\text{ px}$ tanto en Web (`frontend/`) como en app nativa (`mobile-expo/`).
    - Tipografía base escalable con selector accesible `A / A+`.
@@ -195,13 +207,13 @@ Para que cualquier historia de usuario o requisito del Backlog fuera marcado com
    - Sanitización de entradas, prevención de SQLi (PDO preparado) y XSS (`textContent`).
    - Trazabilidad de auditoría forense y exportación ClaimReview Schema.org (`REQ-25`).
 5. **Documentación Contractual:**
-   - Endpoints documentados en OpenAPI 3.1 (`backend/storage/api-docs/openapi.yaml`) y trazados en el Historial de Control y Manuales Técnicos.
+   - Endpoints documentados en OpenAPI 3.1 (`fuentes/web/backend/storage/api-docs/openapi.yaml`) y trazados en el Historial de Control y Manuales Técnicos.
 
 ---
 
 ## 6. Estado de la Deuda Técnica y Conclusiones del Backlog
 
-- **Deuda Técnica en Backend:** `0 horas` (**142 pruebas PHPUnit aprobadas, 2.322 aserciones, 0 fallos**).
+- **Deuda Técnica en Backend:** `0 horas` (**163 pruebas PHPUnit aprobadas en 19 archivos, 2.464 aserciones, 0 fallos**).
 - **Deuda Técnica en Frontend y Microservicios:** `0 horas` (**23 pruebas Vitest + 4 pruebas Python `unittest`, 0 fallos**).
-- **Cobertura de Requisitos:** **100% alcanzada (35/35 requisitos entregados, 196 SP de requisitos + 53 SP fundacionales = 249 SP cerrados)**.
-- **Transición Operativa:** La plataforma opera en versión **`v1.4.1`** con clientes Web/PWA, Capacitor Android y React Native / Expo SDK 58 (incluyendo artefacto `.ipa` Sideloadly), lista para uso ciudadano y redacciones aliadas (*El Espectador*, *ColombiaCheck*, *La Silla Vacía*).
+- **Cobertura de Requisitos:** **100% alcanzada (37/37 requisitos entregados, 207 SP de requisitos + 53 SP fundacionales = 260 SP cerrados en Product Backlog; 326 pts WBS ejecutados en Sprints 1–8)**.
+- **Transición Operativa:** La plataforma opera en versión **`v1.5.1`** con despliegue Docker/PaaS multi-stage (`8000`/`8080`), clientes Web/PWA con streaming SSE + CoT, Capacitor Android y React Native / Expo SDK 58 (incluyendo artefactos `.apk` y `.ipa` Sideloadly en CI), lista para uso ciudadano y redacciones aliadas (*El Espectador*, *ColombiaCheck*, *La Silla Vacía*).

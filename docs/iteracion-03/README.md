@@ -25,11 +25,11 @@ De acuerdo con el [Plan de Gestión](../iteracion-02/Guidelines/Plan_Gestion_Des
 
 ## Entregables Completados y Ubicación en el Repositorio
 
-- [x] **[Informe Técnico de Evaluación Formal y Auditoría de Sesgo](../iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md)**: Benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Recall $81{,}2\%$, $F_1 = 0{,}828$), prueba de imparcialidad $\chi^2 = 0{,}682$ y métricas de carga (99.8% disponibilidad).
-- [x] **[Guía de Onboarding y Piloto de Redacciones Socias (`REQ-22` / `REQ-26`)](../iteracion-final/Onboarding_Redacciones_Socias_REQ26.md)**: Autenticación `X-API-KEY`, cuotas `throttle:partners` y endpoints `/api/v1/public/*`.
+- [x] **[Informe Técnico de Evaluación Formal y Auditoría de Sesgo](../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md)**: Benchmark de 500 afirmaciones ($\kappa = 0{,}794$, Precisión $84{,}6\%$, Recall $81{,}2\%$, $F_1 = 0{,}828$), prueba de imparcialidad $\chi^2 = 0{,}682$ y métricas de carga (99.8% disponibilidad).
+- [x] **[Guía de Onboarding y Piloto de Redacciones Socias (`REQ-22` / `REQ-26`)](../iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md)**: Autenticación `X-API-KEY`, cuotas `throttle:partners` y endpoints `/api/v1/public/*`.
 - [x] **[Sprint Backlogs Realizados (Sprint 6 y Bloque Post-MVP)](../iteracion-02/Guidelines/Sprint_Backlog_Realizados.md)**: Trazabilidad WBS (`TSK-6.1` a `TSK-6.7`) y calibración posterior con `MultiModeloHarnessService` y `BusquedaWebService`.
 - [x] **Especificación técnica y canal de Streaming reactivo de verificación (SSE)**: `POST /api/v1/verificacion/stream`, emisión híbrida de hitos con Consola de Pensamiento CoT.
-- [x] **[Acta de Traspaso y Retrospectiva (`REQ-28`)](../iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md)**: Evidencia de cierre y evolución continua.
+- [x] **[Acta de Traspaso y Retrospectiva (`REQ-28`)](../iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md)**: Evidencia de cierre y evolución continua.
 - [x] **Evidencias de Calidad Vigentes (`v1.5.1`)**: **190 pruebas automatizadas aprobadas al 100%** (**163 PHPUnit** [`2.464` aserciones] + **23 Vitest** + **4 Python `unittest`**).
 
 ---

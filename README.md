@@ -134,7 +134,7 @@ ISI-2026-2-G06/
 │   ├── iteracion-01/                           # Análisis, Requisitos, DSS y Mockups de servilleta
 │   ├── iteracion-02/                           # Guidelines, Gantt (+ Visual HTML), Historial, Mockups baja fidelidad, Sprints
 │   ├── iteracion-03/                           # Cierre técnico UI Web Accesible, Streaming SSE y PWA
-│   ├── iteracion-final/                        # Benchmark 500, Auditoría de Sesgo, Manuales, Onboarding y Traspaso
+│   ├── iteracion-final/                        # Entrega Final: BD (.sql), fuentes (web/movil), docs (.md/.svg) y dist
 │   └── mockups-alta-fidelidad/                 # 10 prototipos interactivos WCAG 2.1 AA (CU01–CU07 y REQ13)
 ├── frontend/                                   # Capa de Presentación Web, Vistas Blade y Pruebas UI
 │   ├── src/css/app.css                         # Sistema de diseño Tailwind CSS v4 accesible
@@ -165,7 +165,7 @@ El proyecto completó el **100% de los 281 puntos de historia base** en 7 Sprint
 | **Sprint 5** | Interfaz Web Accesible y Vistas Blade | TSK-5.1 a TSK-5.8 (CU01–CU07, Tailwind v4, PWA) | **26 pts** | ✅ 100% Completado |
 | **Sprint 6** | QA Frontend, Benchmark 500 y Auditoría de Sesgo | TSK-6.1 a TSK-6.6 (23 tests Vitest, Benchmark 500) | **39 pts** | ✅ 100% Completado |
 | **Sprint 7** | Despliegue CI/CD, Manuales y Cierre MVP | REQ-25 a REQ-28 (CI/CD, Onboarding, Manuales, Traspaso) | **24 pts** | ✅ 100% Completado |
-| **Evolutivo (v1.1–v1.4.1)** | Multi-Modelo, Mockups AF, Móvil Dual y Normalización 2026 | REQ-29 a REQ-35 (`MultiModeloHarnessService`, `docs/mockups-alta-fidelidad/`, `mobile/` + `mobile-expo/`, CI `.ipa`, normalización PostgreSQL/OpenRouter) | — | ✅ 100% Completado |
+| **Evolutivo (`v1.1`–`v1.5.1`)** | Multi-Modelo, SSE/CoT, Móvil Dual y Docker PaaS | REQ-29 a REQ-37 (`MultiModeloHarnessService`, `BusquedaWebService`, `GeminiDriver` fallback, `Dockerfile` 8000/8080, `mobile/` + `mobile-expo/`, CI `.apk`/`.ipa`) | — | ✅ 100% Completado |
 
 ---
 
@@ -173,7 +173,7 @@ El proyecto completó el **100% de los 281 puntos de historia base** en 7 Sprint
 
 ```mermaid
 gantt
-    title DAGAZ — Cronograma Integral (Sprints 1 a 7 + Evolución Post-MVP)
+    title DAGAZ — Cronograma Integral (Sprints 1 a 8 + Evolución Post-MVP)
     dateFormat  YYYY-MM-DD
     axisFormat  %d-%b
 
@@ -216,11 +216,13 @@ gantt
     Manuales Despliegue y Adulto Mayor REQ-27 (TSK-7.3):done, s7_3, 2026-10-08, 2026-10-09
     Registro Auditoría y Traspaso REQ-25, 28 (TSK-7.4) :done, s7_4, 2026-10-09, 2026-10-10
 
-    section Evolución Post-MVP (v1.1.0 – v1.4.1)
+    section Evolución Post-MVP (v1.1.0 – v1.5.1)
     Neon SSL, OpenRouter y Mockups AF (REQ-29 a 32)    :done, ev_1, 2026-10-11, 2026-10-17
     Consejo Multi-Modelo e Ingesta masiva (REQ-33)     :done, ev_2, 2026-10-28, 2026-11-03
     Móvil Dual Capacitor + Expo SDK 58 + IPA (REQ-34)  :done, ev_3, 2026-11-04, 2026-11-09
-    Normalización PG, OpenRouter & 169 Tests (REQ-35)  :done, ev_4, 2026-11-07, 2026-11-09
+    Normalización PG, OpenRouter & Contraste (REQ-35)  :done, ev_4, 2026-11-07, 2026-11-10
+    Streaming SSE, CoT, Web Search & APK (REQ-36)      :done, ev_5, 2026-11-10, 2026-11-14
+    Gemini Fallback, Docker PaaS & 190 Tests (REQ-37)  :done, ev_6, 2026-11-15, 2026-11-23
 ```
 
 ---
@@ -474,18 +476,20 @@ python -m unittest discover -s tests -v
 Toda la documentación técnica se encuentra centralizada en [`docs/`](docs/):
 
 - 📚 [**Centro de Documentación Integral (`docs/README.md`)**](docs/README.md)
-- 📋 [**Historial de Control de Cambios (`docs/iteracion-02/Guidelines/Historial_de_Control.md`)**](docs/iteracion-02/Guidelines/Historial_de_Control.md)
-- 📊 [**Sprints Backlogs Realizados (`docs/iteracion-02/Guidelines/Sprint_Backlog_Realizados.md`)**](docs/iteracion-02/Guidelines/Sprint_Backlog_Realizados.md)
-- 📅 [**Diagrama de Gantt Interactivo (`docs/iteracion-02/Guidelines/Diagrama_de_Gantt.md`)**](docs/iteracion-02/Guidelines/Diagrama_de_Gantt.md)
-- 🎯 [**Backlog del Proyecto (`docs/iteracion-02/Guidelines/Backlog del Proyecto.md`)**](docs/iteracion-02/Guidelines/Backlog%20del%20Proyecto.md)
+- 📋 [**Historial de Control de Cambios (`Historial_de_Control.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Historial_de_Control.md)
+- 📊 [**Sprints Backlogs Realizados (`Sprint_Backlog_Realizados.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Sprint_Backlog_Realizados.md)
+- 📅 [**Diagrama de Gantt Interactivo (`Diagrama_de_Gantt.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Diagrama_de_Gantt.md)
+- 🎯 [**Backlog del Proyecto (`Backlog_del_Proyecto.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Backlog_del_Proyecto.md)
+- 💰 [**Presupuesto de Desarrollo (`Presupuesto_de_Desarrollo.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Presupuesto_de_Desarrollo.md)
 - 🎨 [**Mockups de Alta Fidelidad WCAG 2.1 AA (`docs/mockups-alta-fidelidad/`)**](docs/mockups-alta-fidelidad/)
 - 📜 [**Changelog del Sistema (`CHANGELOG.md`)**](CHANGELOG.md)
 - 🗄️ [**Diseño de Base de Datos y Modelo Raiden (`database/Documentacion-Raiden.md`)**](database/Documentacion-Raiden.md)
-- 🔍 [**Benchmark de 500 Afirmaciones y Auditoría de Sesgo**](docs/iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md)
-- 📖 [**Manual de Usuario para Adultos (`docs/iteracion-final/Manual_Usuario_Adultos.md`)**](docs/iteracion-final/Manual_Usuario_Adultos.md)
-- 🛠️ [**Manual de Despliegue e Infraestructura (`docs/iteracion-final/Manual_Despliegue_Infraestructura.md`)**](docs/iteracion-final/Manual_Despliegue_Infraestructura.md)
-- 🤝 [**Onboarding de Redacciones Socias (`docs/iteracion-final/Onboarding_Redacciones_Socias_REQ26.md`)**](docs/iteracion-final/Onboarding_Redacciones_Socias_REQ26.md)
-- 🏁 [**Retrospectiva Final y Acta de Traspaso (`docs/iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`)**](docs/iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md)
+- 📦 [**Paquete de Entrega Final (`docs/iteracion-final/`)**](docs/iteracion-final/README.md) (`BD/`, `fuentes/`, `docs/`, `dist/`)
+- 🔍 [**Benchmark de 500 Afirmaciones y Auditoría de Sesgo**](docs/iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md)
+- 📖 [**Manual de Usuario para Adultos (`docs/iteracion-final/docs/Manuales/Manual_Usuario_Adultos.md`)**](docs/iteracion-final/docs/Manuales/Manual_Usuario_Adultos.md)
+- 🛠️ [**Manual de Despliegue e Infraestructura (`docs/iteracion-final/docs/Manuales/Manual_Despliegue_Infraestructura.md`)**](docs/iteracion-final/docs/Manuales/Manual_Despliegue_Infraestructura.md)
+- 🤝 [**Onboarding de Redacciones Socias (`docs/iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md`)**](docs/iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md)
+- 🏁 [**Retrospectiva Final y Acta de Traspaso (`docs/iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`)**](docs/iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md)
 
 ---
 

@@ -141,7 +141,7 @@ Sprint 8 / Evolución v1.1.0 - v1.5.1 (Multi-Modelo, Móvil Dual, Streaming SSE,
 | ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
 | :--- | :--- | :--- | :---: | :--- |
 | **TSK-6.1** | UI Notas CU01/02 | Integrar foro ciudadano y calificaciones de utilidad en `resultado.blade.php` y `notas.test.js`. | 5 | Publicación y calificación en tiempo real. |
-| **TSK-6.2** | Benchmark 500 | Estructurar y etiquetar corpus de 500 afirmaciones ($\kappa = 0{,}794$) en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | 8 | Dataset electoral y temático validado. |
+| **TSK-6.2** | Benchmark 500 | Estructurar y etiquetar corpus de 500 afirmaciones ($\kappa = 0{,}794$) en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | 8 | Dataset electoral y temático validado. |
 | **TSK-6.3** | Auditoría Sesgo | Ejecutar prueba $\chi^2 = 0{,}682$ ($p = 0{,}711 > 0{,}05$) certificando neutralidad política (`REQ-17`). | 8 | Cero sesgo partidista estadísticamente significativo. |
 | **TSK-6.4** | Métricas Formales | Validar Precisión (**84.6%**), Recall (**81.2%**) y $F_1 = 0{,}828$ (`REQ-24`). | 5 | Umbrales contractuales superados. |
 | **TSK-6.5** | Carga Continua RSS | Implementar comando `dagaz:actualizar-noticias` (`ActualizarNoticiasCommand.php`) y `NoticiasColombiaSeeder.php`. | 8 | Resiliencia operativa y actualización continua de corpus. |
@@ -149,31 +149,32 @@ Sprint 8 / Evolución v1.1.0 - v1.5.1 (Multi-Modelo, Móvil Dual, Streaming SSE,
 
 ---
 
-### SPRINT 7: Pipeline CI/CD, Manuales, Traspaso Pre-Alpha y Bloque Evolutivo
-* **Duración:** Sprint 7 + Evolución Post-MVP (`Octubre – Noviembre 2026`)
-* **Objetivo:** Automatizar integración continua, formalizar onboarding de redacciones aliadas, entregar manuales operativos y evolucionar el sistema hasta **`v1.4.1`**.
+### SPRINT 7 Y SPRINT 8 (EVOLUTIVO): CI/CD, Manuales, Traspaso, SSE, Multi-Modelo y Docker PaaS
+* **Duración:** Sprint 7 + Sprint 8 Evolutivo Post-MVP (`Octubre – Noviembre 2026`)
+* **Objetivo:** Automatizar integración continua, formalizar onboarding de redacciones aliadas, entregar manuales operativos y evolucionar el sistema hasta **`v1.5.1`**.
 
 | ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
 | :--- | :--- | :--- | :---: | :--- |
 | **TSK-7.1** | DevOps CI/CD | Configurar [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (`backend-tests` PHP 8.4/PHPUnit, `frontend-tests` Vitest + Vite build, `mobile-container` Capacitor sync). | 5 | Pipeline verde automático en GitHub Actions. |
-| **TSK-7.2** | Onboarding Socios | Documentar credenciales, cuotas y webhooks para *ColombiaCheck* y *La Silla Vacía* (`REQ-26`). | 8 | [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/Onboarding_Redacciones_Socias_REQ26.md). |
-| **TSK-7.3** | Manuales REQ-27 | Publicar manuales de Adultos (+40), Administrador/Revisor y Despliegue e Infraestructura. | 8 | Tres manuales completos en `docs/iteracion-final/`. |
-| **TSK-7.4** | Retrospectiva REQ-28 | Formalizar balance Scrum y acta de traspaso (`v0.1.0` Pre-Alpha → `v1.0.0` MVP). | 3 | [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](../../iteracion-final/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md). |
-| **EVO-1..3** | Post-MVP (`v1.1–v1.2`) | Neon SSL + Sanctum UUID, Fallback semántico pedagógico, OpenRouter y 10 Mockups Alta Fidelidad (`REQ-29`–`REQ-32`). | 21 | [`docs/mockups-alta-fidelidad/`](../../mockups-alta-fidelidad/) y compatibilidad dual Neon/MariaDB. |
-| **EVO-4..6** | Post-MVP (`v1.3–v1.4.1`) | Consejo Multi-Modelo (`MultiModeloHarnessService`), `ingesta_noticias_colombia.py`, **Capacitor 6** + **Expo SDK 58** + CI [`build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml), `normalizarSinTildes()` PostgreSQL, parser `<think>`/`reasoning` y **169 pruebas verdes** (`REQ-33`–`REQ-35`). | 18 | Release **`v1.4.1`** integral y documentalmente alineado. |
+| **TSK-7.2** | Onboarding Socios | Documentar credenciales, cuotas y webhooks para *ColombiaCheck* y *La Silla Vacía* (`REQ-26`). | 8 | [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md). |
+| **TSK-7.3** | Manuales REQ-27 | Publicar manuales de Adultos (+40), Administrador/Revisor y Despliegue e Infraestructura. | 8 | Manuales completos en [`../Manuales/`](../../iteracion-final/docs/Manuales/Manual_Usuario_Adultos.md). |
+| **TSK-7.4** | Retrospectiva REQ-28 | Formalizar balance Scrum y acta de traspaso (`v0.1.0` Pre-Alpha → `v1.0.0` MVP). | 3 | [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](../../iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md). |
+| **EVO-1..3** | Post-MVP (`v1.1–v1.2`) | Neon SSL + Sanctum UUID, Fallback semántico pedagógico, OpenRouter y 10 Mockups Alta Fidelidad (`REQ-29`–`REQ-32`). | 19 | [`docs/mockups-alta-fidelidad/`](../../mockups-alta-fidelidad/) y compatibilidad dual Neon/MariaDB. |
+| **EVO-4..6** | Post-MVP (`v1.3–v1.4.1`) | Consejo Multi-Modelo (`MultiModeloHarnessService`), `ingesta_noticias_colombia.py`, **Capacitor 6** + **Expo SDK 58** + CI [`build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml), `normalizarSinTildes()` PostgreSQL y parser `<think>`/`reasoning` (`REQ-33`–`REQ-35`). | 15 | Ecosistema móvil dual y Consejo Multi-Modelo operativos. |
+| **EVO-7..8** | Post-MVP (`v1.5.0–v1.5.1`) | Streaming SSE + Consola CoT (`TSK-6.7`), `BusquedaWebService`, blindaje `SIN_EVIDENCIA`, fallback `GeminiDriver`, `Dockerfile` multi-stage (`8000`/`8080`), CI [`build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml) y **190 pruebas verdes** (`REQ-36`–`REQ-37`). | 11 | Release **`v1.5.1`** (`GATE 5`) integral, contenedorizado y documentalmente alineado. |
 
 ---
 
 ## 4. Matriz de Gobernanza, Calidad (QA) y Seguridad
 
-### 4.1 Pirámide de Pruebas Automatizadas (Estado Vigente `v1.4.1`)
+### 4.1 Pirámide de Pruebas Automatizadas (Estado Vigente `v1.5.1`)
 1. **Pruebas Backend (PHPUnit 12.5 sobre Laravel 13 / SQLite `:memory:` en CI):**
-   * **142 pruebas automatizadas pasando al 100%** (**27 Unit** con 94 aserciones + **115 Feature** con 2.228 aserciones = **2.322 aserciones**), distribuidas en 15 archivos de prueba.
+   * **163 pruebas automatizadas pasando al 100%** (**39 Unit** + **124 Feature** = **2.464 aserciones**), distribuidas en **19 archivos** de prueba (7 Unit + 12 Feature).
    * Aislamiento determinista en [`phpunit.xml`](../../../backend/phpunit.xml) con `DAGAZ_MULTI_MODELO_HABILITADO=false`.
 2. **Pruebas Frontend (Vitest 5.0 + Happy-DOM):**
-   * **23 pruebas pasando al 100%** distribuidas en **8 suites** (`accesibilidad`, `api`, `editorial`, `historial`, `notas`, `sesion`, `ui`, `verificar`).
+   * **23 pruebas pasando al 100%** (**68 aserciones**) distribuidas en **8 suites** (`accesibilidad`, `api`, `editorial`, `historial`, `notas`, `sesion`, `ui`, `verificar`).
 3. **Pruebas de Microservicios Python (`unittest`):**
-   * **4 pruebas pasando al 100%** en [`test_services.py`](../../../backend/Microservicios_Python/tests/test_services.py) cubriendo endpoints y ejecución local OCR/STT.
+   * **4 pruebas pasando al 100%** (**12 aserciones**) en [`test_services.py`](../../../backend/Microservicios_Python/tests/test_services.py) cubriendo endpoints y ejecución local OCR/STT.
 4. **Control de Estilo:** Formateador **Laravel Pint (`^1.27`)** disponible en `backend/vendor/bin/pint`.
 
 ### 4.2 Matriz de Seguridad y Datos (Ley 1581 de 2012)
@@ -190,11 +191,13 @@ Sprint 8 / Evolución v1.1.0 - v1.5.1 (Multi-Modelo, Móvil Dual, Streaming SSE,
 
 ```mermaid
 flowchart LR
-    Push["Push / PR a GitHub"] --> BackendJob["Job 1: backend-tests (PHP 8.4 + Laravel 13 / 142 PHPUnit)"]
+    Push["Push / PR a GitHub"] --> BackendJob["Job 1: backend-tests (PHP 8.4 + Laravel 13 / 163 PHPUnit)"]
     Push --> FrontendJob["Job 2: frontend-tests (Node 22 / 23 Vitest + Vite 8 Build)"]
     FrontendJob --> Artifact["Artefacto frontend-dist"]
     Artifact --> MobileCap["Job 3: mobile-container (Capacitor 6 cap sync android)"]
-    PushMobile["Push mobile-expo/**"] --> MacOSJob["Workflow build-ios-ipa.yml (macOS / Expo Prebuild / xcodebuild)"]
+    PushMobile["Push mobile-expo/**"] --> AndroidJob["Workflow build-android-apk.yml (Ubuntu / Gradle / Expo)"]
+    AndroidJob --> APK["Artefacto DAGAZ-Android-APK"]
+    PushMobile --> MacOSJob["Workflow build-ios-ipa.yml (macOS / Expo Prebuild / xcodebuild)"]
     MacOSJob --> IPA["Artefacto DAGAZ-iOS-Sideloadly-IPA"]
 ```
 
@@ -202,16 +205,18 @@ flowchart LR
    - **`backend-tests`:** PHP 8.4, `composer install`, generación de `.env` y `php artisan test` (PHPUnit en SQLite `:memory:`).
    - **`frontend-tests`:** Node 22, `npm ci`, `npm test -- --run` (Vitest), `npm run build` (Vite + Tailwind v4) y subida de `frontend-dist`.
    - **`mobile-container`:** Descarga `frontend-dist`, instala `mobile/` (Capacitor 6) y valida `npx cap sync android`.
-2. **Workflow iOS Sideloadly ([`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml)):**
+2. **Workflow Android APK ([`.github/workflows/build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml)):**
+   - Ejecutado sobre `ubuntu-latest` cuando cambia `mobile-expo/**` o de forma manual (`workflow_dispatch`): compila `DAGAZ.apk` standalone para Android.
+3. **Workflow iOS Sideloadly ([`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml)):**
    - Ejecutado sobre `macos-latest` cuando cambia `mobile-expo/**` o de forma manual (`workflow_dispatch`): corre `npx expo prebuild --platform ios --clean`, compila con `xcodebuild` sin firma y publica el artefacto `DAGAZ-iOS-Sideloadly-IPA` (`DAGAZ.ipa`).
 
 ---
 
 ## 6. Resumen de Puntos y Capacidad del Proyecto
 
-* **Total de Requisitos del Backlog:** **35 Requisitos** (`28` de línea base + `7` evolutivos post-MVP — **100% Completados**)
+* **Total de Requisitos del Backlog:** **37 Requisitos** (`28` de línea base + `9` evolutivos post-MVP — **100% Completados**)
 * **Total de Acciones Fundacionales:** **11 Acciones** (**53 pts** — **100% Completadas**)
-* **Total Esfuerzo Ejecutado:** **281 puntos Scrum** (Sprints 1–7) + **45 puntos** (Sprint 8 / Bloque Evolutivo Post-MVP: Móvil Dual, Multi-Modelo, Streaming SSE, Web Search y Docker/PaaS) = **326 puntos certificados**
+* **Total Esfuerzo Ejecutado:** **281 puntos Scrum** (Sprints 1–7) + **45 puntos** (Sprint 8 / Bloque Evolutivo Post-MVP: Móvil Dual, Multi-Modelo, Streaming SSE, Web Search, Gemini Fallback y Docker/PaaS) = **326 puntos certificados** (`260 SP` en ítems de Product Backlog)
 * **Duración Total:** 16 Semanas (8 Sprints de 2 semanas)
-* **Batería de Calidad Vigente:** **190 pruebas automatizadas aprobadas al 100%** (`163 PHPUnit [2.464 aserciones]` + `23 Vitest` + `4 Python unittest`)
-* **Estado Global de la Solución:** ✅ **Operativo de Extremo a Extremo — Versión `v1.5.1` (Web SSR/PWA, API REST v1 + Streaming SSE, Búsqueda Web en Vivo, Consejo Multi-Modelo, Docker/PaaS, Capacitor 6 y Expo SDK 58)**
+* **Batería de Calidad Vigente:** **190 pruebas automatizadas aprobadas al 100%** (`163 PHPUnit [2.464 aserciones en 19 archivos]` + `23 Vitest [68 aserciones]` + `4 Python unittest [12 aserciones]`)
+* **Estado Global de la Solución:** ✅ **Operativo de Extremo a Extremo — Versión `v1.5.1` (Web SSR/PWA, API REST v1 + Streaming SSE, Búsqueda Web en Vivo, Consejo Multi-Modelo + Gemini Fallback, Docker/PaaS, Capacitor 6 y Expo SDK 58)**

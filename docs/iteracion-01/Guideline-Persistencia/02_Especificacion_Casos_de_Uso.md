@@ -2,8 +2,8 @@
 
 > **Documento de Referencia de Requisitos y Flujos de Interacción**  
 > **Proyecto:** DAGAZ  
-> **Ubicación de Mockups Asociados:** `docs\iteracion-01\Mockups`  
-> **Ubicación de Diagramas Asociados:** `docs\iteracion-01\Diagramas\DSS (Caja Gris)`
+> **Ubicación de Mockups Asociados:** [`Diagramas_y_Mockups/Mockups_SVG/`](../../iteracion-02/Mockups/MockUps-Baja%20Fidelidad/imagenes/) y [`Mockups_Baja_Fidelidad.md`](../../iteracion-02/Mockups/MockUps-Baja%20Fidelidad/Mockups_Baja_Fidelidad.md)  
+> **Ubicación de Diagramas Asociados:** [`Diagramas_y_Mockups/DSS_Caja_Gris/`](../../iteracion-01/Diagramas/DSS%20%28Caja%20Gris%29/) y [`DSS_Caja_Negra/`](../../iteracion-01/Diagramas/DSS%20%28Caja%20Negra%29/)
 
 ---
 
@@ -126,7 +126,7 @@ flowchart TD
 * **Precondiciones:**
   1. El usuario se encuentra en la pantalla de bienvenida o login.
 * **Postcondiciones:**
-  1. Se genera una sesión autenticada y se redirige a la vista principal según el rol asignado (`adulto` o `admin`).
+  1. Se genera una sesión autenticada (token Bearer Sanctum UUID) y se redirige a la vista principal según el rol asignado (`lector`, `adulto`, `editor` o `admin`).
 * **Flujo Básico:**
   1. El usuario ingresa su correo electrónico y contraseña.
   2. El sistema cifra y contrasta las credenciales contra la tabla `usuarios`.
@@ -146,11 +146,11 @@ flowchart TD
   1. Usuario autenticado (o con acceso de prueba habilitado).
   2. Entrada de contenido no vacía provista por el usuario.
 * **Postcondiciones:**
-  1. Se genera un registro en `contenidos` con estado `'procesado'`.
+  1. Se genera un registro en `contenidos` con estado `'VERIFICADO'`.
   2. Se genera un registro en `procesos_verificacion` con el análisis de lenguaje y contraste de temas.
-  3. Se emite un `veredicto` con puntuación de confianza (0.00 a 100.00) y etiqueta estructurada.
+  3. Se emite un `veredicto` con puntuación de confianza (0.00 a 100.00) y etiqueta estructurada (`VERDADERO`, `PARCIAL`, `ENGAÑOSO`, `FALSO`, `NO_VERIFICABLE`).
   4. Se asocian las fuentes empleadas en `veredicto_fuentes`.
-  5. Se muestran los resultados con explicaciones legibles al usuario.
+  5. Se muestran los resultados con explicaciones legibles al usuario (y progreso en vivo vía SSE `/api/v1/verificacion/stream` + Consola CoT).
 * **Flujo Básico (Entrada de Texto Directo):**
   1. El usuario pega el texto o titular en la pestaña «Texto» y pulsa «Verificar».
   2. El sistema (`ControladorVerificacion`) invoca a `AdaptadorMulticanal` para normalizar la cadena.

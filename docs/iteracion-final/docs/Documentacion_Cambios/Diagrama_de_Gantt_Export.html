@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagrama de Gantt DAGAZ (16 Semanas | v1.5.1)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    *::-webkit-scrollbar,
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1430" width="1600" height="1430" style="background:#ffffff;">
+  <defs>
+    <style>
+      .title { font-size: 25px; font-weight: 700; fill: #1c1427; text-anchor: middle; }
+      .date-label { font-size: 12px; font-weight: 600; fill: #37304a; text-anchor: middle; }
+      .sprint-title { font-size: 14.5px; font-weight: 700; fill: #1f1633; }
+      .sprint-dates { font-size: 12.5px; font-weight: 600; fill: #52476b; }
+      .task-text { font-size: 11.5px; font-weight: 700; fill: #1e172e; }
+      .task-text-end { font-size: 11.5px; font-weight: 700; fill: #1e172e; text-anchor: end; }
+      .milestone-text { font-size: 11.5px; font-weight: 800; fill: #201335; }
+      .milestone-text-end { font-size: 11.5px; font-weight: 800; fill: #201335; text-anchor: end; }
+      .grid-line { stroke: #ece7f5; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <text x="800" y="38" class="title">Cronograma Maestro y Diagrama de Gantt — Proyecto DAGAZ (16 Semanas | v1.5.1)</text>
+
+  <!-- Bandas de Fondo por Sprint (8 Sprints) -->
+  <rect x="0" y="72" width="1600" height="158" fill="#f8f4fc" />
+  <rect x="0" y="230" width="1600" height="175" fill="#ffffff" />
+  <rect x="0" y="405" width="1600" height="92" fill="#f8f4fc" />
+  <rect x="0" y="497" width="1600" height="108" fill="#ffffff" />
+  <rect x="0" y="605" width="1600" height="145" fill="#f8f4fc" />
+  <rect x="0" y="750" width="1600" height="115" fill="#ffffff" />
+  <rect x="0" y="865" width="1600" height="95" fill="#f8f4fc" />
+  <rect x="0" y="960" width="1600" height="275" fill="#ffffff" />
+
+  <!-- Líneas divisorias horizontales -->
+  <line x1="0" y1="230" x2="1600" y2="230" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="405" x2="1600" y2="405" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="497" x2="1600" y2="497" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="605" x2="1600" y2="605" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="750" x2="1600" y2="750" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="865" x2="1600" y2="865" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="960" x2="1600" y2="960" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="0" y1="1235" x2="1600" y2="1235" stroke="#e3dbf0" stroke-width="1.2" />
+  <line x1="305" y1="52" x2="305" y2="1235" stroke="#d5c8e8" stroke-width="1.5" />
+
+  <!-- Etiquetas de Sprints -->
+  <text x="16" y="142" class="sprint-title">Sprint 1: Requisitos, Negocio &amp; DB</text>
+  <text x="16" y="162" class="sprint-dates">(23-Ago al 05-Sep | 45 pts)</text>
+  <text x="16" y="310" class="sprint-title">Sprint 2: Casos de Uso, UI &amp; Core IA</text>
+  <text x="16" y="330" class="sprint-dates">(06-Sep al 19-Sep | 73 pts)</text>
+  <text x="16" y="446" class="sprint-title">Sprint 3: Grafo 80 Fuentes &amp; Redes</text>
+  <text x="16" y="466" class="sprint-dates">(20-Sep al 03-Oct | 41 pts)</text>
+  <text x="16" y="544" class="sprint-title">Sprint 4: API Pública &amp; Auditoría</text>
+  <text x="16" y="564" class="sprint-dates">(27-Sep al 02-Oct | 33 pts)</text>
+  <text x="16" y="672" class="sprint-title">Sprint 5: Frontend Móvil (+40) &amp; Blade</text>
+  <text x="16" y="692" class="sprint-dates">(02-Oct al 05-Oct | 26 pts)</text>
+  <text x="16" y="802" class="sprint-title">Sprint 6: Benchmark 500 &amp; Piloto</text>
+  <text x="16" y="822" class="sprint-dates">(03-Oct al 06-Oct | 39 pts)</text>
+  <text x="16" y="906" class="sprint-title">Sprint 7: CI/CD &amp; Cierre Pre-Alpha</text>
+  <text x="16" y="926" class="sprint-dates">(05-Oct al 06-Oct | 24 pts)</text>
+  <text x="16" y="1090" class="sprint-title">Sprint 8: Móvil Dual, SSE &amp; Docker</text>
+  <text x="16" y="1110" class="sprint-dates">(08-Oct al 23-Nov | 45 pts)</text>
+
+  <!-- Cuadrícula Semanal -->
+  <line x1="320" y1="56" x2="320" y2="1235" class="grid-line" /><text x="320" y="66" class="date-label">23/08</text>
+  <line x1="427" y1="56" x2="427" y2="1235" class="grid-line" /><text x="427" y="66" class="date-label">31/08</text>
+  <line x1="520" y1="56" x2="520" y2="1235" class="grid-line" /><text x="520" y="66" class="date-label">07/09</text>
+  <line x1="613" y1="56" x2="613" y2="1235" class="grid-line" /><text x="613" y="66" class="date-label">14/09</text>
+  <line x1="707" y1="56" x2="707" y2="1235" class="grid-line" /><text x="707" y="66" class="date-label">21/09</text>
+  <line x1="800" y1="56" x2="800" y2="1235" class="grid-line" /><text x="800" y="66" class="date-label">28/09</text>
+  <line x1="893" y1="56" x2="893" y2="1235" class="grid-line" /><text x="893" y="66" class="date-label">05/10</text>
+  <line x1="987" y1="56" x2="987" y2="1235" class="grid-line" /><text x="987" y="66" class="date-label">12/10</text>
+  <line x1="1080" y1="56" x2="1080" y2="1235" class="grid-line" /><text x="1080" y="66" class="date-label">19/10</text>
+  <line x1="1173" y1="56" x2="1173" y2="1235" class="grid-line" /><text x="1173" y="66" class="date-label">26/10</text>
+  <line x1="1267" y1="56" x2="1267" y2="1235" class="grid-line" /><text x="1267" y="66" class="date-label">02/11</text>
+  <line x1="1360" y1="56" x2="1360" y2="1235" class="grid-line" /><text x="1360" y="66" class="date-label">09/11</text>
+  <line x1="1453" y1="56" x2="1453" y2="1235" class="grid-line" /><text x="1453" y="66" class="date-label">16/11</text>
+
+  <line x1="1547" y1="50" x2="1547" y2="1235" stroke="#047857" stroke-width="2" />
+  <text x="1547" y="47" font-size="11" font-weight="800" fill="#047857" text-anchor="middle">cierre</text>
+  <text x="1547" y="60" font-size="11.5" font-weight="800" fill="#047857" text-anchor="middle">23/11</text>
+
+  <!-- SPRINT 1 -->
+  <rect x="320" y="78" width="40" height="11" rx="2" fill="#d2bee8" /><text x="366" y="88" class="task-text">Ideación y Problemas (ACT-01)</text>
+  <rect x="360" y="92" width="53" height="11" rx="2" fill="#d2bee8" /><text x="419" y="102" class="task-text">Metodología Scrum vs RUP (ACT-02)</text>
+  <rect x="347" y="106" width="66" height="11" rx="2" fill="#d2bee8" /><text x="419" y="116" class="task-text">Análisis y Canvas Negocio (ACT-03/04)</text>
+  <rect x="387" y="120" width="53" height="11" rx="2" fill="#d2bee8" /><text x="446" y="130" class="task-text">Análisis y Modelo Requisitos (ACT-05/06)</text>
+  <rect x="320" y="134" width="67" height="11" rx="2" fill="#d2bee8" /><text x="393" y="144" class="task-text">Conexión Neon pgvector (TSK-1.1)</text>
+  <rect x="387" y="148" width="66" height="11" rx="2" fill="#d2bee8" /><text x="459" y="158" class="task-text">DDL 10 Tablas Raiden.sql (TSK-1.2)</text>
+  <rect x="440" y="162" width="40" height="11" rx="2" fill="#d2bee8" /><text x="486" y="172" class="task-text">Índices B-Tree y KNN exacto (TSK-1.3)</text>
+  <rect x="453" y="176" width="40" height="11" rx="2" fill="#d2bee8" /><text x="499" y="186" class="task-text">Modelos Eloquent y Relaciones (TSK-1.4)</text>
+  <rect x="467" y="190" width="26" height="11" rx="2" fill="#d2bee8" /><text x="499" y="200" class="task-text">Seeder Grafo Nivel 1 (TSK-1.5)</text>
+  <rect x="467" y="204" width="26" height="11" rx="2" fill="#d2bee8" /><text x="499" y="214" class="task-text">Auth Sanctum y AuthTest (TSK-1.6/1.7)</text>
+
+  <!-- SPRINT 2 -->
+  <rect x="507" y="236" width="66" height="11" rx="2" fill="#d2bee8" /><text x="579" y="246" class="task-text">Análisis y Descripción CU01–CU07 (ACT-07/08)</text>
+  <rect x="533" y="250" width="67" height="11" rx="2" fill="#d2bee8" /><text x="606" y="260" class="task-text">Modelado UML Casos de Uso (ACT-09)</text>
+  <rect x="547" y="264" width="66" height="11" rx="2" fill="#d2bee8" /><text x="619" y="274" class="task-text">Modelado Secuencias DSS/DS (ACT-10)</text>
+  <rect x="560" y="278" width="67" height="11" rx="2" fill="#d2bee8" /><text x="633" y="288" class="task-text">Mockups UI Servilleta (ACT-11)</text>
+  <rect x="507" y="292" width="53" height="11" rx="2" fill="#d2bee8" /><text x="566" y="302" class="task-text">Strategy Drivers IA (TSK-2.1)</text>
+  <rect x="547" y="306" width="53" height="11" rx="2" fill="#d2bee8" /><text x="606" y="316" class="task-text">Extractor de Afirmaciones REQ-01 (TSK-2.2)</text>
+  <rect x="573" y="320" width="67" height="11" rx="2" fill="#d2bee8" /><text x="646" y="330" class="task-text">Microservicios Python OCR/STT (TSK-2.3)</text>
+  <polygon points="613,335 620,342 613,349 606,342" fill="#3c1556" /><text x="627" y="346" class="milestone-text">GATE 0 — Aprobación Supervisor (4.0/5.0)</text>
+  <rect x="600" y="352" width="53" height="11" rx="2" fill="#d2bee8" /><text x="659" y="362" class="task-text">Recuperación Evidencia REQ-05 (TSK-2.4)</text>
+  <rect x="627" y="366" width="40" height="11" rx="2" fill="#d2bee8" /><text x="673" y="376" class="task-text">Verificación Cruzada (TSK-2.5)</text>
+  <rect x="640" y="380" width="40" height="11" rx="2" fill="#d2bee8" /><text x="686" y="390" class="task-text">Síntesis Veredicto y Telemetría (TSK-2.6/7)</text>
+
+  <!-- SPRINT 3 -->
+  <rect x="693" y="414" width="67" height="11" rx="2" fill="#d2bee8" /><text x="766" y="424" class="task-text">Grafo 80 Fuentes IFCN (TSK-3.1)</text>
+  <rect x="747" y="428" width="80" height="11" rx="2" fill="#d2bee8" /><text x="833" y="438" class="task-text">Ingesta 8.000 Noticias Neon (TSK-3.2)</text>
+  <rect x="773" y="442" width="54" height="11" rx="2" fill="#d2bee8" /><text x="833" y="452" class="task-text">Conector Archive.org (TSK-3.3)</text>
+  <rect x="787" y="456" width="66" height="11" rx="2" fill="#d2bee8" /><text x="859" y="466" class="task-text">Notas Comunitarias CU01/CU02 (TSK-3.4)</text>
+  <rect x="813" y="470" width="54" height="11" rx="2" fill="#d2bee8" /><text x="873" y="480" class="task-text">Historial CU03/04 y Fuentes CU07 (TSK-3.5/3.6)</text>
+
+  <!-- SPRINT 4 -->
+  <rect x="787" y="504" width="40" height="11" rx="2" fill="#d2bee8" /><text x="833" y="514" class="task-text">API Pública REST Redacciones (TSK-4.1)</text>
+  <rect x="800" y="518" width="40" height="11" rx="2" fill="#d2bee8" /><text x="846" y="528" class="task-text">Middleware EnsureValidApiKey (TSK-4.2)</text>
+  <rect x="813" y="532" width="27" height="11" rx="2" fill="#d2bee8" /><text x="846" y="542" class="task-text">Circuit Breaker Costes LLM (TSK-4.3)</text>
+  <rect x="827" y="546" width="26" height="11" rx="2" fill="#d2bee8" /><text x="859" y="556" class="task-text">Recuperación Interlingüe ES-EN (TSK-4.4)</text>
+  <rect x="840" y="560" width="13" height="11" rx="2" fill="#d2bee8" /><text x="859" y="570" class="task-text">Exportador Forense ClaimReview (TSK-4.5)</text>
+  <polygon points="853,576 860,583 853,590 846,583" fill="#3c1556" /><text x="867" y="587" class="milestone-text">GATE 1 — Backend Freeze (107 Tests PHPUnit)</text>
+
+  <!-- SPRINT 5 -->
+  <rect x="853" y="612" width="27" height="11" rx="2" fill="#d2bee8" /><text x="886" y="622" class="task-text">Tailwind v4 y Accesibilidad WCAG (+40) (TSK-5.1/5.2)</text>
+  <rect x="867" y="626" width="13" height="11" rx="2" fill="#d2bee8" /><text x="886" y="636" class="task-text">Ingesta Multicanal y Tarjeta Semáforo (TSK-5.3/5.4)</text>
+  <rect x="867" y="640" width="13" height="11" rx="2" fill="#d2bee8" /><text x="886" y="650" class="task-text">Explorador Fuentes y api_server.php (TSK-5.5/5.6)</text>
+  <rect x="880" y="654" width="13" height="11" rx="2" fill="#d2bee8" /><text x="899" y="664" class="task-text">Vistas Blade, PWA y 23 Vitest (TSK-5.7/5.8)</text>
+  <polygon points="893,672 900,679 893,686 886,679" fill="#3c1556" /><text x="907" y="683" class="milestone-text">GATE 2 — Frontend Freeze (23 Vitest)</text>
+  <polygon points="1040,706 1048,714 1040,722 1032,714" fill="#047857" stroke="#ffffff" stroke-width="1.5" />
+  <rect x="1055" y="704" width="295" height="20" rx="4" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="1063" y="718" font-size="11.5" font-weight="800" fill="#065f46">★ GATE SUPERVISOR [16-Oct] (Aprobado 5.0/5.0)</text>
+
+  <!-- SPRINT 6 -->
+  <rect x="867" y="758" width="26" height="11" rx="2" fill="#d2bee8" /><text x="899" y="768" class="task-text">UI Notas Comunitarias y Votos (TSK-6.1)</text>
+  <rect x="880" y="774" width="27" height="11" rx="2" fill="#d2bee8" /><text x="913" y="784" class="task-text">Benchmark 500 Afirmaciones REQ-11 (TSK-6.2)</text>
+  <rect x="880" y="790" width="27" height="11" rx="2" fill="#d2bee8" /><text x="913" y="800" class="task-text">Auditoría Sesgo Político REQ-17 (TSK-6.3)</text>
+  <rect x="893" y="806" width="14" height="11" rx="2" fill="#d2bee8" /><text x="913" y="816" class="task-text">Evaluación Formal F1/Precisión REQ-24 (TSK-6.4)</text>
+  <rect x="893" y="822" width="14" height="11" rx="2" fill="#d2bee8" /><text x="913" y="832" class="task-text">Ingesta RSS y Piloto Socio 1 (TSK-6.5/6.6)</text>
+
+  <!-- SPRINT 7 -->
+  <rect x="893" y="874" width="14" height="11" rx="2" fill="#d2bee8" /><text x="913" y="884" class="task-text">Pipeline GitHub Actions CI/CD (TSK-7.1)</text>
+  <rect x="893" y="890" width="14" height="11" rx="2" fill="#d2bee8" /><text x="913" y="900" class="task-text">Onboarding Socios 2-3 y Manuales REQ-27 (TSK-7.2/7.3)</text>
+  <rect x="900" y="906" width="10" height="11" rx="2" fill="#d2bee8" /><text x="916" y="916" class="task-text">Retrospectiva y Acta de Traspaso REQ-28 (TSK-7.4)</text>
+  <polygon points="907,924 915,932 907,940 899,932" fill="#047857" stroke="#ffffff" stroke-width="1.5" />
+  <rect x="922" y="922" width="295" height="20" rx="4" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="930" y="936" font-size="11.5" font-weight="800" fill="#047857">★ GATE 3 — Pre-Alpha v0.1.0 / MVP v1.0.0 (149 Tests)</text>
+
+  <!-- SPRINT 8 -->
+  <rect x="933" y="970" width="54" height="12" rx="2" fill="#4d1b70" /><text x="994" y="980" class="task-text">Rutas Web y CI Artifact v4.1.3 (TSK-8.1)</text>
+  <rect x="1027" y="988" width="253" height="12" rx="2" fill="#4d1b70" /><text x="1019" y="998" class="task-text-end">Consejo Multi-Modelo (TSK-8.2)</text>
+  <rect x="1093" y="1006" width="187" height="12" rx="2" fill="#4d1b70" /><text x="1085" y="1016" class="task-text-end">10 Mockups Alta Fidelidad (TSK-8.3)</text>
+  <rect x="1160" y="1024" width="120" height="12" rx="2" fill="#4d1b70" /><text x="1152" y="1034" class="task-text-end">Ingesta Masiva RAG Colombia (TSK-8.4)</text>
+  <rect x="1200" y="1042" width="120" height="12" rx="2" fill="#4d1b70" /><text x="1192" y="1052" class="task-text-end">App Nativa Expo SDK 58 (TSK-8.5)</text>
+  <rect x="1293" y="1060" width="27" height="12" rx="2" fill="#4d1b70" /><text x="1285" y="1070" class="task-text-end">Capacitor 6 Android (TSK-8.6)</text>
+  <rect x="1333" y="1078" width="27" height="12" rx="2" fill="#4d1b70" /><text x="1325" y="1088" class="task-text-end">Workflow CI DAGAZ.ipa (TSK-8.7)</text>
+  <rect x="1347" y="1096" width="26" height="12" rx="2" fill="#4d1b70" /><text x="1339" y="1106" class="task-text-end">PostgreSQL 2026 &amp; OpenRouter (TSK-8.8)</text>
+  <rect x="1373" y="1114" width="54" height="12" rx="2" fill="#4d1b70" /><text x="1365" y="1124" class="task-text-end">Streaming SSE, CoT &amp; Web Search (TSK-8.9)</text>
+  <polygon points="1427,1134 1434,1141 1427,1148 1420,1141" fill="#3c1556" /><text x="1412" y="1145" class="milestone-text-end">GATE 4 — Móvil Nativo, SSE &amp; Multi-Modelo [14-Nov]</text>
+  <rect x="1440" y="1154" width="27" height="12" rx="2" fill="#4d1b70" /><text x="1432" y="1164" class="task-text-end">Gemini Fallback, Docker 8000/8080 &amp; 190 Tests (TSK-8.10)</text>
+  <rect x="1480" y="1172" width="67" height="12" rx="2" fill="#4d1b70" /><text x="1472" y="1182" class="task-text-end">CI Android APK, Fix CoT iOS &amp; Entrega Final (TSK-8.11)</text>
+  <polygon points="1547,1194 1556,1203 1547,1212 1538,1203" fill="#047857" stroke="#ffffff" stroke-width="1.5" />
+  <rect x="1165" y="1192" width="368" height="22" rx="4" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1" />
+  <text x="1526" y="1207" font-size="11.5" font-weight="800" fill="#047857" text-anchor="end">★ GATE 5 — Release v1.5.1 &amp; Entrega Final (190 Tests OK)</text>
+
+  <!-- LEYENDA INFERIOR -->
+  <rect x="0" y="1265" width="1600" height="145" fill="#f5f2fa" stroke="#e0d6ed" stroke-width="1" />
+  <rect x="30" y="1285" width="22" height="14" rx="2" fill="#d2bee8" />
+  <text x="60" y="1297" font-size="12" font-weight="700" fill="#2d2242">Tareas MVP Completadas (Sprints 1–7: 281 pts WBS)</text>
+  <rect x="440" y="1285" width="22" height="14" rx="2" fill="#4d1b70" />
+  <text x="470" y="1297" font-size="12" font-weight="700" fill="#2d2242">Sprint 8 Evolutivo Completado (45 pts WBS: Multi-Modelo, Móvil Dual, SSE, Docker)</text>
+  <polygon points="1090,1285 1097,1292 1090,1299 1083,1292" fill="#3c1556" />
+  <text x="1105" y="1296" font-size="12" font-weight="700" fill="#2d2242">Quality Gates Técnicos (Gates 0, 1, 2, 4)</text>
+  <polygon points="30,1322 37,1329 30,1336 23,1329" fill="#047857" />
+  <text x="45" y="1333" font-size="12" font-weight="800" fill="#047857">Gate Supervisor 5.0/5.0 (16-Oct) &amp; Gate 3 Pre-Alpha/MVP</text>
+  <polygon points="480,1322 487,1329 480,1336 473,1329" fill="#047857" />
+  <text x="495" y="1333" font-size="12" font-weight="800" fill="#065f46">Gate 5 — Release Productivo v1.5.1 (23-Nov | 190 Pruebas al 100%)</text>
+  <line x1="1090" y1="1320" x2="1090" y2="1338" stroke="#047857" stroke-width="2.5" />
+  <text x="1100" y="1333" font-size="12" font-weight="800" fill="#047857">Cierre Oficial del Proyecto (23/11/2026)</text>
+  <text x="800" y="1380" font-size="12" font-weight="600" fill="#695f80" text-anchor="middle">
+    Proyecto DAGAZ — Plataforma Multicanal de Verificación de Desinformación | UPB ISI-2026-2 G06 | 16 Semanas / 8 Sprints | 326 pts WBS (260 SP Backlog) | 190 Tests (100%)
+  </text>
+</svg>
+</body>
+</html>

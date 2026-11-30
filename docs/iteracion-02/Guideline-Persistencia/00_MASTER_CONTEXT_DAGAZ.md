@@ -3,7 +3,7 @@
 > **Documento Central de Trabajo y Referencia Técnica Unificada**  
 > **Sistema:** DAGAZ (Plataforma Multicanal de Detección de Desinformación y Verificación de Contenidos)  
 > **Organización:** ISI-CORP (2026-II)  
-> **Fecha de Consolidación Vigente:** 09 de Noviembre de 2026 (`v1.4.1`)
+> **Fecha de Consolidación Vigente:** 23 de Noviembre de 2026 (`v1.5.1`)
 
 ---
 
@@ -23,13 +23,13 @@ La plataforma permite a los usuarios —principalmente **Adultos (+40)** propens
 | **01. Contexto y Metodología** | [`01_Contexto_y_Metodologia_Dagaz.md`](01_Contexto_y_Metodologia_Dagaz.md) | Problema, justificación, Canvas de Negocio, Scrum, Product Backlog extendido y presupuesto. |
 | **02. Casos de Uso** | [`02_Especificacion_Casos_de_Uso.md`](02_Especificacion_Casos_de_Uso.md) | Especificación de CU01 a CU07, precondiciones, flujos básicos y alternativos. |
 | **03. Arquitectura y Software** | [`03_Arquitectura_y_Diseno_Software.md`](03_Arquitectura_y_Diseno_Software.md) | Arquitectura por capas actual (`Laravel 13`, Consejo Multi-Modelo, Web + Móvil Dual), DCD y DSS. |
-| **04. Base de Datos** | [`04_Diseno_Base_de_Datos.md`](04_Diseno_Base_de_Datos.md) | Diccionario de datos PostgreSQL 18 + `pgvector` (Neon.tech), embeddings 384d, KNN exacto y Hábeas Data. |
-| **05. Presentación Ejecutiva** | [`05_Presentacion_Ejecutiva_Proyecto_DAGAZ.md`](05_Presentacion_Ejecutiva_Proyecto_DAGAZ.md) | Resumen ejecutivo, objetivos, arquitectura y balance completo hasta **`v1.4.1`**. |
-| **Plan de Gestión e Implementación** | [`Plan_Gestion_Desarrollo_Implementacion.md`](../Guidelines/Plan_Gestion_Desarrollo_Implementacion.md) | Plan ágil Backend-First (7 Sprints + Evolución `v1.1.0–v1.4.1`), QA y pipelines CI/CD. |
+| **04. Base de Datos** | [`Base_de_Datos_Raiden.md`](../../../database/Documentacion-Raiden.md) | Diccionario de datos PostgreSQL 18 + `pgvector` (Neon.tech), embeddings 384d, KNN exacto y Hábeas Data. |
+| **05. Presentación Ejecutiva** | [`05_Presentacion_Ejecutiva_Proyecto_DAGAZ.md`](05_Presentacion_Ejecutiva_Proyecto_DAGAZ.md) | Resumen ejecutivo, objetivos, arquitectura y balance completo hasta **`v1.5.1`**. |
+| **Plan de Gestión e Implementación** | [`Plan_Gestion_Desarrollo_Implementacion.md`](../Guidelines/Plan_Gestion_Desarrollo_Implementacion.md) | Plan ágil Backend-First (8 Sprints / Evolución `v1.1.0–v1.5.1`), QA y pipelines CI/CD. |
 | **Diagrama de Gantt y Cronograma** | [`Diagrama_de_Gantt.md`](../Guidelines/Diagrama_de_Gantt.md) | Cronograma oficial (Gates 0 a 5), matriz WBS y ruta crítica. |
-| **Historial de Control y Decisiones** | [`Historial_de_Control.md`](../Guidelines/Historial_de_Control.md) | Bitácora oficial cronológica desde `v0.0.1` hasta **`v1.4.1`**. |
-| **Registro de Cambios (Changelog)** | [`CHANGELOG.md`](../../../CHANGELOG.md) | Registro estándar Keep a Changelog en la raíz del repositorio. |
-| **Script DDL PostgreSQL Raiden** | [`database/Raiden.sql`](../../../database/Raiden.sql) | Script DDL oficial PostgreSQL 18 + `pgvector` para ejecución directa (10 tablas de dominio). |
+| **Historial de Control y Decisiones** | [`Historial_de_Control.md`](../Guidelines/Historial_de_Control.md) | Bitácora oficial cronológica desde `v0.0.1` hasta **`v1.5.1`**. |
+| **Registro de Cambios (Changelog)** | [`CHANGELOG.md`](../../../CHANGELOG.md) | Registro estándar Keep a Changelog consolidado hasta `v1.5.1`. |
+| **Script DDL PostgreSQL Raiden** | [`Raiden.sql`](../../../database/Raiden.sql) | Script DDL oficial PostgreSQL 18 + `pgvector` para ejecución directa (10 tablas de dominio). |
 
 ---
 
@@ -57,14 +57,14 @@ La plataforma permite a los usuarios —principalmente **Adultos (+40)** propens
 | **CU03** | Guardar contenidos | `POST /api/v1/historial/{idContenido}` (`VerificacionController`) | `resultado.blade.php`, `ResultadoScreen.js` | `contenidos`, `veredictos`, `historial` |
 | **CU04** | Mostrar historial de contenidos | `GET /api/v1/historial` (`VerificacionController`) | `historial/index.blade.php`, `HistorialScreen.js` | `historial`, `contenidos`, `veredictos` |
 | **CU05** | Inicio de sesión / Credenciales / Ley 1581 | `/api/v1/auth/{register,login,logout,perfil,datos-personales,cuenta}` (`AuthController`) | `auth/login.blade.php`, `perfil/index.blade.php`, `PerfilScreen.js` | `usuarios`, `personal_access_tokens` |
-| **CU06** | Verificar contenidos | `POST /api/v1/verificacion`, `/api/v1/public/verificar`, Archive & Interlingüe | `verificacion/index.blade.php`, `VerificarScreen.js` | `contenidos`, `procesos_verificacion`, `documentos`, `veredictos`, `veredicto_fuentes`, `logs_comunicador_api` |
+| **CU06** | Verificar contenidos | `POST /api/v1/verificacion`, `/api/v1/verificacion/stream` (SSE), `/api/v1/public/verificar`, Archive & Interlingüe | `verificacion/index.blade.php`, `VerificarScreen.js` | `contenidos`, `procesos_verificacion`, `documentos`, `veredictos`, `veredicto_fuentes`, `logs_comunicador_api` |
 | **CU07** | Asignar confiabilidad a fuentes | `/api/v1/fuentes`, `/valorar`, `/clasificar`, `/api/v1/public/fuentes` | `fuentes/index.blade.php`, `FuentesScreen.js` | `fuentes` |
 
 ---
 
-## 5. Estado Operativo Vigente del Proyecto (`v1.4.1`)
+## 5. Estado Operativo Vigente del Proyecto (`v1.5.1`)
 
-- **Cobertura Funcional:** **100% del MVP (`REQ-01` a `REQ-28`) y del Bloque Evolutivo (`REQ-29` a `REQ-35`) completados** (35 requisitos cerrados, 7 Casos de Uso y panel editorial `REQ-13`).
-- **Calidad Automatizada Verificada:** **169 pruebas automatizadas pasando al 100%** (**142 PHPUnit** [`27 Unit` con 94 aserciones + `115 Feature` con 2.228 aserciones = **2.322 aserciones**] + **23 Vitest** en 8 archivos + **4 Python `unittest`**).
-- **Pipelines CI/CD:** Validación continua en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (`backend-tests`, `frontend-tests`, `mobile-container`) y compilación nativa macOS iOS `.ipa` para Sideloadly en [`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml).
+- **Cobertura Funcional:** **100% del MVP (`REQ-01` a `REQ-28`) y del Bloque Evolutivo (`REQ-29` a `REQ-37`) completados** (37 requisitos cerrados, 7 Casos de Uso, panel editorial `REQ-13`, streaming SSE + Consola CoT, `BusquedaWebService`, fallback `GeminiDriver` y `Dockerfile` PaaS puertos `8000`/`8080`).
+- **Calidad Automatizada Verificada:** **190 pruebas automatizadas pasando al 100%** (**163 PHPUnit** en 19 archivos [`39 Unit` + `124 Feature` = **2.464 aserciones**] + **23 Vitest** en 8 archivos + **4 Python `unittest`**).
+- **Pipelines CI/CD:** Validación continua en [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (`backend-tests`, `frontend-tests`, `mobile-container`), compilación Android APK en [`.github/workflows/build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml) y compilación nativa macOS iOS `.ipa` para Sideloadly en [`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml).
 - **Ingesta y Operación:** Comando `dagaz:actualizar-noticias` (`ActualizarNoticiasCommand.php`), seeder `NoticiasColombiaSeeder` e ingesta masiva Python/Colab en [`ingesta_noticias_colombia.py`](../../../ingesta_noticias_colombia.py) e [`ingesta_noticias_colombia.ipynb`](../../../ingesta_noticias_colombia.ipynb).

@@ -2,239 +2,221 @@
 
 ---
 
-## 1. Historial de Control y Registro de Decisiones
+## 1. Historial de Control, Registro de Decisiones y Cronograma de Gantt
 
-| Fecha (YYYY-MM-DD) | Versión | Cambios Realizados | Motivo de la Decisión/Cambio | Responsable |
-| :---: | :---: | :--- | :--- | :--- |
-| **2026-08-23** | `0.0.1` | Formulación inicial del problema de desinformación en Colombia y justificación. | Establecer fundamentos del impacto de bulos y cadenas en adultos mayores. | Equipo de Proyecto |
-| **2026-08-25** | `0.0.2` | Delimitación de objetivos generales y específicos de verificación. | Fijar alcance metodológico e ingenieril del sistema. | Equipo de Proyecto |
-| **2026-08-26** | `0.0.3` | Definición de Canvas de Negocio, Modelo de Dominio y Modelo de Requisitos. | Estructurar viabilidad y mapear primeras entidades de negocio. | Equipo de Proyecto |
-| **2026-08-28** | `0.0.4` | Propuesta tentativa de desarrollo bajo ciclo RUP. | Evaluación de marco formal basado en fases y artefactos tradicionales. | Equipo de Proyecto |
-| **2026-08-28** | `0.0.5` | Especificación funcional preliminar de casos de uso (CU01 a CU07). | Modelar interacciones, actores, precondiciones y flujos básicos. | Equipo de Proyecto |
-| **2026-08-30** | `0.0.6` | Bautizo formal de la plataforma: **DAGAZ**. | Adoptar identidad conceptual de claridad y transformación de datos. | Equipo de Proyecto |
-| **2026-08-30** | `0.0.7` | Migración metodológica de RUP a **Scrum** (Sprints de 2 semanas). | Maximizar adaptabilidad ante incertidumbres de IA y modelos LLM. | Equipo de Proyecto |
-| **2026-08-30** | `0.0.8` | Formalización del Product Backlog (28 requisitos, 157 puntos en 4 fases). | Establecer cadencia ágil e hitos de entrega funcional. | Equipo de Proyecto |
-| **2026-09-01** | `0.0.9` | Diseño de Diagramas de Secuencia del Sistema (DSS Caja Negra). | Validar eventos de entrada/salida entre usuario y frontera del sistema. | Equipo de Proyecto |
-| **2026-09-01** | `0.0.10` | Elaboración de Mockups de Servilleta de baja fidelidad (CU01-CU07). | Diseñar ergonomía visual preliminar y flujos de navegación táctil. | Equipo de Proyecto |
-| **2026-09-02** | `0.0.11` | Primera revisión técnica preliminar con el supervisor docente. | Inspección de avance y consistencia de los artefactos metodológicos. | Supervisor |
-| **2026-09-05** | `0.0.12` | Reajuste de objetivos hacia resultados medibles con métricas F1 y Recall. | Garantizar evaluabilidad empírica del motor de verificación. | Equipo de Proyecto |
-| **2026-09-05** | `0.0.13` | Focalización del actor principal a **«Adulto» / «Adulto (+40)»**. | Diseñar accesibilidad para el segmento más vulnerable a cadenas virales. | Equipo de Proyecto |
-| **2026-09-05** | `0.0.14` | Estandarización de ceremonias, artefactos y roles de Scrum. | Formalización de Sprint Planning, Daily, Review, Retrospective y roles. | Equipo de Proyecto |
-| **2026-09-05** | `0.0.15` | Elaboración de Diagramas de Secuencia detallados (DSS Caja Gris). | Desacoplar Controladores, Adaptadores (IA/Multicanal) y Persistencia. | Equipo de Proyecto |
-| **2026-09-06** | `0.0.16` | Actualización de actores en diagramas de Casos de Uso a «Adulto». | Homogeneizar modelado conceptual y visual con el arquetipo de usuario. | Equipo de Proyecto |
-| **2026-09-06** | `0.0.17` | Formato y estandarización académica institucional bajo normas APA. | Asegurar rigor de presentación y trazabilidad documental. | Equipo de Proyecto |
-| **2026-09-07** | `0.0.18` | Modelado entidad-relación relacional inicial. | Definir tablas para usuarios, afirmaciones, veredictos, notas y fuentes. | Equipo de Proyecto |
-| **2026-09-14** | `0.0.19` | Evaluación de propuesta en Análisis de Servicios por supervisor docente. | Revisión profunda de viabilidad técnica y contratos de servicio. | Supervisor |
-| **2026-09-14** | `0.0.20` | **Aprobación formal del proyecto:** Visto bueno docente (**4.0 / 5.0**). | Autorización oficial para inicio de la fase de implementación de software. | Supervisor |
-| **2026-09-19** | `0.0.21` | Configuración del repositorio y estructuración de pautas de persistencia. | Establecer linaje documental y centralización de directrices. | Lead PM / Arquitecto |
-| **2026-09-22** | `0.0.22` | **Pivote Arquitectónico a PostgreSQL 18 + `pgvector` en Neon.tech.** | Superar limitaciones de MariaDB para cómputo vectorial nativo en RAG. | Lead PM / Arquitecto |
-| **2026-09-23** | `0.0.23` | **Optimización Vectorial KNN Exacto sin Índices HNSW/IVFFlat.** | Operar búsqueda semántica sobre disco mitigando consumo RAM en Serverless. | Lead PM / Arquitecto |
-| **2026-09-24** | `0.0.24` | Formalización de Pipeline RAG con microservicios Python (`FastAPI`). | Desacoplar ingesta y procesamiento multimedia del ciclo HTTP Laravel. | Lead PM / Arquitecto |
-| **2026-10-03** | `0.0.25` | **Reestructuración Integral del Plan Backend-First en 7 Sprints.** | Integrar los 28 requisitos del backlog, contratos OpenAPI y UI móvil Blade. | Lead PM / Arquitecto |
-| **2026-10-10** | `1.0.0` | **Liberación del Producto Mínimo Viable (MVP en Producción).** | Entrega de plataforma completa verificada contra benchmark de 500 casos y manuales. | Scrum Team |
-| **2026-10-15 a 2026-11-09** | `1.1.0` – `1.4.1` | **Evolución Post-MVP (`REQ-29` a `REQ-35`).** | Neon UUID/OpenRouter, Mockups AF, Consejo Multi-Modelo (`MultiModeloHarnessService`), apps móviles Capacitor 6 + Expo SDK 58 (CI `.ipa`) y normalización PG 2026. | Scrum Team |
+> La bitácora cronológica completa, trazabilidad y control de cambios del proyecto está consolidada en [`Historial_de_Control.md`](Historial_de_Control.md) y [`CHANGELOG.md`](../../../CHANGELOG.md), cubriendo desde la ideación inicial en agosto de 2026 (`v0.0.1`), la aprobación formal del supervisor (`4.0/5.0`), la segunda revisión formal del supervisor (`5.0/5.0`), el hito Pre-Alpha (`v0.1.0`), el MVP (`v1.0.0`) y los incrementos evolutivos hasta la versión vigente **`v1.5.1`** (Noviembre 2026).
+> 
+> El cronograma detallado por sprints y bloque evolutivo, diagrama de Gantt y ruta crítica de dependencias se encuentra en **[`Diagrama_de_Gantt.md`](../../iteracion-02/Guidelines/Diagrama_de_Gantt.md)**.
 
 ---
 
 ## 2. Marco Estratégico y Reglas de Ejecución
 
-1. **Prioridad Absoluta Backend-First:** La capa de datos, lógica de dominio, pipeline RAG, adaptadores de IA y contratos REST documentados (OpenAPI 3.1) se implementan y prueban (cobertura ≥80%) antes de acoplar las interfaces móviles.
-2. **Ciclos Iterativos y Cadencia:** 7 Sprints quincenales (2 semanas por Sprint) más iteraciones evolutivas post-MVP, con *Sprint Goals*, *Definition of Done* y bloqueos de calidad (*Quality Gates*).
-3. **Persistencia Híbrida Relacional y Vectorial:** PostgreSQL 18 sobre Neon.tech con extensión `pgvector` (compatible con MariaDB/SQLite). Embeddings de 384 dimensiones (`all-MiniLM-L6-v2`) y búsquedas KNN globales exactas (`<=>`) sin índices HNSW/IVFFlat en RAM.
-4. **Ingesta y Procesamiento Asíncrono en Python:** Microservicios FastAPI (`ocr_service` con Pillow/`pytesseract`, `stt_service` con `SpeechRecognition`) e ingesta masiva (`ingesta_noticias_colombia.py` / `.ipynb`).
-5. **Restricción Territorial Estricta:** Fuentes focalizadas en Colombia y agencias internacionales de Nivel 1 en 4 niveles jerárquicos IFCN.
-6. **Desacoplamiento de Agentes IA y Consejo Multi-Modelo:** Interfaz común `AdaptadorApiIaInterface` (`OpenAiDriver` para OpenAI/OpenRouter, `GeminiDriver`, `LocalLlmDriver`) complementada por `MultiModeloHarnessService` bajo *circuit breaker* presupuestal.
-7. **Frontend Móvil Responsivo y Clientes Móviles Duales:** Vistas Blade + Tailwind CSS v4 (WCAG 2.1 AA), contenedor híbrido **Capacitor 6** (`mobile/`) y app nativa **React Native + Expo SDK 58** (`mobile-expo/`).
-8. **Seguridad y Cumplimiento Normativo:** Protección de datos según la Ley 1581 de 2012 (Hábeas Data en Colombia), tokens Sanctum UUID y auditoría forense exportable.
+1. **Enfoque Backend-First:** El backend (**Laravel 13 / PHP 8.3–8.4**, **PostgreSQL 18 + `pgvector` en Neon.tech** con compatibilidad MariaDB/SQLite y microservicios Python FastAPI) debe estar implementado, probado y documentado contractualmente (OpenAPI 3.1) antes de desplegar clientes Web o Móviles.
+2. **Ciclos Iterativos e Incrementos Evolutivos:** Sprints quincenales (Sprints 1–8) para el ciclo base, complementados por liberaciones incrementales (`v1.1.0` a `v1.5.1`) ante necesidades productivas reales.
+3. **Restricción Territorial de Fuentes:** El motor de verificación prioriza el grafo informativo de **Colombia** y agencias internacionales de Nivel 1 y Fact-Checkers IFCN (80 fuentes en 4 niveles).
+4. **Abstracción y Consejo Multi-Modelo (Strategy / Adapter + Harness):** Capa de inferencia desacoplada del proveedor (`OpenAI`, `OpenRouter`, `Gemini`, `Anthropic`, `Ollama/Local`) complementada por un Consejo Multi-Modelo en paralelo (`MultiModeloHarnessService`), búsqueda web en vivo (`BusquedaWebService`), streaming reactivo SSE, interruptores automáticos de circuito (*Circuit Breaker*) y salvaguardas anti-degradación.
+5. **Ecosistema Web y Móvil Dual (+40 WCAG 2.1 AA):** Interfaz Web SSR/PWA con Vite 8 + Tailwind CSS v4 + Blade (`frontend/`), contenedor híbrido **Capacitor 6** (`mobile/`, APK Android) y aplicación nativa **React Native / Expo SDK 58** (`mobile-expo/`) con tipografía legible, contraste alto y áreas táctiles $\ge 48\text{px}$.
+6. **Cumplimiento Normativo:** Protección de datos personales bajo la **Ley 1581 de 2012 (Colombia)**, derechos ARCO/olvido en cascada y cifrado en tránsito (TLS 1.3) y reposo (AES-256).
 
 ---
 
-## 3. Desglose del Plan por Sprints (Cronograma Backend-First)
+## 3. Desglose del Plan por Sprints y Fases Evolutivas
+
+```text
+Sprint 1 (Ingeniería Base, Neon pgvector & Auth)   ──► ✅ S1 Review (100% Completado - 45 pts)
+Sprint 2 (Casos de Uso, UI & Pipeline Core IA)     ──► ✅ GATE 0: Aprobación Supervisor 4.0/5.0 (100% - 73 pts)
+Sprint 3 (Grafo 80 Fuentes, Archive.org & CU)      ──► ✅ S3 Review (100% Completado - 41 pts)
+Sprint 4 (API Pública, Auditoría & QA 107 T.)      ──► ✅ GATE 1: BACKEND FREEZE (100% Completado - 33 pts)
+Sprint 5 (Frontend Móvil +40, Blade & 23 Vitest)   ──► ✅ GATE 2: FRONTEND FREEZE (100% Completado - 26 pts)
+Hito Supervisor (Segunda Revisión Formal 5/5)      ──► ✅ GATE SUPERVISOR: Calificación 5.0 / 5.0 (16-Oct-26)
+Sprint 6 (Benchmark 500, Sesgo Electoral & Piloto) ──► ✅ Certificación Estadística e Imparcialidad (100% - 39 pts)
+Sprint 7 (CI/CD GitHub Actions, Manuales & Pre-Alpha)► ✅ GATE 3: VERSIÓN PRE-ALPHA v0.1.0 / MVP v1.0.0 (100% - 24 pts)
+Sprint 8 / Evolución v1.1.0 - v1.5.1 (Multi-Modelo, Móvil Dual, Streaming SSE, Web Search & Docker) ► ✅ GATE 5: RELEASE v1.5.1 (100%)
+```
+> **Nota de Cronograma:** Ver el desglose WBS completo en **[`Diagrama_de_Gantt.md`](../../iteracion-02/Guidelines/Diagrama_de_Gantt.md)** y las evidencias detalladas en **[`Sprint_Backlog_Realizados.md`](../../iteracion-02/Guidelines/Sprint_Backlog_Realizados.md)**.
+
+---
+
+### SPRINT 1: Ingeniería de Requisitos, Modelado del Negocio, Persistencia y Autenticación
+* **Duración:** 2 semanas (Semanas 1–2)
+* **Objetivo del Sprint (Sprint Goal):** Establecer los fundamentos metodológicos y de ingeniería del sistema en paralelo con el núcleo del backend en **Laravel 13** sobre PostgreSQL 18 (`pgvector` en Neon.tech), autenticación segura (CU05) y catálogo de fuentes Nivel 1.
+* **Cobertura:** Acciones 1 a 6 (22 pts), `REQ-08` (Grafo Nivel 1), `REQ-12` (Modelo de Datos base), `REQ-23` (Adulto Mayor test), `CU05` (Inicio de Sesión). Total: 45 pts.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **ACT-1.1** | Ingeniería / Req | Elaborar matriz de ideación e identificación de problemáticas del ecosistema de desinformación electoral en Colombia. | 3 | Diagnóstico y justificación en `01_Contexto_y_Metodologia_Dagaz.md`. |
+| **ACT-1.2** | Metodología | Evaluación técnica de marcos de trabajo (RUP vs. Scrum); adopción formal de Scrum con enfoque Backend-First. | 5 | Protocolo metodológico, eventos y roles documentados. |
+| **ACT-1.3** | Negocio | Análisis de negocio: delimitación de objetivos generales y específicos y propuesta de valor de la plataforma. | 3 | Objetivos aprobados y alineados a la solución técnica. |
+| **ACT-1.4** | Modelado Negocio| Modelado de negocio: diseño del Lienzo Canvas y diagrama de Modelo de Dominio de verificación de noticias. | 5 | `Canvas_Modelo_Negocio.png` y `Modelo_Dominio.png` aprobados. |
+| **ACT-1.5** | Requisitos | Análisis de requisitos: especificación formal del Product Backlog (28 requerimientos base) y priorización. | 3 | `Backlog del Proyecto.md` clasificado en 4 fases. |
+| **ACT-1.6** | Modelado Req | Modelado de requisitos: jerarquía visual de requerimientos funcionales, no funcionales y regulatorios. | 3 | Diagrama `Modelo_Requisitos.png` formalizado. |
+| **TSK-1.1** | Infraestructura | Configurar conexión PostgreSQL 18 / Neon.tech en `config/database.php` y `.env` (`DB_CONNECTION=pgsql`, SSL obligatorio). Habilitar extensión `vector`. | 2 | Conexión activa verificada en Neon.tech con extensión `vector` habilitada. |
+| **TSK-1.2** | Persistencia | Implementar migraciones Laravel con claves primarias `UUID` e integridad referencial estricta para las 10 tablas de dominio (`usuarios`, `fuentes`, `documentos`, `contenidos`, `procesos_verificacion`, `veredictos`, `veredicto_fuentes`, `notas`, `historial`, `logs_comunicador_api`) más tablas de soporte Sanctum. | 5 | `php artisan migrate` ejecuta limpio; esquema sincronizado con `Raiden.sql`. |
+| **TSK-1.3** | Persistencia | Configurar índices B-Tree optimizados y política de búsqueda KNN exacta en `documentos` para preservar cuota de RAM en Neon.tech. | 2 | Índices B-Tree activos; sin overhead innecesario de memoria. |
+| **TSK-1.4** | Dominio / ORM | Crear modelos Eloquent (`Usuario`, `Fuente`, `Documento`, `Contenido`, `ProcesoVerificacion`, `Veredicto`, `VeredictoFuente`, `Nota`, `Historial`, `LogComunicadorApi`) con relaciones, casteos `jsonb`/`array` y `HasUuids`. | 3 | Modelos con relaciones bidireccionales probados. |
+| **TSK-1.5** | Semillas / Data | Crear Seeder del Grafo de Credibilidad Nivel 1 (ampliado posteriormente a 80 fuentes en `FuentesSeeder.php`). | 3 | Tabla `fuentes` poblada de forma idempotente. |
+| **TSK-1.6** | Seguridad / Auth | Implementar `AuthController` (CU05) con hashing Bcrypt, soporte de roles (`lector`, `adulto`, `editor`, `admin`) y tokens Bearer Sanctum. | 5 | Endpoints `/api/v1/auth/login` y `/api/v1/auth/register` operativos. |
+| **TSK-1.7** | QA & Testing | Crear pruebas automatizadas para autenticación y persistencia (`AuthTest.php`). | 3 | Suite de autenticación pasando al 100% en PHPUnit. |
+
+---
+
+### SPRINT 2: Casos de Uso, Secuencias, Mockups de UI y Pipeline Core IA
+* **Duración:** 2 semanas (Semanas 3–4)
+* **Objetivo del Sprint (Sprint Goal):** Modelar el comportamiento y experiencia de usuario (CU01–CU07, UML, DSS Caja Negra/Gris, Mockups UI) a la par del pipeline de 14 etapas de inferencia IA, drivers agnósticos y microservicios Python OCR/STT.
+* **Hito Formal:** **Gate 0 — Aprobación Formal del Supervisor (2026-09-14, Calificación 4.0 / 5.0)**.
+* **Cobertura:** Acciones 7 a 11 (31 pts), `REQ-01` a `REQ-07`, `CU06`. Total: 73 pts.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **ACT-2.1** | Casos de Uso | Análisis de casos de uso: delimitación y alcance de CU01 a CU07 y asignación de actores (Adulto Mayor y Administrador). | 5 | Especificación formal en `02_Especificacion_Casos_de_Uso.md`. |
+| **ACT-2.2** | Casos de Uso | Descripción narrativa de casos de uso: especificación de precondiciones, flujos básicos, alternativos y postcondiciones. | 5 | Fichas narrativas aprobadas de los 7 Casos de Uso. |
+| **ACT-2.3** | Modelado CU | Modelado UML formalizando relaciones de inclusión, extensión y actores. | 8 | Diagrama `Diagrama_Casos_de_Uso.png` actualizado. |
+| **ACT-2.4** | Modelado Sec. | Modelado de secuencias: DSS Caja Negra y DS Caja Gris para CU01 a CU07. | 5 | Diagramas de secuencia DSS y DS completos. |
+| **ACT-2.5** | Prototipado UI | Mockups de servilleta de baja fidelidad en HTML responsivo para Adultos (+40). | 8 | Prototipos interactivos en [`docs/iteracion-01/Mockups/`](../../iteracion-01/Mockups/) (`CU01`–`CU07`). |
+| **TSK-2.1** | Adaptador IA | Diseñar interfaz `AdaptadorApiIaInterface` y drivers concretos (`OpenAiDriver`, `GeminiDriver`, `LocalLlmDriver`) bajo patrón Strategy. | 5 | Conmutación transparente vía `DAGAZ_IA_PROVEEDOR`. |
+| **TSK-2.2** | Pipeline IA | Implementar fases de extracción y descomposición atómica en `VerificacionService.php`. | 8 | Descomposición validada en `VerificacionServiceTest.php`. |
+| **TSK-2.3** | Multicanal | Implementar `AdaptadorMulticanal` integrado con microservicios Python FastAPI (`ocr_service` `:5001` con Pillow/`pytesseract` y `stt_service` `:5002` con `SpeechRecognition`). | 5 | Extracción confiable y `test_services.py` (4 tests OK). |
+| **TSK-2.4** | Recuperación | Implementar `BusquedaSemanticaService.php` (`buscarEvidencia`): búsqueda vectorial KNN + palabras clave y filtrado por categoría. | 8 | Recuperación de evidencia documental y trazabilidad de citas. |
+| **TSK-2.5** | Verificación | Construir algoritmo de contraste cruzado ponderado según `indice_credibilidad` y `pesos_fuente`. | 8 | Cálculo de `score_confianza` (0.00 a 100.00) reproducible. |
+| **TSK-2.6** | Síntesis | Generar etiqueta (`VERDADERO`, `FALSO`, `ENGAÑOSO`, `PARCIAL`, `NO_VERIFICABLE`), justificación y registro en `veredictos` y `veredicto_fuentes`. | 5 | Persistencia relacional auditable completa. |
+| **TSK-2.7** | Telemetría | Registrar llamadas externas en `logs_comunicador_api` (HTTP code, latencia, tokens, errores). | 3 | Auditoría trazable desde BD y `/api/v1/admin/logs-api`. |
+| **TSK-2.8** | Hito Demo | Ejecutar demostración integral de verificación con trazabilidad de extremo a extremo. | 3 | Validación funcional vía `POST /api/v1/verificacion`. |
+
+---
+
+### SPRINT 3: Monitoreo Social, Comunidad y Ampliación Nacional (Colombia)
+* **Duración:** 2 semanas (Semanas 5–6)
+* **Objetivo del Sprint (Sprint Goal):** Integrar ingesta de contenidos y conector histórico Wayback Machine, módulos comunitarios (`CU01`–`CU04`, `CU07`) y ampliar el grafo de credibilidad a 80 fuentes colombianas e internacionales.
+* **Cobertura:** `REQ-09`, `REQ-10`, `REQ-13`, `REQ-14`, `REQ-20`, `CU01`–`CU04`, `CU07`.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **TSK-3.1** | Grafo Colombia + IFCN | Poblar catálogo de 80 fuentes en 4 niveles IFCN (20 internacionales N1, 20 regionales N2, 20 nacionales N3, 20 verificadores/control N4) en `FuentesSeeder.php`. | 8 | 80 fuentes indexadas y probadas en `GrafoFuentesTest.php`. |
+| **TSK-3.2** | Archive.org / Corpus | Implementar `ArchiveOrgService.php` (`REQ-10`) e ingesta masiva inicial de corpus vectorizado en Neon. | 8 | Detección de descontextualización histórica (`ArchiveOrgTest.php`). |
+| **TSK-3.3** | Comunidad CU01 | Endpoints `POST/GET /api/v1/contenidos/{idContenido}/notas` con sanitización anti-XSS/SQLi. | 5 | CU01 operativo con validación léxica estricta. |
+| **TSK-3.4** | Comunidad CU02 | Votación y calificación ponderada en `PATCH /api/v1/notas/{idNota}/calificar`. | 5 | CU02 funcional con cálculo actualizado. |
+| **TSK-3.5** | Historial CU03/04 | Endpoints `POST /api/v1/historial/{idContenido}` y `GET /api/v1/historial`. | 5 | Guardado y consulta cronológica operativos. |
+| **TSK-3.6** | Fuentes & Editorial CU07 | Endpoints de valoración ciudadana y administración de fuentes más intervención editorial `POST /api/v1/veredictos/{idVeredicto}/intervenir` (`REQ-13`). | 10 | Control de roles (`rol:admin,editor`) validado. |
+
+---
+
+### SPRINT 4: API Pública, Gobernanza, Auditoría y Congelamiento de Backend
+* **Duración:** 2 semanas (Semanas 7–8)
+* **Objetivo del Sprint (Sprint Goal):** Exponer la API REST M2M para redacciones socias, Circuit Breaker de costes, contraste interlingüe ES-EN, auditoría forense ClaimReview y cumplimiento Ley 1581.
+* **Cobertura:** `REQ-16`, `REQ-18`, `REQ-19`, `REQ-25`, OpenAPI 3.1.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **TSK-4.1** | API Pública M2M | Construir `PublicPartnerApiController.php` bajo `/api/v1/public/*` (`verificar`, `veredictos/{idContenido}`, `fuentes`, `health`) y contrato [`openapi.yaml`](../../../backend/storage/api-docs/openapi.yaml). | 5 | Especificación OpenAPI 3.1 y `PublicPartnerApiTest.php`. |
+| **TSK-4.2** | Middleware API Key | Implementar `EnsureValidApiKey.php` y `PartnerApiService.php` con `hash_equals` y `throttle:partners`. | 5 | Control granular de socios y cuotas por minuto. |
+| **TSK-4.3** | Circuit Breaker | Implementar `CircuitBreakerService.php` (`CLOSED`, `OPEN`, `HALF_OPEN`) con cuotas de tokens/hora y USD/día. | 5 | Corte y recuperación supervisados desde `/api/v1/admin/circuit-breaker*`. |
+| **TSK-4.4** | Interlingüe ES-EN | Implementar `ServicioInterlingue.php` (detección, traducción y análisis de distorsión semántica). | 8 | Endpoints `/api/v1/verificacion/interlingue/*` y `InterlingueTest.php`. |
+| **TSK-4.5** | Auditoría & Ley 1581 | Implementar `AuditoriaExportService.php`, `AuditoriaController.php` (`JSON SHA-256`, `CSV BOM`, `ClaimReview`) y derechos ARCO (`/api/v1/auth/datos-personales`, `/cuenta`). | 5 | Cumplimiento Ley 1581 y `AuditoriaExportTest.php`. |
+| **TSK-4.6** | QA Backend Gate | **HITO GATE 1 — BACKEND FREEZE:** Batería inicial certificada de 107 pruebas PHPUnit sin fallos. | 5 | 100% de pruebas en verde al congelamiento base. |
+
+---
+
+### SPRINT 5: Frontend Móvil Responsivo (+40), Vistas Blade y Vitest
+* **Duración:** 2 semanas (Semanas 9–10)
+* **Objetivo del Sprint (Sprint Goal):** Construir e integrar la capa de presentación en `frontend/` con **Vite 8**, **Tailwind CSS v4**, plantillas **Blade** accesibles bajo WCAG 2.1 AA, servidor ligero `api_server.php` y suite de pruebas **Vitest**.
+* **Cobertura:** `REQ-15`, `CU01`–`CU07` UI.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **TSK-5.1** | UI Framework | Configurar Vite 8, Tailwind CSS v4 y vistas Blade en `frontend/views/` con tipografía $\ge 18\text{px}$, selector `A / A+` y áreas táctiles $\ge 48\text{px}$. | 5 | Maquetación adaptativa Mobile-First (`layouts/app.blade.php`, `auth.blade.php`). |
+| **TSK-5.2** | UI Auth CU05 | Vistas [`auth/login.blade.php`](../../../frontend/views/auth/login.blade.php) y [`auth/register.blade.php`](../../../frontend/views/auth/register.blade.php) conectadas con Sanctum. | 3 | Inicio de sesión, registro con consentimiento y perfiles accesibles. |
+| **TSK-5.3** | UI Ingesta CU06-1 | Vista [`verificacion/index.blade.php`](../../../frontend/views/verificacion/index.blade.php) y [`frontend/index.html`](../../../frontend/index.html) basadas en [`CU06_Mockup_Verificar_Entrada.html`](../../iteracion-01/Mockups/CU06_Mockup_Verificar_Entrada.html) (Texto, URL, Imagen OCR, Audio STT). | 5 | Entrada multicanal accesible operativa. |
+| **TSK-5.4** | UI Veredicto CU06-2 | Vista [`verificacion/resultado.blade.php`](../../../frontend/views/verificacion/resultado.blade.php) y [`frontend/resultado.html`](../../../frontend/resultado.html) basadas en [`CU06_Mockup_Verificar_Resultado.html`](../../iteracion-01/Mockups/CU06_Mockup_Verificar_Resultado.html). | 5 | Semáforo accesible, medidor circular y citas trazables. |
+| **TSK-5.5** | UI Historial & Fuentes | Vistas [`historial/index.blade.php`](../../../frontend/views/historial/index.blade.php), [`fuentes/index.blade.php`](../../../frontend/views/fuentes/index.blade.php) y [`perfil/index.blade.php`](../../../frontend/views/perfil/index.blade.php). | 3 | Navegación completa de CU03, CU04 y CU07. |
+| **TSK-5.6** | Servidor Ligero & QA UI | Implementar `backend/api_server.php`, CORS, `FrontendRoutesTest.php` y **23 pruebas Vitest** en `frontend/tests/`. | 5 | **GATE 2 — Frontend Freeze** (23 Vitest + 122 PHPUnit al cierre). |
+
+---
+
+### SPRINT 6: Comunidad Móvil, Benchmark 500 Afirmaciones, Sesgo y Piloto
+* **Duración:** 2 semanas (Semanas 11–12)
+* **Objetivo del Sprint (Sprint Goal):** Desplegar componentes comunitarios (`CU01`/`CU02`) en UI, validar formalmente métricas sobre 500 afirmaciones, ejecutar auditoría de sesgo electoral y piloto con redacción aliada.
+* **Cobertura:** `REQ-11`, `REQ-17`, `REQ-21`, `REQ-22`, `REQ-24`, `CU01`, `CU02`.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **TSK-6.1** | UI Notas CU01/02 | Integrar foro ciudadano y calificaciones de utilidad en `resultado.blade.php` y `notas.test.js`. | 5 | Publicación y calificación en tiempo real. |
+| **TSK-6.2** | Benchmark 500 | Estructurar y etiquetar corpus de 500 afirmaciones ($\kappa = 0{,}794$) en [`Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md`](../../iteracion-final/docs/Calidad_y_Evaluacion/Evaluacion_Benchmark_500_Afirmaciones_y_Auditoria_Sesgo.md). | 8 | Dataset electoral y temático validado. |
+| **TSK-6.3** | Auditoría Sesgo | Ejecutar prueba $\chi^2 = 0{,}682$ ($p = 0{,}711 > 0{,}05$) certificando neutralidad política (`REQ-17`). | 8 | Cero sesgo partidista estadísticamente significativo. |
+| **TSK-6.4** | Métricas Formales | Validar Precisión (**84.6%**), Recall (**81.2%**) y $F_1 = 0{,}828$ (`REQ-24`). | 5 | Umbrales contractuales superados. |
+| **TSK-6.5** | Carga Continua RSS | Implementar comando `dagaz:actualizar-noticias` (`ActualizarNoticiasCommand.php`) y `NoticiasColombiaSeeder.php`. | 8 | Resiliencia operativa y actualización continua de corpus. |
+| **TSK-6.6** | Piloto Socio 1 | Consumo M2M auditado con primera redacción socia (*El Espectador*, 50 veredictos). | 5 | Piloto certificado sobre `/api/v1/public/*`. |
+
+---
+
+### SPRINT 7 Y SPRINT 8 (EVOLUTIVO): CI/CD, Manuales, Traspaso, SSE, Multi-Modelo y Docker PaaS
+* **Duración:** Sprint 7 + Sprint 8 Evolutivo Post-MVP (`Octubre – Noviembre 2026`)
+* **Objetivo:** Automatizar integración continua, formalizar onboarding de redacciones aliadas, entregar manuales operativos y evolucionar el sistema hasta **`v1.5.1`**.
+
+| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Puntos | Entregable / Criterio de Aceptación |
+| :--- | :--- | :--- | :---: | :--- |
+| **TSK-7.1** | DevOps CI/CD | Configurar [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) (`backend-tests` PHP 8.4/PHPUnit, `frontend-tests` Vitest + Vite build, `mobile-container` Capacitor sync). | 5 | Pipeline verde automático en GitHub Actions. |
+| **TSK-7.2** | Onboarding Socios | Documentar credenciales, cuotas y webhooks para *ColombiaCheck* y *La Silla Vacía* (`REQ-26`). | 8 | [`Onboarding_Redacciones_Socias_REQ26.md`](../../iteracion-final/docs/Manuales/Onboarding_Redacciones_Socias_REQ26.md). |
+| **TSK-7.3** | Manuales REQ-27 | Publicar manuales de Adultos (+40), Administrador/Revisor y Despliegue e Infraestructura. | 8 | Manuales completos en [`../Manuales/`](../../iteracion-final/docs/Manuales/Manual_Usuario_Adultos.md). |
+| **TSK-7.4** | Retrospectiva REQ-28 | Formalizar balance Scrum y acta de traspaso (`v0.1.0` Pre-Alpha → `v1.0.0` MVP). | 3 | [`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`](../../iteracion-final/docs/Documentacion_Cambios/Retrospectiva_Final_y_Acta_Traspaso_REQ28.md). |
+| **EVO-1..3** | Post-MVP (`v1.1–v1.2`) | Neon SSL + Sanctum UUID, Fallback semántico pedagógico, OpenRouter y 10 Mockups Alta Fidelidad (`REQ-29`–`REQ-32`). | 19 | [`docs/mockups-alta-fidelidad/`](../../mockups-alta-fidelidad/) y compatibilidad dual Neon/MariaDB. |
+| **EVO-4..6** | Post-MVP (`v1.3–v1.4.1`) | Consejo Multi-Modelo (`MultiModeloHarnessService`), `ingesta_noticias_colombia.py`, **Capacitor 6** + **Expo SDK 58** + CI [`build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml), `normalizarSinTildes()` PostgreSQL y parser `<think>`/`reasoning` (`REQ-33`–`REQ-35`). | 15 | Ecosistema móvil dual y Consejo Multi-Modelo operativos. |
+| **EVO-7..8** | Post-MVP (`v1.5.0–v1.5.1`) | Streaming SSE + Consola CoT (`TSK-6.7`), `BusquedaWebService`, blindaje `SIN_EVIDENCIA`, fallback `GeminiDriver`, `Dockerfile` multi-stage (`8000`/`8080`), CI [`build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml) y **190 pruebas verdes** (`REQ-36`–`REQ-37`). | 11 | Release **`v1.5.1`** (`GATE 5`) integral, contenedorizado y documentalmente alineado. |
+
+---
+
+## 4. Matriz de Gobernanza, Calidad (QA) y Seguridad
+
+### 4.1 Pirámide de Pruebas Automatizadas (Estado Vigente `v1.5.1`)
+1. **Pruebas Backend (PHPUnit 12.5 sobre Laravel 13 / SQLite `:memory:` en CI):**
+   * **163 pruebas automatizadas pasando al 100%** (**39 Unit** + **124 Feature** = **2.464 aserciones**), distribuidas en **19 archivos** de prueba (7 Unit + 12 Feature).
+   * Aislamiento determinista en [`phpunit.xml`](../../../backend/phpunit.xml) con `DAGAZ_MULTI_MODELO_HABILITADO=false`.
+2. **Pruebas Frontend (Vitest 5.0 + Happy-DOM):**
+   * **23 pruebas pasando al 100%** (**68 aserciones**) distribuidas en **8 suites** (`accesibilidad`, `api`, `editorial`, `historial`, `notas`, `sesion`, `ui`, `verificar`).
+3. **Pruebas de Microservicios Python (`unittest`):**
+   * **4 pruebas pasando al 100%** (**12 aserciones**) en [`test_services.py`](../../../backend/Microservicios_Python/tests/test_services.py) cubriendo endpoints y ejecución local OCR/STT.
+4. **Control de Estilo:** Formateador **Laravel Pint (`^1.27`)** disponible en `backend/vendor/bin/pint`.
+
+### 4.2 Matriz de Seguridad y Datos (Ley 1581 de 2012)
+| Riesgo / Requisito | Medida Técnica Implementada | Verificación en Base de Datos / Sistema |
+| :--- | :--- | :--- |
+| **Acceso no autorizado a credenciales** | Cifrado unidireccional Bcrypt (cost 12 en producción, 4 en testing). | Campo `password_hash` nunca almacena texto plano en `usuarios`. |
+| **Tratamiento de datos personales** | Consentimiento informado al registrarse; descarga ARCO (`GET /api/v1/auth/datos-personales`) y derecho al olvido (`DELETE /api/v1/auth/cuenta`). | Eliminación/anonimización controlada en cascada y revocación de tokens Sanctum UUID. |
+| **Fuga de datos en tránsito** | SSL obligatorio en PostgreSQL Neon (`DB_SSLMODE=require`) y HTTPS/TLS en producción. | Conexión cifrada y headers HTTP de seguridad. |
+| **Sobrecostes o saturación de APIs IA** | `CircuitBreakerService` con umbral por hora/USD (`DAGAZ_MAX_TOKENS_POR_HORA`, `DAGAZ_PRESUPUESTO_DIARIO_USD`). | Telemetría registrada en `logs_comunicador_api` y endpoints `/api/v1/admin/circuit-breaker*`. |
+
+---
+
+## 5. Pipelines de Integración y Despliegue Continuo (CI/CD)
 
 ```mermaid
-flowchart TD
-    S1["Sprint 1: Base de Datos pgvector, Auth & Grafo Nivel 1"] --> S2["Sprint 2: Microservicios Python, RAG & Motor de Veredictos"]
-    S2 --> S3["Sprint 3: Monitoreo Colombia, Archive.org & Comunidad"]
-    S3 --> S4["Sprint 4: API Pública, Grafo IFCN, Ley 1581 & Gate Backend Freeze"]
-    subgraph GATE_1["GATE DE CONTROL: BACKEND FREEZE (OpenAPI + PHPUnit >=80%)"]
-        S4
-    end
-    GATE_1 --> S5["Sprint 5: Frontend Móvil Blade (Layout, Ingesta, Veredicto CU05-CU06)"]
-    S5 --> S6["Sprint 6: Comunidad Móvil, Benchmark 500 Afirmaciones & Piloto"]
-    S6 --> S7["Sprint 7: Pipeline CI/CD, Traspaso, Redacciones 2 y 3 & MVP v1.0.0"]
-    S7 --> EVO["Evolución Post-MVP (v1.1.0 - v1.4.1): Multi-Modelo, Capacitor 6 + Expo SDK 58 (.ipa) & 169 Tests"]
+flowchart LR
+    Push["Push / PR a GitHub"] --> BackendJob["Job 1: backend-tests (PHP 8.4 + Laravel 13 / 163 PHPUnit)"]
+    Push --> FrontendJob["Job 2: frontend-tests (Node 22 / 23 Vitest + Vite 8 Build)"]
+    FrontendJob --> Artifact["Artefacto frontend-dist"]
+    Artifact --> MobileCap["Job 3: mobile-container (Capacitor 6 cap sync android)"]
+    PushMobile["Push mobile-expo/**"] --> AndroidJob["Workflow build-android-apk.yml (Ubuntu / Gradle / Expo)"]
+    AndroidJob --> APK["Artefacto DAGAZ-Android-APK"]
+    PushMobile --> MacOSJob["Workflow build-ios-ipa.yml (macOS / Expo Prebuild / xcodebuild)"]
+    MacOSJob --> IPA["Artefacto DAGAZ-iOS-Sideloadly-IPA"]
 ```
 
----
-
-### SPRINT 1: Infraestructura PostgreSQL (pgvector en Neon.tech), Dominio Base y Autenticación
-* **Duración:** 2 semanas (Semanas 1–2).
-* **Objetivo del Sprint (Sprint Goal):** Desplegar la infraestructura relacional y vectorial en PostgreSQL 18 / Neon.tech, configurar la extensión `pgvector` para embeddings de 384 dimensiones sin índices en RAM, modelar las entidades de dominio en **Laravel 13** y habilitar autenticación segura (CU05) y catálogo de fuentes Nivel 1.
-* **Cobertura de Requisitos:** REQ-08 (Grafo Nivel 1), REQ-12 (Modelo de Datos Relacional y Vectorial), CU05 (Inicio de Sesión y Registro).
-* **Puntos de Historia del Sprint:** 23 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-1.1** | Infraestructura | Configurar conexión PostgreSQL 18 / Neon.tech en `config/database.php` y `.env` con soporte SSL estricto. Ejecutar `CREATE EXTENSION IF NOT EXISTS vector;` y `"pgcrypto";`. | Ninguna | 2 | Conexión SSL exitosa y extensiones activas verificadas mediante comando SQL. |
-| **TSK-1.2** | Persistencia DDL | Implementar migraciones en Laravel con claves UUID primarias nativas (`gen_random_uuid()`) para las 10 tablas base más `personal_access_tokens` compatible con UUID. | TSK-1.1 | 5 | `php artisan migrate:fresh` ejecuta limpio sin errores de sintaxis. |
-| **TSK-1.3** | Estrategia Vectorial | Configurar índices tradicionales B-Tree y validar omisión de índices HNSW/IVFFlat para forzar KNN secuencial sobre disco. | TSK-1.2 | 3 | Consulta KNN (`ORDER BY embedding <=> $vector LIMIT 5`) por debajo del consumo de RAM límite. |
-| **TSK-1.4** | Dominio / ORM | Desarrollar modelos Eloquent (`Usuario`, `Fuente`, `Documento`, `Contenido`, `ProcesoVerificacion`, `Veredicto`, `VeredictoFuente`, `Nota`, `Historial`, `LogComunicadorApi`) con casts nativos. | TSK-1.2 | 3 | Modelos instanciables y relaciones bidireccionales verificadas. |
-| **TSK-1.5** | Catálogo / Seeds | Implementar `FuentesSeeder` con el Grafo de Credibilidad Nivel 1 (REQ-08) y posterior ampliación hasta 80 fuentes. | TSK-1.4 | 3 | Tabla `fuentes` poblada con registros verificables y parametrizados. |
-| **TSK-1.6** | Auth & Seguridad | Implementar `AuthController` (CU05): endpoints `/api/v1/auth/{login,register,logout,perfil,datos-personales,cuenta}`, hashing Bcrypt/Argon2 y tokens Laravel Sanctum. | TSK-1.4 | 4 | Endpoints operativos devolviendo tokens Bearer válidos y código HTTP 401 ante credenciales inválidas. |
-| **TSK-1.7** | QA Sprint 1 | Desarrollar suite de pruebas PHPUnit (`AuthTest.php` y tests de esquema). | TSK-1.6 | 3 | Cobertura ≥85% en autenticación y persistencia base. |
+1. **Workflow Principal ([`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml)):**
+   - **`backend-tests`:** PHP 8.4, `composer install`, generación de `.env` y `php artisan test` (PHPUnit en SQLite `:memory:`).
+   - **`frontend-tests`:** Node 22, `npm ci`, `npm test -- --run` (Vitest), `npm run build` (Vite + Tailwind v4) y subida de `frontend-dist`.
+   - **`mobile-container`:** Descarga `frontend-dist`, instala `mobile/` (Capacitor 6) y valida `npx cap sync android`.
+2. **Workflow Android APK ([`.github/workflows/build-android-apk.yml`](../../../.github/workflows/build-android-apk.yml)):**
+   - Ejecutado sobre `ubuntu-latest` cuando cambia `mobile-expo/**` o de forma manual (`workflow_dispatch`): compila `DAGAZ.apk` standalone para Android.
+3. **Workflow iOS Sideloadly ([`.github/workflows/build-ios-ipa.yml`](../../../.github/workflows/build-ios-ipa.yml)):**
+   - Ejecutado sobre `macos-latest` cuando cambia `mobile-expo/**` o de forma manual (`workflow_dispatch`): corre `npx expo prebuild --platform ios --clean`, compila con `xcodebuild` sin firma y publica el artefacto `DAGAZ-iOS-Sideloadly-IPA` (`DAGAZ.ipa`).
 
 ---
 
-### SPRINT 2: Microservicios Python, Pipeline RAG y Motor de Veredictos (Core IA)
-* **Duración:** 2 semanas (Semanas 3–4).
-* **Objetivo del Sprint (Sprint Goal):** Construir el flujo completo de verificación de extremo a extremo: extracción y descomposición de afirmaciones, microservicios Python de OCR/STT, búsqueda semántica KNN sobre documentos vectorizados y síntesis explicable de veredictos mediante LLM agnóstico.
-* **Cobertura de Requisitos:** REQ-01 a REQ-07, CU06.
-* **Puntos de Historia del Sprint:** 39 PH.
+## 6. Resumen de Puntos y Capacidad del Proyecto
 
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-2.1** | Ingesta Vectorial | Estructurar corpus colombiano con embeddings de 384 dimensiones en tabla `documentos` (`ingesta_noticias_colombia.py` / `DocumentosNoticiasSeeder`). | TSK-1.3 | 5 | Corpus categorizado e indexado en tabla `documentos`. |
-| **TSK-2.2** | Multicanal (OCR/STT) | Implementar microservicios auxiliares en Python (`FastAPI`): OCR en `:5001` (`Pillow` + `pytesseract`) y STT en `:5002` (`SpeechRecognition`). | Ninguna | 5 | Pruebas `unittest` pasando para imágenes, audio y fallbacks. |
-| **TSK-2.3** | Adaptador IA (Strategy) | Diseñar interfaz `AdaptadorApiIaInterface` y drivers (`OpenAiDriver` [OpenAI/OpenRouter], `GeminiDriver`, `LocalLlmDriver`). | Ninguna | 5 | Alternancia de proveedor modificando únicamente variables `.env`. |
-| **TSK-2.4** | Descomposición IA | Implementar extracción y descomposición atómica en `VerificacionService` (REQ-01, REQ-03). | TSK-2.3 | 5 | Puntuación F1 ≥ 0.75 en evaluación de afirmaciones. |
-| **TSK-2.5** | Recuperación RAG (KNN) | Implementar `BusquedaSemanticaService` (REQ-05) con operador coseno `<=>`, fallback léxico y normalización sin tildes en PostgreSQL. | TSK-2.1, TSK-1.3 | 8 | Consulta documental retornando fuentes candidatas ponderadas. |
-| **TSK-2.6** | Verificación Cruzada | Construir algoritmo de contraste y ponderación en `VerificacionService` (REQ-04). | TSK-2.5 | 5 | Cálculo de `score_confiabilidad` (0 a 100) auditable. |
-| **TSK-2.7** | Síntesis del Veredicto | Implementar emisión formal de veredictos (`VERDADERO`, `FALSO`, `ENGAÑOSO`, `PARCIAL`, `NO_VERIFICABLE`) y trazabilidad en `veredictos` y `veredicto_fuentes`. | TSK-2.6 | 3 | Registro persistido con integridad referencial completa. |
-| **TSK-2.8** | Telemetría de IA | Registrar llamadas a APIs externas en `logs_comunicador_api`. | TSK-2.3 | 2 | Logs auditables persistidos por ejecución. |
-| **TSK-2.9** | Demo Esqueleto Funcional | Validar el ciclo end-to-end en `POST /api/v1/verificacion` (REQ-07). | TSK-2.7 | 1 | Flujo integral aprobado en pruebas Feature. |
-
----
-
-### SPRINT 3: Monitoreo Social, Expansión Nacional Colombia y Comunidad
-* **Duración:** 2 semanas (Semanas 5–6).
-* **Objetivo del Sprint:** Expandir fuentes colombianas (Niveles 2 y 3), conectar Archive.org, habilitar notas comunitarias (CU01, CU02), historial (CU03, CU04) y revisión editorial humana (REQ-13).
-* **Cobertura de Requisitos:** REQ-09, REQ-10, REQ-13, REQ-14, CU01–CU04, CU07.
-* **Puntos de Historia del Sprint:** 36 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-3.1** | Grafo Colombia v2 | Ampliar el catálogo con prensa nacional y regional de Colombia (`FuentesSeeder`). | TSK-1.5 | 5 | Medios colombianos e internacionales catalogados. |
-| **TSK-3.2** | Monitoreo Social | Normalización de cadenas y enlaces en `AdaptadorMulticanal` más ingesta RSS (`dagaz:actualizar-noticias`). | TSK-2.4 | 5 | Contenidos multicanal procesados con sanitización. |
-| **TSK-3.3** | Archive.org | Implementar `ArchiveOrgService` (REQ-10) para consultar capturas en Wayback Machine y detectar descontextualización histórica. | Ninguna | 5 | Endpoints `/api/v1/verificacion/archive/*` operativos y probados (`ArchiveOrgTest`). |
-| **TSK-3.4** | Notas Comunitarias | Implementar endpoints `POST /api/v1/contenidos/{id}/notas` y `PATCH /api/v1/notas/{id}/calificar` (CU01, CU02). | TSK-1.6 | 5 | Validación de entradas, notas y votación comunitaria funcionando al 100%. |
-| **TSK-3.5** | Historial de Usuario | Implementar `POST /api/v1/historial/{id}` y `GET /api/v1/historial` (CU03, CU04). | TSK-1.6 | 5 | Historial paginado por usuario con detalle de veredicto. |
-| **TSK-3.6** | Valoración Fuentes | Implementar `PATCH /api/v1/fuentes/{id}/valorar` y `PATCH /api/v1/fuentes/{id}/clasificar` (CU07). | TSK-1.5, TSK-1.6 | 5 | Recálculo de credibilidad y protección por rol `admin`. |
-| **TSK-3.7** | Revisor Humano | Implementar `POST /api/v1/veredictos/{id}/intervenir` (REQ-13) protegido con `rol:admin,editor`. | TSK-2.7 | 6 | Trazabilidad editorial y justificación obligatoria en BD. |
-
----
-
-### SPRINT 4: API Pública, Grafo IFCN, Seguridad Ley 1581 y Calidad Backend (Freeze)
-* **Duración:** 2 semanas (Semanas 7–8).
-* **Objetivo del Sprint:** Expandir a 80 fuentes IFCN, añadir *Circuit Breaker*, soporte interlingüe ES-EN, Ley 1581 de 2012, API pública M2M (`/api/v1/public/*`) con OpenAPI 3.1 y alcanzar Backend Freeze.
-* **Cobertura de Requisitos:** REQ-16, REQ-18, REQ-19, REQ-20, REQ-25, OpenAPI 3.1.
-* **Puntos de Historia del Sprint:** 36 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-4.1** | Grafo IFCN v3 | Consolidar catálogo de 80 fuentes incluyendo verificadores IFCN (`FuentesSeeder`). | TSK-3.1 | 5 | 80 fuentes activas cubiertas por `GrafoFuentesTest.php`. |
-| **TSK-4.2** | Control de Costes | Implementar `CircuitBreakerService` (REQ-18) y endpoints `/api/v1/admin/circuit-breaker*`. | TSK-2.8 | 5 | Control horario de tokens y presupuesto diario en USD. |
-| **TSK-4.3** | Recuperación Interlingüe | Implementar `ServicioInterlingue` (REQ-19) y endpoints `/api/v1/verificacion/interlingue/*`. | TSK-2.4, TSK-2.5 | 5 | Detección, traducción y análisis de distorsión ES-EN probados (`InterlingueTest`). |
-| **TSK-4.4** | Seguridad Ley 1581 | Implementar `GET /api/v1/auth/datos-personales` y `DELETE /api/v1/auth/cuenta` (Hábeas Data y derecho al olvido). | TSK-1.6 | 5 | Exportación ARCO y eliminación segura probadas en `AuthTest`. |
-| **TSK-4.5** | API Pública de Socios | Construir `PublicPartnerApiController` + middleware `EnsureValidApiKey` + `throttle:partners`. | TSK-2.7 | 5 | Endpoints `/api/v1/public/{verificar,veredictos/{id},fuentes,health,auditoria/{id},claim-review/{id}}` operativos. |
-| **TSK-4.6** | Auditoría Regulatoria | Implementar `AuditoriaExportService` y `AuditoriaController` (REQ-25) para JSON, CSV y `ClaimReview`. | TSK-2.7, TSK-3.7 | 3 | Cobertura completa en `AuditoriaExportTest.php`. |
-| **TSK-4.7** | OpenAPI & Freeze Gate | Publicar `storage/api-docs/openapi.yaml` (`/api/docs`) y superar batería PHPUnit sin fallos. | Todas S1–S4 | 8 | **HITO BACKEND FREEZE** completado al 100%. |
-
----
-
-### SPRINT 5: Frontend Móvil Responsivo Blade (UI/UX para Adultos +40)
-* **Duración:** 2 semanas (Semanas 9–10).
-* **Objetivo del Sprint:** Implementar la interfaz web modular accesible en `frontend/` (Blade + Tailwind CSS v4 + Vite 8 + PWA) para CU01–CU07 optimizada para Adultos (+40).
-* **Cobertura de Requisitos:** REQ-15, CU04, CU05, CU06 UI.
-* **Puntos de Historia del Sprint:** 28 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-5.1** | UI Base & Responsive | Configurar layout Blade accesible (`app.blade.php`), Tailwind v4 WCAG 2.1 AA, switcher `A/A+` y targets $\ge 48\text{ px}$. | TSK-4.7 | 5 | Navegación móvil sin scroll horizontal indeseado. |
-| **TSK-5.2** | UI Login (CU05) | Implementar vistas `auth/login.blade.php` y `auth/register.blade.php` + módulos `login.js`/`registro.js`. | TSK-5.1 | 3 | Validación cliente/servidor y autorización Ley 1581. |
-| **TSK-5.3** | UI Ingesta (CU06-1) | Implementar `verificacion/index.blade.php` con pestañas WAI-ARIA multicanal (`verificar.js`). | TSK-5.1 | 5 | Envío asíncrono con indicador de progreso. |
-| **TSK-5.4** | UI Veredicto (CU06-2) | Implementar `verificacion/resultado.blade.php` (`resultado.js`) con medidor circular SVG y citas de fuentes. | TSK-5.1 | 7 | Renderizado seguro con `textContent` y semáforo accesible. |
-| **TSK-5.5** | UI Historial (CU04) | Implementar `historial/index.blade.php` (`historial.js`) con acordeón y filtros por veredicto. | TSK-5.1 | 4 | Listado cronológico paginado y filtros reactivos. |
-| **TSK-5.6** | Integración Frontend | Conectar `api.js` / `sesion.js` con `/api/v1/*` y soporte PWA (`manifest.webmanifest`). | TSK-5.2 a 5.5 | 4 | Cobertura de rutas web en `FrontendRoutesTest.php`. |
-
----
-
-### SPRINT 6: Comunidad Móvil, Calificación de Fuentes, Benchmark 500 y Piloto
-* **Duración:** 2 semanas (Semanas 11–12).
-* **Objetivo del Sprint:** Completar UI comunitaria y catálogo de fuentes, ejecutar benchmark de 500 afirmaciones, auditoría de sesgo ($\chi^2$), pruebas Vitest y pilotaje.
-* **Cobertura de Requisitos:** REQ-11, REQ-17, REQ-21 a REQ-24, CU01, CU02, CU07.
-* **Puntos de Historia del Sprint:** 39 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-6.1** | UI Notas (CU01/02) | Integrar redacción, sanitización y votación de notas comunitarias en `resultado.blade.php`. | TSK-5.1 | 5 | Validado por `notas.test.js`. |
-| **TSK-6.2** | UI Fuentes (CU07) | Implementar `fuentes/index.blade.php` (`fuentes.js`) con filtros IFCN de 4 niveles y valoración. | TSK-5.1 | 5 | Catálogo de 80 fuentes navegable y reactivo. |
-| **TSK-6.3** | Dataset 500 Afirmaciones | Evaluar conjunto de 500 afirmaciones electorales ($\kappa = 0{,}794$). | TSK-2.1 | 6 | Documentado en `docs/iteracion-final/`. |
-| **TSK-6.4** | Auditoría de Sesgo | Verificar simetría política ($\chi^2 = 0{,}682$, $p > 0{,}05$). | TSK-6.3 | 5 | Informe estadístico de imparcialidad aprobado. |
-| **TSK-6.5** | Evaluación Formal | Certificar Precisión **84.6%** y Exhaustividad **81.2%** sobre las 500 afirmaciones. | TSK-6.3 | 5 | Metas métricas superadas. |
-| **TSK-6.6** | Prueba de Carga & Vitest | Suite de 23 pruebas Vitest (8 archivos) y validación continua RSS. | TSK-4.5 | 5 | 23/23 pruebas Vitest pasando al 100%. |
-| **TSK-6.7** | Despliegue Piloto | Validación operativa con redacción piloto (*El Espectador*) y adultos (+40). | TSK-5.6, TSK-4.5 | 8 | Retroalimentación favorable registrada. |
-
----
-
-### SPRINT 7: Pipeline CI/CD, Manuales, Onboarding de Redacciones y Cierre
-* **Duración:** 2 semanas (Semanas 13–14).
-* **Objetivo del Sprint:** Automatizar CI/CD en GitHub Actions, consolidar redacciones socias, redactar los 3 manuales oficiales y firmar el acta de traspaso MVP (`v1.0.0`).
-* **Cobertura de Requisitos:** REQ-26, REQ-27, REQ-28.
-* **Puntos de Historia del Sprint:** 24 PH.
-
-| ID Tarea | Capa / Módulo | Descripción Granular de la Tarea | Dependencias | Puntos | Entregable / Criterio de Aceptación |
-| :--- | :--- | :--- | :--- | :---: | :--- |
-| **TSK-7.1** | DevOps CI/CD | Orquestar `.github/workflows/ci.yml` (`backend-tests`, `frontend-tests`, `mobile-container`). | TSK-4.7 | 5 | Jobs ejecutando automáticamente en push/PR. |
-| **TSK-7.2** | Onboarding Socios 2 y 3 | Documentar e incorporar *ColombiaCheck* y *La Silla Vacía* (`Onboarding_Redacciones_Socias_REQ26.md`). | TSK-4.5, TSK-6.7 | 8 | Tres redacciones configuradas en `config/dagaz.php`. |
-| **TSK-7.3** | Manuales Técnicos | Publicar `Manual_Usuario_Adultos.md`, `Manual_Administrador_Revisor.md` y `Manual_Despliegue_Infraestructura.md`. | Todas | 8 | 3 manuales completos en `docs/iteracion-final/`. |
-| **TSK-7.4** | Retrospectiva y Cierre | Formalizar balance Scrum y acta de entrega (`Retrospectiva_Final_y_Acta_Traspaso_REQ28.md`). | Todas | 3 | Cierre oficial del MVP `v1.0.0` (continuado en evolución `v1.1.0`–`v1.4.1`). |
-
----
-
-## 4. Arquitectura de Ingesta, Búsqueda Vectorial y RAG
-
-### 4.1 Flujo Secuencial del Pipeline RAG y Consejo Multi-Modelo
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Adulto as Usuario / Adulto (+40)
-    participant Cliente as Web Blade / Capacitor / Expo
-    participant Ctrl as VerificacionController
-    participant PyMicro as Microservicios Python
-    participant NeonDB as PostgreSQL 18 (pgvector)
-    participant Council as LLM Principal + MultiModeloHarness
-
-    Adulto->>Cliente: Ingresa texto / imagen / URL
-    Cliente->>Ctrl: POST /api/v1/verificacion
-    alt Es imagen o audio
-        Ctrl->>PyMicro: Extraer texto (OCR :5001 / STT :5002)
-        PyMicro-->>Ctrl: Texto normalizado canónico
-    end
-    Note over Ctrl,NeonDB: Búsqueda KNN Exacta + Normalización sin tildes en PostgreSQL
-    Ctrl->>NeonDB: Consulta evidencia documental y grafo de 80 fuentes
-    NeonDB-->>Ctrl: Top fragmentos documentales con fuentes
-    Ctrl->>Council: Inferencia LLM + Consejo paralelo vía Http::pool
-    Council-->>Ctrl: Veredicto calibrado, score, justificación y citas
-    Ctrl->>NeonDB: Persiste en contenidos, procesos_verificacion, veredictos y veredicto_fuentes
-    Ctrl-->>Cliente: Respuesta JSON estructurada
-    Cliente-->>Adulto: Tarjeta de veredicto accesible con consenso multi-modelo
-```
-
-### 4.2 Esquema de Base de Datos Relacional y Vectorial
-
-El sistema opera sobre 10 tablas centrales más `personal_access_tokens` (UUID) en PostgreSQL 18 (`database/Raiden.sql` / migraciones Laravel):
-1. `usuarios`, 2. `fuentes`, 3. `documentos` (`embedding vector(384)`), 4. `contenidos`, 5. `procesos_verificacion`, 6. `veredictos`, 7. `veredicto_fuentes`, 8. `notas`, 9. `historial`, 10. `logs_comunicador_api`.
-
----
-
-## 5. Estrategia de Calidad (QA), Seguridad y Cumplimiento
-
-### 5.1 Pirámide de Pruebas Verificada (`v1.4.1` — 169 Tests)
-1. **Pruebas Backend (`PHPUnit 12.5` sobre SQLite `:memory:`):** **142 tests** (**27 Unit** + **115 Feature**) con **2.322 aserciones** al 100%, incluyendo `OpenAiDriverTest`, `BusquedaSemanticaTest`, `VerificacionServiceTest` y `VerificacionesBackendFeatureTest`.
-2. **Pruebas Frontend (`Vitest 5.0` + `Happy-DOM`):** **23 tests** en 8 archivos validando accesibilidad WCAG 2.1 AA, XSS (`textContent`), historial, notas comunitarias y control editorial.
-3. **Pruebas Microservicios Python (`unittest`):** **4 tests** en `backend/Microservicios_Python/tests/test_services.py` (`python -m unittest discover -s tests -v`).
-
-### 5.2 Seguridad y Cumplimiento Normativo (Ley 1581 de 2012)
-- **Consentimiento Informado, Exportación ARCO y Derecho al Olvido** en `/api/v1/auth/{register,datos-personales,cuenta}`.
-- **Auditoría Regulatoria** exportable en JSON, CSV y `ClaimReview` Schema.org (`/api/v1/auditoria/*` y `/api/v1/public/auditoria/*`).
+* **Total de Requisitos del Backlog:** **37 Requisitos** (`28` de línea base + `9` evolutivos post-MVP — **100% Completados**)
+* **Total de Acciones Fundacionales:** **11 Acciones** (**53 pts** — **100% Completadas**)
+* **Total Esfuerzo Ejecutado:** **281 puntos Scrum** (Sprints 1–7) + **45 puntos** (Sprint 8 / Bloque Evolutivo Post-MVP: Móvil Dual, Multi-Modelo, Streaming SSE, Web Search, Gemini Fallback y Docker/PaaS) = **326 puntos certificados** (`260 SP` en ítems de Product Backlog)
+* **Duración Total:** 16 Semanas (8 Sprints de 2 semanas)
+* **Batería de Calidad Vigente:** **190 pruebas automatizadas aprobadas al 100%** (`163 PHPUnit [2.464 aserciones en 19 archivos]` + `23 Vitest [68 aserciones]` + `4 Python unittest [12 aserciones]`)
+* **Estado Global de la Solución:** ✅ **Operativo de Extremo a Extremo — Versión `v1.5.1` (Web SSR/PWA, API REST v1 + Streaming SSE, Búsqueda Web en Vivo, Consejo Multi-Modelo + Gemini Fallback, Docker/PaaS, Capacitor 6 y Expo SDK 58)**

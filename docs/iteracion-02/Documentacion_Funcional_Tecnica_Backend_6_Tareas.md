@@ -1,10 +1,10 @@
 # DAGAZ — Documentación Funcional y Técnica del Backend (6 Tareas + Evolución Multi-Agente)
 
 > **Proyecto:** DAGAZ — Sistema Inteligente de Detección de Desinformación y Verificación Multicanal  
-> **Estado Técnico:** MVP Completado + Bloque Evolutivo Post-MVP (`v1.4.1`, Noviembre 2026)  
+> **Estado Técnico:** MVP Completado + Bloque Evolutivo Post-MVP (`v1.5.1`, Noviembre 2026)  
 > **Normativa y Estándares:** Ley 1581 de 2012 (Hábeas Data - Colombia), Estándares IFCN (International Fact-Checking Network), Directrices de Transparencia Algorítmica, OpenAPI 3.1.  
-> **Stack Tecnológico:** PHP `^8.3` / `8.4` + **Laravel 13** (`^13.17`) + **PostgreSQL 18 + `pgvector` (Neon.tech Serverless SSL)** con compatibilidad MariaDB/SQLite + Python 3 (FastAPI / Uvicorn / Pillow / `pytesseract` / `SpeechRecognition`)  
-> **Garantía de Calidad Vigente:** **142 pruebas automatizadas PHPUnit** (`27 Unit` con 94 aserciones + `115 Feature` con 2.228 aserciones = **2.322 aserciones**) + **4 pruebas Python `unittest`** (`169` pruebas totales incluyendo las **23 pruebas Vitest** de Frontend).
+> **Stack Tecnológico:** PHP `^8.3` / `8.4` + **Laravel 13** (`^13.17`) + **PostgreSQL 18 + `pgvector` (Neon.tech Serverless SSL)** con compatibilidad MariaDB/SQLite + Python 3 (FastAPI / Uvicorn / Pillow / `pytesseract` / `SpeechRecognition`) + Docker multi-stage  
+> **Garantía de Calidad Vigente:** **163 pruebas automatizadas PHPUnit** (`39 Unit` + `124 Feature` = **2.464 aserciones** en **19 archivos**) + **4 pruebas Python `unittest`** (`190` pruebas totales incluyendo las **23 pruebas Vitest** de Frontend).
 
 ---
 
@@ -18,7 +18,7 @@
 6. [Tarea 5: Autenticación por API Key para Redacciones Socias (TSK-4.2 & REQ-16)](#tarea-5-autenticación-por-api-key-para-redacciones-socias-tsk-42--req-16)
 7. [Tarea 6: Exportador de Auditoría para Reguladores y Medios (TSK-4.6 & REQ-25)](#tarea-6-exportador-de-auditoría-para-reguladores-y-medios-tsk-46--req-25)
 8. [Tarea 7: Integración Frontend Móvil, Servidor Ligero y CORS (TSK-5.1 a TSK-5.8)](#tarea-7-integración-frontend-móvil-servidor-ligero-y-cors-tsk-51-a-tsk-58)
-9. [Evolución Post-MVP (`v1.1.0`–`v1.4.1`): Consejo Multi-Modelo, OpenRouter y Normalización PostgreSQL](#9-evolución-post-mvp-v110v141-consejo-multi-modelo-openrouter-y-normalización-postgresql)
+9. [Evolución Post-MVP (`v1.1.0`–`v1.5.1`): Consejo Multi-Modelo, Streaming SSE, Web Search y Docker PaaS](#9-evolución-post-mvp-v110v151-consejo-multi-modelo-streaming-sse-web-search-y-docker-paas)
 10. [Matriz de Cobertura de Pruebas Automatizadas](#10-matriz-de-cobertura-de-pruebas-automatizadas)
 11. [Catálogo de Endpoints REST v1 Implementados](#11-catálogo-de-endpoints-rest-v1-implementados)
 
@@ -226,18 +226,22 @@ Facilitar a medios aliados (*El Espectador*, *ColombiaCheck*, *La Silla Vacía*)
 
 ---
 
-## 9. Evolución Post-MVP (`v1.1.0`–`v1.4.1`): Consejo Multi-Modelo, OpenRouter y Normalización PostgreSQL
+## 9. Evolución Post-MVP (`v1.1.0`–`v1.5.1`): Consejo Multi-Modelo, Streaming SSE, Web Search y Docker PaaS
 
 1. **Soporte Cloud Neon SSL y Sanctum UUID (`REQ-29`, `v1.1.0`):**
    - Migración `2026_09_24_214547_create_personal_access_tokens_table.php` adaptada con `uuidMorphs('tokenable')` para compatibilidad con IDs UUID de PostgreSQL 18 en Neon.tech (`DB_SSLMODE=require`), preservando compatibilidad MariaDB/SQLite.
 2. **Proveedor Unificado OpenRouter & Parser de Razonamiento (`REQ-32`, `REQ-35`):**
    - [`OpenAiDriver.php`](../../backend/app/Adapters/Ia/OpenAiDriver.php) soporta `DAGAZ_IA_PROVEEDOR=openrouter` (`OPENROUTER_API_KEY`) e incorpora limpieza de bloques `<think>...</think>`, fallback al campo `reasoning` cuando `content` llega vacío (modelos como DeepSeek-R1) y soporte tolerante para la clave JSON `justificación` (validado en [`OpenAiDriverTest.php`](../../backend/tests/Unit/OpenAiDriverTest.php)).
-3. **Consejo de Verificación Multi-Modelo en Paralelo (`REQ-33`, `v1.3.0`–`v1.4.1`):**
-   - [`MultiModeloHarnessService.php`](../../backend/app/Services/MultiModeloHarnessService.php) ejecuta concurrentemente vía `Http::pool` GPT-4o / OpenRouter, Claude 3.5 Sonnet, Gemini 2.0 Flash, DeepSeek-R1 y Qwen activable (`DAGAZ_COUNCIL_QWEN_ACTIVO`), con calibración configurable y **salvaguarda anti-degradación** que impide degradar veredictos con contradicción explícita (`FALSO`) a `NO_VERIFICABLE`.
+3. **Consejo de Verificación Multi-Modelo en Paralelo (`REQ-33`, `v1.3.0`–`v1.5.1`):**
+   - [`MultiModeloHarnessService.php`](../../backend/app/Services/MultiModeloHarnessService.php) ejecuta concurrentemente vía `Http::pool` GPT-4o / OpenRouter, Claude 3.5 Sonnet, Gemini, DeepSeek-R1 y Qwen activable (`DAGAZ_COUNCIL_QWEN_ACTIVO`), con calibración configurable, **salvaguarda anti-degradación** (`FALSO` $\not\rightarrow$ `NO_VERIFICABLE`) y cobertura dedicada en [`MultiModeloHarnessTest.php`](../../backend/tests/Unit/MultiModeloHarnessTest.php).
    - En [`backend/phpunit.xml`](../../backend/phpunit.xml) se fija `DAGAZ_MULTI_MODELO_HABILITADO=false` para pruebas rápidas y deterministas sin llamadas externas.
-4. **Normalización Sin Tildes PostgreSQL e Ingesta Colombia (`REQ-30`, `REQ-33`, `REQ-35`):**
-   - [`BusquedaSemanticaService.php`](../../backend/app/Services/BusquedaSemanticaService.php) implementa `normalizarSinTildes()` para evitar falsos negativos en consultas SQL sobre PostgreSQL causadas por acentos, fallback pedagógico sin errores 500 cuando no hay evidencia coincidente y reglas de contraste electoral Colombia 2026 ([`BusquedaSemanticaTest.php`](../../backend/tests/Unit/BusquedaSemanticaTest.php)).
+4. **Normalización Sin Tildes PostgreSQL, Blindaje `SIN_EVIDENCIA` e Ingesta Colombia (`REQ-30`, `REQ-33`, `REQ-35`, `REQ-36`):**
+   - [`BusquedaSemanticaService.php`](../../backend/app/Services/BusquedaSemanticaService.php) implementa `normalizarSinTildes()`, fallback pedagógico sin errores 500, reglas de contraste electoral Colombia 2026 y blindaje `SIN_EVIDENCIA` (0.0% / `FALSO` ante menciones aisladas sin refrendación) validado en [`BusquedaSemanticaTest.php`](../../backend/tests/Unit/BusquedaSemanticaTest.php).
    - Scripts de población e ingesta continua: [`NoticiasColombiaSeeder.php`](../../backend/database/seeders/NoticiasColombiaSeeder.php), comando Artisan `dagaz:actualizar-noticias` ([`ActualizarNoticiasCommand.php`](../../backend/app/Console/Commands/ActualizarNoticiasCommand.php)) y vectorización externa [`ingesta_noticias_colombia.py`](../../ingesta_noticias_colombia.py) / [`ingesta_noticias_colombia.ipynb`](../../ingesta_noticias_colombia.ipynb).
+5. **Streaming Reactivo SSE, Búsqueda Web en Vivo, Gemini Fallback y Docker PaaS (`REQ-36`, `REQ-37`, `v1.5.0`–`v1.5.1`):**
+   - Canal SSE en `POST /api/v1/verificacion/stream` (`VerificacionController::verificarContenidoStream`) con emisión híbrida para Consola de Pensamiento CoT en Web y móvil Expo.
+   - [`BusquedaWebService.php`](../../backend/app/Services/BusquedaWebService.php) y Google Search Grounding para contraste de temas volátiles en tiempo real ([`BusquedaWebServiceTest.php`](../../backend/tests/Unit/BusquedaWebServiceTest.php)).
+   - Cadena automática de respaldo `fallback_modelos` en [`GeminiDriver.php`](../../backend/app/Adapters/Ia/GeminiDriver.php) ante errores 404/429/503 ([`GeminiDriverTest.php`](../../backend/tests/Unit/GeminiDriverTest.php)) y empaquetado [`Dockerfile`](../../Dockerfile) multi-stage (Nginx + PHP-FPM 8.4, puertos `8000`/`8080`, [`ProductionReadinessTest.php`](../../backend/tests/Feature/ProductionReadinessTest.php)).
 
 ---
 
@@ -246,17 +250,20 @@ Facilitar a medios aliados (*El Espectador*, *ColombiaCheck*, *La Silla Vacía*)
 Ejecución verificada al 100% (`php artisan test` desde `backend/` y `python -m unittest discover -s tests -v` desde `backend/Microservicios_Python/`):
 
 ```text
-Backend PHPUnit 12.5:  142 passed (27 Unit [94 aserciones] + 115 Feature [2.228 aserciones] = 2.322 aserciones en 15 archivos)
-Python unittest:         4 passed (test_services.py)
-Frontend Vitest 5.0:    23 passed (8 suites en frontend/tests/)
+Backend PHPUnit 12.5:  163 passed (39 Unit + 124 Feature = 2.464 aserciones en 19 archivos)
+Python unittest:         4 passed (test_services.py, 12 aserciones)
+Frontend Vitest 5.0:    23 passed (8 suites en frontend/tests/, 68 aserciones)
 ──────────────────────────────────────────────────────────────────────────────────────────────────────
-TOTAL VERIFICADO:      169 pruebas automatizadas pasando al 100% (0 fallos)
+TOTAL VERIFICADO:      190 pruebas automatizadas pasando al 100% (28 archivos, 0 fallos)
 ```
 
 | Suite / Capa | Archivo de Prueba | Tests | Áreas Funcionales Cubiertas |
 |:---|:---|:---:|:---|
-| **Unit (PHPUnit)** | [`BusquedaSemanticaTest.php`](../../backend/tests/Unit/BusquedaSemanticaTest.php) | 10 | Búsqueda semántica/léxica, normalización de tildes, fallback pedagógico y contraste factual 2026. |
+| **Unit (PHPUnit)** | [`BusquedaSemanticaTest.php`](../../backend/tests/Unit/BusquedaSemanticaTest.php) | 12 | Búsqueda semántica/léxica, normalización de tildes, fallback pedagógico, blindaje `SIN_EVIDENCIA` y contraste factual 2026. |
+| **Unit (PHPUnit)** | [`BusquedaWebServiceTest.php`](../../backend/tests/Unit/BusquedaWebServiceTest.php) | 2 | Detección de temas volátiles y búsqueda web en vivo para actualidad. |
 | **Unit (PHPUnit)** | [`ExampleTest.php`](../../backend/tests/Unit/ExampleTest.php) | 1 | Aserción unitaria base del framework. |
+| **Unit (PHPUnit)** | [`GeminiDriverTest.php`](../../backend/tests/Unit/GeminiDriverTest.php) | 5 | Cadena `fallback_modelos` ante 404/429/503, Google Search Grounding y parseo JSON resiliente. |
+| **Unit (PHPUnit)** | [`MultiModeloHarnessTest.php`](../../backend/tests/Unit/MultiModeloHarnessTest.php) | 3 | Quórum multi-modelo paralelo, calibración y salvaguarda anti-degradación. |
 | **Unit (PHPUnit)** | [`OpenAiDriverTest.php`](../../backend/tests/Unit/OpenAiDriverTest.php) | 2 | Limpieza de etiquetas `<think>`, lectura de `reasoning` y clave JSON `justificación` en OpenRouter. |
 | **Unit (PHPUnit)** | [`VerificacionServiceTest.php`](../../backend/tests/Unit/VerificacionServiceTest.php) | 14 | Validación léxica de notas, detección de XSS/SQLi, descomposición atómica y rango de calificaciones. |
 | **Feature (PHPUnit)** | [`ArchiveOrgTest.php`](../../backend/tests/Feature/ArchiveOrgTest.php) | 10 | `TSK-3.2`: API Wayback Machine, capturas CDX y detección de descontextualización histórica. |
@@ -267,9 +274,10 @@ TOTAL VERIFICADO:      169 pruebas automatizadas pasando al 100% (0 fallos)
 | **Feature (PHPUnit)** | [`FrontendRoutesTest.php`](../../backend/tests/Feature/FrontendRoutesTest.php) | 10 | Validación SSR de todas las rutas Blade en `backend/routes/web.php` y `/health`. |
 | **Feature (PHPUnit)** | [`GrafoFuentesTest.php`](../../backend/tests/Feature/GrafoFuentesTest.php) | 11 | `TSK-3.1` / `TSK-4.1`: Catálogo de 80 fuentes en 4 niveles IFCN y valoración/reclasificación. |
 | **Feature (PHPUnit)** | [`InterlingueTest.php`](../../backend/tests/Feature/InterlingueTest.php) | 12 | `TSK-4.4`: Detección idiomática, traducción ES-EN y análisis de distorsión semántica. |
+| **Feature (PHPUnit)** | [`ProductionReadinessTest.php`](../../backend/tests/Feature/ProductionReadinessTest.php) | 7 | Preparación PaaS, proxies confiables, salud operativa y endurecimiento productivo. |
 | **Feature (PHPUnit)** | [`PublicPartnerApiTest.php`](../../backend/tests/Feature/PublicPartnerApiTest.php) | 11 | `TSK-4.2`: Autenticación `X-API-KEY`, rate limiting `throttle:partners` y endpoints `/api/v1/public/*`. |
-| **Feature (PHPUnit)** | [`VerificacionesBackendFeatureTest.php`](../../backend/tests/Feature/VerificacionesBackendFeatureTest.php) | 10 | Validación E2E del flujo público multicanal, consulta documental y emisión de veredicto con citas. |
-| **Feature (PHPUnit)** | [`VerificacionFeatureTest.php`](../../backend/tests/Feature/VerificacionFeatureTest.php) | 17 | `CU01`–`CU04`, `CU07`: notas ciudadanas, historial de noticias y valoración de fuentes. |
+| **Feature (PHPUnit)** | [`VerificacionesBackendFeatureTest.php`](../../backend/tests/Feature/VerificacionesBackendFeatureTest.php) | 11 | Validación E2E del flujo público multicanal, consulta documental y emisión de veredicto con citas. |
+| **Feature (PHPUnit)** | [`VerificacionFeatureTest.php`](../../backend/tests/Feature/VerificacionFeatureTest.php) | 18 | `CU01`–`CU04`, `CU07`, streaming SSE (`TSK-6.7`): notas ciudadanas, historial de noticias y valoración de fuentes. |
 | **Python (`unittest`)** | [`test_services.py`](../../backend/Microservicios_Python/tests/test_services.py) | 4 | `TSK-2.3`: Endpoints `/ocr`, `/transcribe`, `/health` y ejecución local OCR/STT. |
 
 ---
@@ -290,8 +298,9 @@ Contrato oficial OpenAPI 3.1 en [`backend/storage/api-docs/openapi.yaml`](../../
 - `GET /api/v1/auth/datos-personales`: Descarga de datos personales — Ley 1581 *(Sanctum)*.
 - `DELETE /api/v1/auth/cuenta`: Supresión y derecho al olvido — Ley 1581 *(Sanctum)*.
 
-### 11.3 Verificación Multicanal, Archive.org e Interlingüe (CU06, TSK-3.2, TSK-4.4)
+### 11.3 Verificación Multicanal, Streaming SSE, Archive.org e Interlingüe (CU06, TSK-3.2, TSK-4.4, TSK-6.7)
 - `POST /api/v1/verificacion`: Verificación pública de contenidos (`TEXTO`, `URL`, `IMAGEN_OCR`, `RED_SOCIAL`).
+- `POST /api/v1/verificacion/stream` (y `GET`): Canal reactivo Server-Sent Events (SSE) para progreso en vivo y Consola CoT.
 - `GET /api/v1/verificacion/{idContenido}`: Consulta pública de veredicto y fuentes por UUID.
 - `GET /api/v1/verificacion/archive/consultar`: Consulta de snapshots históricos Wayback Machine *(Sanctum)*.
 - `POST /api/v1/verificacion/archive/descontextualizacion`: Detección de descontextualización temporal *(Sanctum)*.

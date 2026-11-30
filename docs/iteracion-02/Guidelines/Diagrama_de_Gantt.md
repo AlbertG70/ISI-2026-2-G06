@@ -4,8 +4,8 @@
 > **Organización:** ISI-CORP (Periodo Académico 2026-II)  
 > **Integrantes:** Alberto Mario Galvis Echeverria, Camilo Isaac Acevedo Rueda  
 > **Metodología:** Scrum con Enfoque Backend-First (8 Sprints / 16 Semanas)  
-> **Fecha de Actualización:** 14 de Noviembre de 2026  
-> **Versión del Plan:** `v0.1.6`  
+> **Fecha de Actualización:** 23 de Noviembre de 2026  
+> **Versión del Plan:** `v1.5.1`  
 
 ---
 
@@ -20,8 +20,8 @@
   - [4. Representación Visual del Cronograma (Timeline Semanal)](#4-representación-visual-del-cronograma-timeline-semanal)
   - [5. Matriz Detallada de Tareas WBS y Estado de Avance](#5-matriz-detallada-de-tareas-wbs-y-estado-de-avance)
   - [6. Análisis de Riesgos, Camino Crítico y Desviaciones](#6-análisis-de-riesgos-camino-crítico-y-desviaciones)
-    - [5.1 Ruta Crítica (Critical Path)](#51-ruta-crítica-critical-path)
-    - [5.2 Desviaciones y Logros Anticipados](#52-desviaciones-y-logros-anticipados)
+    - [6.1 Ruta Crítica (Critical Path)](#61-ruta-crítica-critical-path)
+    - [6.2 Desviaciones y Logros Anticipados](#62-desviaciones-y-logros-anticipados)
 
 ---
 
@@ -45,7 +45,7 @@ El proyecto DAGAZ se ejecuta a lo largo de un ciclo de **16 semanas de desarroll
 | Sprint 5 | 02-Oct-26 - 05-Oct-26 | Frontend Móvil Blade/Vitest | 26 pts       | ✅ COMPLETADO (100%)|
 | Sprint 6 | 03-Oct-26 - 06-Oct-26 | Benchmark 500, Sesgo, Piloto| 39 pts       | ✅ COMPLETADO (100%)|
 | Sprint 7 | 05-Oct-26 - 06-Oct-26 | CI/CD, Manuales, Traspaso    | 24 pts       | ✅ COMPLETADO (100%)|
-| Sprint 8 | 08-Oct-26 - 14-Nov-26 | App Móvil, SSE, Multi-Modelo| 45 pts       | ✅ COMPLETADO (100%)|
+| Sprint 8 | 08-Oct-26 - 23-Nov-26 | App Móvil, SSE, Docker & QA | 45 pts       | ✅ COMPLETADO (100%)|
 +----------+-----------------------+-----------------------------+--------------+-------------------+
 | TOTAL    | 16 Semanas (S1 - S8)  | Culminación Total Solución  | 326 pts      | ✅ COMPLETADO (100%)|
 +----------+-----------------------+-----------------------------+--------------+-------------------+
@@ -57,7 +57,8 @@ El proyecto DAGAZ se ejecuta a lo largo de un ciclo de **16 semanas de desarroll
 * **GATE 2 — Frontend & Multicanal Freeze (2026-10-05):** Vistas Blade responsivas (`frontend/views/`), PWA accesible (+40 WCAG 2.1 AA) y certificación de 23 pruebas de interfaz en Vitest.
 * **GATE SUPERVISOR — Revisión Formal del Supervisor (2026-10-16):** Segunda auditoría académica formal por el docente supervisor (Calificación: **5.0 / 5.0 — 5/5**). Visto bueno de avance, arquitectura y componentes de verificación.
 * **GATE 3 — Consolidación de la Versión Pre-Alpha (2026-10-06):** Publicación formal de la versión pre-alpha de DAGAZ, funcional de extremo a extremo en interfaz web responsiva y API REST, CI/CD en GitHub Actions, Benchmark de 500 afirmaciones ($F_1 = 0{,}828$), cero sesgo político y acta de traspaso formal para inicio de la fase de pruebas intensivas de calidad.
-* **GATE 4 — Certificación Móvil Nativa, Streaming Reactivo y Consejo Multi-Modelo (2026-11-14):** Despliegue de aplicación móvil completa React Native Expo en `mobile-expo/` con accesibilidad (+40), APK autónomo Android en `mobile/` (`app-debug.apk`), workflow GitHub Actions macOS para compilación de `DAGAZ.ipa` sin firma, orquestación de consejo multi-agente (`MultiModeloHarnessService`), canal de eventos SSE (`/api/v1/verificacion/stream`), Consola de Pensamiento CoT, blindaje factual en búsqueda semántica PostgreSQL 2026 y certificación de 171 pruebas automatizadas (144 PHPUnit con 2.334 aserciones, 23 Vitest, 4 Python) pasando al 100%.
+* **GATE 4 — Certificación Móvil Nativa, Streaming Reactivo y Consejo Multi-Modelo (2026-11-14):** Despliegue de aplicación móvil completa React Native Expo en `mobile-expo/` con accesibilidad (+40), APK autónomo Android en `mobile/` (`app-debug.apk`), workflow GitHub Actions macOS para compilación de `DAGAZ.ipa` sin firma, orquestación de consejo multi-agente (`MultiModeloHarnessService`), canal de eventos SSE (`/api/v1/verificacion/stream`), Consola de Pensamiento CoT (`TSK-6.7`), `BusquedaWebService` y blindaje factual `SIN_EVIDENCIA`.
+* **GATE 5 — Release Productivo `v1.5.1`, Docker PaaS y Suite 190 Pruebas (2026-11-23):** Cadena de respaldo multi-modelo en `GeminiDriver` (`GeminiDriverTest`), empaquetado Docker multi-stage (Nginx + PHP-FPM 8.4 con puertos `8000` y `8080` para Railway/PaaS), workflow CI `build-android-apk.yml`, corrección CoT/UTF-8 en `mobile-expo` iOS, consolidación de la entrega final (`BD/`, `fuentes/`, `docs/`, `dist/`) y certificación de **190 pruebas automatizadas** (**163 PHPUnit con 2.464 aserciones en 19 archivos**, **23 Vitest**, **4 Python**) pasando al 100%.
 
 ---
 
@@ -65,7 +66,7 @@ El proyecto DAGAZ se ejecuta a lo largo de un ciclo de **16 semanas de desarroll
 
 ```mermaid
 gantt
-    title Cronograma Maestro y Diagrama de Gantt — Proyecto DAGAZ (14 Semanas)
+    title Cronograma Maestro y Diagrama de Gantt — Proyecto DAGAZ (16 Semanas)
     dateFormat  YYYY-MM-DD
     axisFormat  %d/%m
     tickInterval 1week
@@ -135,7 +136,7 @@ gantt
     Retrospectiva Final y Traspaso REQ-28 (TSK-7.4):done, s7_4, 2026-10-06, 2026-10-06
     Gate 3 - Consolidacion Version Pre-Alpha    :milestone, done, m3, 2026-10-06, 0d
 
-    section Sprint 8: Ecosistema Móvil & Multi-Modelo
+    section Sprint 8: Ecosistema Móvil, SSE & Docker PaaS
     Mantenimiento Rutas y CI Artifact (TSK-8.1) :done, s8_1, 2026-10-08, 2026-10-12
     Consejo Multi-Modelo MultiModeloHarness (TSK-8.2) :done, s8_2, 2026-10-15, 2026-11-03
     Mockups Alta Fidelidad WCAG 2.1 AA (TSK-8.3) :done, s8_3, 2026-10-20, 2026-11-03
@@ -143,9 +144,12 @@ gantt
     App Movil React Native Expo (TSK-8.5)       :done, s8_5, 2026-10-28, 2026-11-06
     Contenedor Android Capacitor (TSK-8.6)      :done, s8_6, 2026-11-04, 2026-11-06
     Workflow CI macOS DAGAZ.ipa (TSK-8.7)       :done, s8_7, 2026-11-07, 2026-11-09
-    Busqueda PostgreSQL 2026 y 144 PHPUnit (TSK-8.8):done, s8_8, 2026-11-08, 2026-11-10
-    Streaming SSE, CoT Console y APK Autonomo (TSK-8.9):done, s8_9, 2026-11-10, 2026-11-14
-    Gate 4 - Certificacion Movil, SSE y Multi-Modelo (171 Tests):milestone, done, m4, 2026-11-14, 0d
+    Busqueda PostgreSQL 2026 y OpenRouter (TSK-8.8):done, s8_8, 2026-11-08, 2026-11-10
+    Streaming SSE, CoT Console y Web Search (TSK-8.9):done, s8_9, 2026-11-10, 2026-11-14
+    Gate 4 - Certificacion Movil, SSE y Multi-Modelo:milestone, done, m4, 2026-11-14, 0d
+    Gemini Fallback, Docker PaaS 8000/8080 y 190 Tests (TSK-8.10):done, s8_10, 2026-11-15, 2026-11-17
+    CI Android APK, Fix CoT iOS y Entrega Final (TSK-8.11):done, s8_11, 2026-11-18, 2026-11-23
+    Gate 5 - Release v1.5.1 (190 Tests y Paquete Final):milestone, done, m5, 2026-11-23, 0d
 ```
 
 ---
@@ -225,17 +229,20 @@ flowchart TD
 
     G3["GATE 3: Publicación Versión Pre-Alpha<br/>149 Tests Automatizados (100%)<br/>2026-10-06"]:::done
 
-    subgraph S8["SPRINT 8: Ecosistema Móvil Nativo & Streaming (08-Oct a 14-Nov)"]
+    subgraph S8["SPRINT 8: Ecosistema Móvil, SSE & Docker PaaS (08-Oct a 23-Nov)"]
         T82["TSK-8.2: MultiModeloHarnessService"]:::done
         T83["TSK-8.3: Mockups Alta Fidelidad"]:::done
         T84["TSK-8.4: Ingesta 50k Noticias Neon"]:::done
         T85["TSK-8.5: App Móvil Expo & Capacitor"]:::done
         T87["TSK-8.7: Workflow macOS DAGAZ.ipa"]:::done
-        T88["TSK-8.8: Blindaje Semántico & 144 PHPUnit"]:::done
-        T89["TSK-8.9: Streaming SSE & CoT Console"]:::done
+        T88["TSK-8.8: Blindaje Semántico & OpenRouter"]:::done
+        T89["TSK-8.9: Streaming SSE, CoT & Web Search"]:::done
+        T810["TSK-8.10: Gemini Fallback, Docker & 190 Tests"]:::done
+        T811["TSK-8.11: CI Android APK & Cierre v1.5.1"]:::done
     end
 
-    G4["GATE 4: Certificación Móvil, SSE & Multi-Modelo<br/>171 Tests QA Totales (100%)<br/>2026-11-14"]:::done
+    G4["GATE 4: Certificación Móvil, SSE & Multi-Modelo<br/>2026-11-14"]:::done
+    G5["GATE 5: Release v1.5.1 & Entrega Final<br/>190 Tests QA Totales (100%)<br/>2026-11-23"]:::done
 
     %% Conexiones de Dependencia
     S1 --> S2
@@ -251,22 +258,23 @@ flowchart TD
     S7 --> G3
     G3 --> S8
     S8 --> G4
+    G4 --> G5
 ```
 
 ---
 
 ## 4. Representación Visual del Cronograma (Timeline Semanal)
 
-A continuación se ilustra la escala cronológica de las 14 semanas del proyecto (Semana 1 a Semana 14):
+A continuación se ilustra la escala cronológica de las 16 semanas del proyecto (Semana 1 a Semana 16):
 
 ```
 Leyenda:
 [████] = Tarea Completada al 100%
 [ ❖  ] = Hito de Calidad Aprobado (Quality Gate)
 
-SEMANA:        | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10| S11| S12| S13| S14|
-MES:           |   AGOSTO   |       SEPTIEMBRE        |        OCTUBRE        | NOVIEMBRE |
-SPRINT:        |   SPRINT 1 |   SPRINT 2 |   SPRINT 3 |   SPRINT 4 |   SPRINT 5 |   SPRINT 6 |   SPRINT 7 |
+SEMANA:        | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10| S11| S12| S13| S14| S15| S16|
+MES:           |   AGOSTO   |       SEPTIEMBRE        |        OCTUBRE        |    NOVIEMBRE     |
+SPRINT:        |  SPRINT 1  |  SPRINT 2  |  SPRINT 3  |S4|S5|S6|S7|        SPRINT 8 (EVOLUTIVO)       |
 
 1. REQUISITOS, NEGOCIO & PERSISTENCIA
 - Ideación & Problemas (ACT-01)   [████]
@@ -296,34 +304,43 @@ SPRINT:        |   SPRINT 1 |   SPRINT 2 |   SPRINT 3 |   SPRINT 4 |   SPRINT 5 
 - Historial Usuario (CU03/04)      [████]
 
 4. API PÚBLICA & AUDITORÍA
-- API Key M2M Socias                    [████]
-- Circuit Breaker Costes                [████]
-- Interlingüe ES-EN                     [████]
-- Exportador ClaimReview                [████]
-- 107 Pruebas PHPUnit (100%)            [████]
-* GATE 1: BACKEND FREEZE                      [ ❖  ] (02-Oct)
+- API Key M2M Socias                    [██]
+- Circuit Breaker Costes                [██]
+- Interlingüe ES-EN                     [██]
+- Exportador ClaimReview                [██]
+- 107 Pruebas PHPUnit (100%)            [██]
+* GATE 1: BACKEND FREEZE                   [ ❖  ] (02-Oct)
 
 5. FRONTEND MÓVIL (+40) & BLADE
-- UI Tailwind & Alpine.js                    [████]
-- Pestañas Ingesta Multicanal                [████]
-- Tarjeta Veredicto & Semáforo               [████]
-- Servidor Ligero & CORS                     [████]
-- Vistas Blade en frontend/views/            [████]
-- Suite 23 Tests Vitest                      [████]
-* GATE 2: FRONTEND FREEZE                         [ ❖  ] (05-Oct)
-* GATE SUPERVISOR: REVISIÓN FORMAL 5.0/5.0 (5/5)  [ ❖  ] (16-Oct)
+- UI Tailwind & Alpine.js                  [██]
+- Pestañas Ingesta Multicanal              [██]
+- Tarjeta Veredicto & Semáforo             [██]
+- Servidor Ligero & CORS                   [██]
+- Vistas Blade en frontend/views/          [██]
+- Suite 23 Tests Vitest                    [██]
+* GATE 2: FRONTEND FREEZE                     [ ❖  ] (05-Oct)
+* GATE SUPERVISOR: REVISIÓN FORMAL 5.0/5.0    [ ❖  ] (16-Oct)
 
 6. BENCHMARK & PILOTO
-- Benchmark 500 Afirmaciones (F1=0.828)                   [████]
-- Auditoría de Sesgo Electoral (Chi2=0.682)               [████]
-- Piloto Sala de Redacción (50 veredictos)                [████]
+- Benchmark 500 Afirmaciones (F1=0.828)       [██]
+- Auditoría de Sesgo Electoral (Chi2=0.682)   [██]
+- Piloto Sala de Redacción (50 veredictos)    [██]
 
 7. CI/CD & TRASPASO
-- Pipeline GitHub Actions CI/CD                                [████]
-- Onboarding Redacciones Socias REQ-26                         [████]
-- Manuales Usuario, Admin & Despliegue                         [████]
-- Retrospectiva Final & Acta de Traspaso                       [████]
-* GATE 3: PUBLICACIÓN VERSIÓN PRE-ALPHA                        [ ❖  ] (06-Oct)
+- Pipeline GitHub Actions CI/CD                 [██]
+- Onboarding Redacciones Socias REQ-26          [██]
+- Manuales Usuario, Admin & Despliegue          [██]
+- Retrospectiva Final & Acta de Traspaso        [██]
+* GATE 3: PUBLICACIÓN VERSIÓN PRE-ALPHA         [ ❖  ] (06-Oct)
+
+8. EVOLUTIVO POST-MVP (MÓVIL DUAL, SSE, MULTI-MODELO & DOCKER PaaS)
+- MultiModeloHarnessService & 10 Mockups AF           [████████]
+- App Móvil Expo SDK 58 & Capacitor 6                 [████████]
+- Workflows CI iOS (.ipa) & Android (.apk)            [████████]
+- Streaming SSE, Consola CoT & BusquedaWebService     [████]
+- Gemini Fallback, Docker 8000/8080 & 190 Tests       [████]
+* GATE 4: CERTIFICACIÓN MÓVIL & SSE                     [ ❖  ] (14-Nov)
+* GATE 5: RELEASE v1.5.1 & ENTREGA FINAL                [ ❖  ] (23-Nov)
 ```
 
 ---
@@ -395,18 +412,20 @@ SPRINT:        |   SPRINT 1 |   SPRINT 2 |   SPRINT 3 |   SPRINT 4 |   SPRINT 5 
 | **TSK-8.5** | S8 | App Móvil Nativa React Native Expo (`mobile-expo/`) con selector `A/A+` | Alberto Galvis | 28-Oct-26 | 06-Nov-26 | 9 días | 8 | ✅ Completado |
 | **TSK-8.6** | S8 | Restauración y segregación de contenedor Android Capacitor (`mobile/`) | Camilo Acevedo | 04-Nov-26 | 06-Nov-26 | 2 días | 3 | ✅ Completado |
 | **TSK-8.7** | S8 | Workflow CI macOS para generar `DAGAZ.ipa` sin firma para Sideloadly | Camilo Acevedo | 07-Nov-26 | 09-Nov-26 | 2 días | 5 | ✅ Completado |
-| **TSK-8.8** | S8 | Búsqueda semántica PostgreSQL 2026, blindaje factual y 144 tests PHPUnit | Equipo Scrum | 08-Nov-26 | 10-Nov-26 | 2 días | 5 | ✅ Completado |
-| **TSK-8.9** | S8 | Streaming SSE (`/verificacion/stream`), Consola CoT y APK autónomo Android | Equipo Scrum | 10-Nov-26 | 14-Nov-26 | 4 días | 5 | ✅ Completado |
+| **TSK-8.8** | S8 | Búsqueda semántica PostgreSQL 2026, blindaje factual y parser OpenRouter | Equipo Scrum | 08-Nov-26 | 10-Nov-26 | 2 días | 3 | ✅ Completado |
+| **TSK-8.9** | S8 | Streaming SSE (`/verificacion/stream`), Consola CoT, Web Search y APK autónomo | Equipo Scrum | 10-Nov-26 | 14-Nov-26 | 4 días | 3 | ✅ Completado |
+| **TSK-8.10** | S8 | Cadena fallback `GeminiDriver`, Docker PaaS (`8000`/`8080`) y **190 Tests** | Equipo Scrum | 15-Nov-26 | 17-Nov-26 | 3 días | 2 | ✅ Completado |
+| **TSK-8.11** | S8 | Workflow CI `build-android-apk.yml`, fix CoT Expo iOS y entrega final `v1.5.1` | Equipo Scrum | 18-Nov-26 | 23-Nov-26 | 5 días | 2 | ✅ Completado |
 
 ---
 
 ## 6. Análisis de Riesgos, Camino Crítico y Desviaciones
 
-### 5.1 Ruta Crítica (Critical Path)
+### 6.1 Ruta Crítica (Critical Path)
 La ruta crítica del proyecto comprende las dependencias estructurales que determinan la fecha mínima de liberación:
-1. `TSK-1.2` (DDL de 10 Tablas) $\rightarrow$ `TSK-2.4` (Búsqueda semántica) $\rightarrow$ `TSK-3.2` (8.000 noticias en Neon) $\rightarrow$ `TSK-4.6` (Backend Freeze) $\rightarrow$ `TSK-5.3/5.4` (Frontend Ingesta/Veredicto) $\rightarrow$ `TSK-6.6` (Piloto Redacción Socia) $\rightarrow$ `TSK-7.4` (Publicación Versión Pre-Alpha).
+1. `TSK-1.2` (DDL de 10 Tablas) $\rightarrow$ `TSK-2.4` (Búsqueda semántica) $\rightarrow$ `TSK-3.2` (8.000 noticias en Neon) $\rightarrow$ `TSK-4.6` (Backend Freeze) $\rightarrow$ `TSK-5.3/5.4` (Frontend Ingesta/Veredicto) $\rightarrow$ `TSK-6.6` (Piloto Redacción Socia) $\rightarrow$ `TSK-7.4` (Publicación Versión Pre-Alpha) $\rightarrow$ `TSK-8.2/8.9/8.10` (Consejo Multi-Modelo, SSE y Docker PaaS `v1.5.1`).
 
-### 5.2 Desviaciones y Logros Anticipados
+### 6.2 Desviaciones y Logros Anticipados
 * **Adelanto del Grafo de Credibilidad:** La meta inicial del Sprint 3 era alcanzar 40 fuentes (REQ-14); sin embargo, el equipo adelantó la consolidación a **80 fuentes clasificadas en 4 niveles IFCN** (REQ-20) desde finales de septiembre.
 * **Corpus Documental Vectorizado:** Se ingirieron tempranamente más de **8.200 noticias reales** en Neon.tech, reduciendo drásticamente el riesgo de alucinación de los modelos LLM en el pipeline de verificación.
 * **Acelerador Frontend:** Gracias a la arquitectura desacoplada y al servidor ligero `api_server.php`, las vistas del frontend móvil (`index.html`, `fuentes.html`, `resultado.html`, `acerca.html`) fueron prototipadas e integradas antes de la fecha límite prevista del Sprint 5.

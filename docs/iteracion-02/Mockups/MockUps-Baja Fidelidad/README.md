@@ -1,8 +1,8 @@
 # DAGAZ — Mockups de Baja Fidelidad e Imágenes (Iteración 02)
 
 > **Ubicación:** `docs/iteracion-02/Mockups/MockUps-Baja Fidelidad/`  
-> **Documento Maestro de Análisis y Wireframes:** [`Mockups_Baja_Fidelidad.md`](file:///c:/Users/Vss/ISI-2026-2-G06/docs/iteracion-02/Mockups/MockUps-Baja%20Fidelidad/Mockups_Baja_Fidelidad.md)  
-> **Directorio de Imágenes:** [`imagenes/`](file:///c:/Users/Vss/ISI-2026-2-G06/docs/iteracion-02/Mockups/MockUps-Baja%20Fidelidad/imagenes/)  
+> **Documento Maestro de Análisis y Wireframes:** [`Mockups_Baja_Fidelidad.md`](./Mockups_Baja_Fidelidad.md)  
+> **Directorio de Imágenes:** [`imagenes/`](./imagenes/)  
 > **Estándar de Accesibilidad:** WCAG 2.1 AA | Mobile-First | Adultos (+40 años)  
 
 Este directorio contiene el análisis técnico, los wireframes en ASCII Box-Drawing y la **galería de imágenes gráficas (PNG y SVG)** para cada una de las 10 interfaces de usuario de DAGAZ correspondientes a la **Iteración 02**.
@@ -45,4 +45,4 @@ MockUps-Baja Fidelidad/
     └── IF-10_Acerca_Proyecto.png / .svg
 ```
 
-Consulte el documento maestro [`Mockups_Baja_Fidelidad.md`](file:///c:/Users/Vss/ISI-2026-2-G06/docs/iteracion-02/Mockups/MockUps-Baja%20Fidelidad/Mockups_Baja_Fidelidad.md) para acceder a los diagramas en Mermaid, wireframes en Box-Drawing y detalles técnicos de accesibilidad.
+Consulte el documento maestro [`Mockups_Baja_Fidelidad.md`](./Mockups_Baja_Fidelidad.md) para acceder a los diagramas en Mermaid, wireframes en Box-Drawing y detalles técnicos de accesibilidad.

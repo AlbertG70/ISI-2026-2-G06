@@ -1,0 +1,100 @@
+{
+  "_ui.js": {
+    "file": "assets/ui.js",
+    "name": "ui"
+  },
+  "src/css/app.css": {
+    "file": "assets/style.css",
+    "name": "style",
+    "names": [
+      "style.css"
+    ],
+    "src": "src/css/app.css",
+    "isEntry": true
+  },
+  "src/js/app.js": {
+    "file": "assets/app.js",
+    "name": "app",
+    "src": "src/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/js/dagaz/paginas/login.js",
+      "src/js/dagaz/paginas/registro.js",
+      "src/js/dagaz/paginas/verificar.js",
+      "src/js/dagaz/paginas/resultado.js",
+      "src/js/dagaz/paginas/historial.js",
+      "src/js/dagaz/paginas/fuentes.js",
+      "src/js/dagaz/paginas/perfil.js"
+    ]
+  },
+  "src/js/dagaz/paginas/fuentes.js": {
+    "file": "assets/fuentes.js",
+    "name": "fuentes",
+    "src": "src/js/dagaz/paginas/fuentes.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/historial.js": {
+    "file": "assets/historial.js",
+    "name": "historial",
+    "src": "src/js/dagaz/paginas/historial.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/login.js": {
+    "file": "assets/login.js",
+    "name": "login",
+    "src": "src/js/dagaz/paginas/login.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/perfil.js": {
+    "file": "assets/perfil.js",
+    "name": "perfil",
+    "src": "src/js/dagaz/paginas/perfil.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/registro.js": {
+    "file": "assets/registro.js",
+    "name": "registro",
+    "src": "src/js/dagaz/paginas/registro.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/resultado.js": {
+    "file": "assets/resultado.js",
+    "name": "resultado",
+    "src": "src/js/dagaz/paginas/resultado.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  },
+  "src/js/dagaz/paginas/verificar.js": {
+    "file": "assets/verificar.js",
+    "name": "verificar",
+    "src": "src/js/dagaz/paginas/verificar.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/js/app.js",
+      "_ui.js"
+    ]
+  }
+}

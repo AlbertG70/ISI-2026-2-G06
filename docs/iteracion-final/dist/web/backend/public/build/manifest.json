@@ -1,0 +1,128 @@
+{
+  "_fonts-C9MNnjVw.css": {
+    "file": "assets/fonts-C9MNnjVw.css",
+    "src": "_fonts-C9MNnjVw.css"
+  },
+  "_instrument-sans-400-normal-D1W7dsQl.woff": {
+    "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
+    "src": "_instrument-sans-400-normal-D1W7dsQl.woff"
+  },
+  "_instrument-sans-400-normal-DRC__1Mx.woff2": {
+    "file": "assets/instrument-sans-400-normal-DRC__1Mx.woff2",
+    "src": "_instrument-sans-400-normal-DRC__1Mx.woff2"
+  },
+  "_instrument-sans-500-normal-Dk9ku72i.woff2": {
+    "file": "assets/instrument-sans-500-normal-Dk9ku72i.woff2",
+    "src": "_instrument-sans-500-normal-Dk9ku72i.woff2"
+  },
+  "_instrument-sans-500-normal-Z6ESRlEs.woff": {
+    "file": "assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+    "src": "_instrument-sans-500-normal-Z6ESRlEs.woff"
+  },
+  "_instrument-sans-600-normal-B7fBEWYG.woff2": {
+    "file": "assets/instrument-sans-600-normal-B7fBEWYG.woff2",
+    "src": "_instrument-sans-600-normal-B7fBEWYG.woff2"
+  },
+  "_instrument-sans-600-normal-B9e8oLYv.woff": {
+    "file": "assets/instrument-sans-600-normal-B9e8oLYv.woff",
+    "src": "_instrument-sans-600-normal-B9e8oLYv.woff"
+  },
+  "_ui-CCfm20Pj.js": {
+    "file": "assets/ui-CCfm20Pj.js",
+    "name": "ui"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-DzWklvO9.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-RHwywd-C.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/dagaz/paginas/login.js",
+      "resources/js/dagaz/paginas/registro.js",
+      "resources/js/dagaz/paginas/verificar.js",
+      "resources/js/dagaz/paginas/resultado.js",
+      "resources/js/dagaz/paginas/historial.js",
+      "resources/js/dagaz/paginas/fuentes.js",
+      "resources/js/dagaz/paginas/perfil.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/fuentes.js": {
+    "file": "assets/fuentes-Dr66L2sh.js",
+    "name": "fuentes",
+    "src": "resources/js/dagaz/paginas/fuentes.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/historial.js": {
+    "file": "assets/historial-CaCUrmud.js",
+    "name": "historial",
+    "src": "resources/js/dagaz/paginas/historial.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/login.js": {
+    "file": "assets/login-uifnrqc1.js",
+    "name": "login",
+    "src": "resources/js/dagaz/paginas/login.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/perfil.js": {
+    "file": "assets/perfil-0Jy1m_Ov.js",
+    "name": "perfil",
+    "src": "resources/js/dagaz/paginas/perfil.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/registro.js": {
+    "file": "assets/registro-BoJUj89V.js",
+    "name": "registro",
+    "src": "resources/js/dagaz/paginas/registro.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/resultado.js": {
+    "file": "assets/resultado-qtH686Ci.js",
+    "name": "resultado",
+    "src": "resources/js/dagaz/paginas/resultado.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  },
+  "resources/js/dagaz/paginas/verificar.js": {
+    "file": "assets/verificar-G3G506Ky.js",
+    "name": "verificar",
+    "src": "resources/js/dagaz/paginas/verificar.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ui-CCfm20Pj.js"
+    ]
+  }
+}
